@@ -26,3 +26,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original standalone calendar; integrated under app/rizos-te-amo
+/Calendario Adviento/
