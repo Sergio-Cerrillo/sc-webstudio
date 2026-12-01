@@ -31,12 +31,15 @@ export default async function Proposals() {
         <PrivateLogout className="glass-button sc-proposals-logout" />
       </section>
       <section className="sc-catalog-grid" aria-label="Propuestas disponibles">
+        {proposals.length === 0 && (
+          <p>No hay propuestas disponibles en este momento.</p>
+        )}
         {proposals.map((p, i) => (
           <article key={p.slug} className="glass-card sc-proposal-card">
             <Link href={`/propuestas/${p.slug}`} className="sc-proposal-cover">
               <img
                 src={p.cover}
-                alt="Fachada de piedra de la propuesta de Germans Moya"
+                alt={`Imagen de la propuesta ${p.name}`}
               />
               <span>Propuesta {String(i + 1).padStart(2, "0")}</span>
               <div className="sc-proposal-cover-arrow">

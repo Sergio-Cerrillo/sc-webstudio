@@ -1,10 +1,5 @@
 import type { Metadata } from "next"
-import "./proposals.css"
 import "./studio-proposals.css"
-import "./moya-opening.css"
-import "./moya-wall-opening.css"
-import "./moya-cinematic.css"
-import "./moya-navigation.css"
 
 export const metadata: Metadata = {
   title: {

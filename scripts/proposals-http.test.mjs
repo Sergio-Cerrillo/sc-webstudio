@@ -9,7 +9,7 @@ const origin = `http://localhost:${port}`;
 const key = process.env.PROPOSALS_TEST_KEY || randomBytes(24).toString("hex");
 const child = spawn(
   process.execPath,
-  ["node_modules/next/dist/bin/next", "start", "-p", String(port)],
+  ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)],
   {
     env: {
       ...process.env,
@@ -27,6 +27,8 @@ child.stderr.on("data", (chunk) => {
 });
 const cleanup = () => {
   child.kill("SIGTERM");
+  // Ensure the temporary server exits even if a library retains open handles.
+  setTimeout(() => child.kill("SIGKILL"), 5000).unref();
 };
 process.on("SIGINT", () => {
   cleanup();
@@ -57,19 +59,7 @@ try {
       headers: { Origin: origin, "X-Forwarded-For": "qa-http", ...extra },
       body: new URLSearchParams(fields),
     });
-  const paths = [
-    "/propuestas",
-    "/propuestas/construccions-germans-moya",
-    "/propuestas/construccions-germans-moya/admin",
-    "/propuestas/construccions-germans-moya/fachada.webp",
-    "/propuestas/construccions-germans-moya/logo-construccions.png",
-    "/propuestas/construccions-germans-moya/timelapse-scroll-germans-moya/fotogramas/000.jpg",
-    "/propuestas/construccions-germans-moya/timelapse-scroll-germans-moya/fotogramas/143.jpg",
-    "/propuestas/construccions-germans-moya/casa-y-pared-germans-moya/01-casa-base.webp",
-    "/propuestas/construccions-germans-moya/casa-y-pared-germans-moya/02-pared-logo-transparente.webp",
-    "/propuestas/construccions-germans-moya/cocina-antes-despues-horizontal/cocina-antes.webp",
-    "/propuestas/construccions-germans-moya/cocina-antes-despues-horizontal/cocina-despues.webp",
-  ];
+  const paths = ["/propuestas"];
   for (const path of paths) {
     const r = await request(path);
     assert.equal(r.status, 307, path);
@@ -89,14 +79,14 @@ try {
       `Archivo expuesto por URL codificada: ${path}`,
     );
   }
-  const bypass = await request(paths[2], {
+  const bypass = await request(paths[0], {
     headers: {
       "x-middleware-subrequest":
         "middleware:middleware:middleware:middleware:middleware",
     },
   });
   assert.equal(bypass.status, 307);
-  const rsc = await request(`${paths[2]}?_rsc=qa`, { headers: { RSC: "1" } });
+  const rsc = await request(`${paths[0]}?_rsc=qa`, { headers: { RSC: "1" } });
   assert.equal(rsc.status, 307);
   assert.equal(
     (await post({ key }, { Origin: "https://evil.example" })).status,
@@ -104,10 +94,10 @@ try {
   );
   const wrong = await post({ key: "incorrecta" });
   assert.match(wrong.headers.get("location"), /error=key/);
-  const login = await post({ key, next: `${paths[2]}?modulo=crm` });
+  const login = await post({ key, next: `${paths[0]}?seccion=detalle` });
   assert.equal(login.status, 303);
-  assert.equal(new URL(login.headers.get("location")).pathname, paths[2]);
-  assert.equal(new URL(login.headers.get("location")).search, "?modulo=crm");
+  assert.equal(new URL(login.headers.get("location")).pathname, paths[0]);
+  assert.equal(new URL(login.headers.get("location")).search, "?seccion=detalle");
   const setCookie = login.headers.get("set-cookie");
   for (const flag of [
     "HttpOnly",
@@ -131,46 +121,17 @@ try {
       `Caché del recurso privado: ${path}`,
     );
   }
-  const privateHTML = await (
-    await request(paths[1], { headers: { Cookie: cookie } })
-  ).text();
-  assert.match(privateHTML, /noindex/);
-  assert.match(privateHTML, /Todo comienza/);
-  assert.match(privateHTML, /Construimos\./);
-  assert.match(privateHTML, /class="moya-wall-base"[^>]*loading="eager"/);
-  assert.equal((privateHTML.match(/<h1[ >]/g) || []).length, 1);
-  assert.ok(
-    privateHTML.indexOf('class="moya-wall-opening"') <
-      privateHTML.indexOf('class="moya-construction-opening"'),
-  );
-  assert.match(privateHTML, /moya-architecture-mount/);
-  assert.match(privateHTML, /moya-main-navigation/);
-  assert.ok(
-    !privateHTML.includes('class="moya-logo"'),
-    "El logo superior se ha retirado",
-  );
-  assert.match(
-    privateHTML,
-    /cocina-antes-despues-horizontal\/cocina-antes\.webp/,
-  );
-  assert.match(
-    privateHTML,
-    /cocina-antes-despues-horizontal\/cocina-despues\.webp/,
-  );
-  assert.match(privateHTML, /Saltar animación/);
-  assert.ok(
-    !privateHTML.includes("<video"),
-    "La apertura utiliza dos capas fijas",
-  );
-  assert.ok(
-    !privateHTML.includes("fotogramas/"),
-    "La apertura ya no carga la secuencia del ZIP",
-  );
-  assert.ok(
-    privateHTML.indexOf('class="moya-construction-opening"') <
-      privateHTML.indexOf('id="proyectos"'),
-  );
-  const tampered = await request(paths[2], {
+  const catalogHTML = await (await request("/propuestas", { headers: { Cookie: cookie } })).text();
+  assert.match(catalogHTML, /No hay propuestas disponibles/);
+  assert.ok(!catalogHTML.includes("Germans Moya"));
+  for (const path of [
+    "/propuestas/construccions-germans-moya",
+    "/propuestas/construccions-germans-moya/admin",
+    "/propuestas/construccions-germans-moya/fachada.webp",
+  ]) {
+    assert.equal((await request(path, { headers: { Cookie: cookie } })).status, 404, path);
+  }
+  const tampered = await request(paths[0], {
     headers: { Cookie: cookie + "x" },
   });
   assert.equal(tampered.status, 307);
@@ -188,7 +149,7 @@ try {
   const logout = await post({ intent: "logout" }, { Cookie: cookie });
   assert.equal(logout.status, 303);
   assert.match(logout.headers.get("set-cookie"), /Max-Age=0/);
-  assert.equal((await request(paths[2])).status, 307);
+  assert.equal((await request(paths[0])).status, 307);
   const root = await request("/");
   assert.equal(root.status, 200);
   const publicHTML = await root.text();

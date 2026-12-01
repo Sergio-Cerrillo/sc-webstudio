@@ -9,8 +9,6 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:proposals": "node --test scripts/proposals.test.mjs",
-    "test:construction": "node --test scripts/construction.test.mjs",
-    "test:wall-opening": "node --test scripts/wall-opening.test.mjs",
     "test:proposals:http": "node scripts/proposals-http.test.mjs",
     "lint": "next lint"
   },
