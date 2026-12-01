@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AudioLines, Heart, LockKeyhole, Music2, Snowflake, Sparkles, X } from 'lucide-react'
 
 type Letter = { day: number; title: string; emoji: string; body: string }
@@ -20,6 +20,17 @@ export default function Page() {
   const [opened, setOpened] = useState<number[]>([])
   const [active, setActive] = useState<Letter | null>(null)
   const [lockedMessage, setLockedMessage] = useState(false)
+  const lockedMessageTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const showLockedMessage = useCallback(() => {
+    if (lockedMessageTimer.current) clearTimeout(lockedMessageTimer.current)
+    setLockedMessage(true)
+    lockedMessageTimer.current = setTimeout(() => setLockedMessage(false), 6000)
+  }, [])
+
+  useEffect(() => () => {
+    if (lockedMessageTimer.current) clearTimeout(lockedMessageTimer.current)
+  }, [])
+
   const [now, setNow] = useState(0)
   const [music, setMusic] = useState(false)
   const [celebrate, setCelebrate] = useState(false)
@@ -60,10 +71,10 @@ export default function Page() {
   }, [today, now])
 
   const openLetter = useCallback(async (day: number) => {
-    if (day > today) { setLockedMessage(true); window.setTimeout(() => setLockedMessage(false), 3000); return }
+    if (day > today) { showLockedMessage(); return }
     try {
       const response = await fetch(`/rizos-te-amo/api/letter/${day}`, { cache: 'no-store' })
-      if (!response.ok) { setLockedMessage(true); window.setTimeout(() => setLockedMessage(false), 3000); return }
+      if (!response.ok) { showLockedMessage(); return }
       const letter: Letter = await response.json()
       setActive(letter)
       if (!opened.includes(day)) {
@@ -71,8 +82,8 @@ export default function Page() {
         setOpened(next); localStorage.setItem('yolanda-advent-opened', JSON.stringify(next))
       }
       if (day === 24) { setCelebrate(true); window.setTimeout(() => setCelebrate(false), 5200) }
-    } catch { setLockedMessage(true); window.setTimeout(() => setLockedMessage(false), 3000) }
-  }, [today, opened])
+    } catch { showLockedMessage() }
+  }, [today, opened, showLockedMessage])
 
   const closeLetter = () => setActive(null)
 
@@ -122,7 +133,12 @@ export default function Page() {
       <footer className="site-footer"><span className="footer-rule" /><p>Hecho con amor, exclusivamente para Yolanda. <span>— Sergio</span></p><Heart className="footer-heart" size={15} fill="currentColor" aria-label="con amor" /><span className="footer-rule" /></footer>
       <div className="corner-sprig sprig-left" aria-hidden="true">✦<span>⌁</span>✧</div><div className="corner-sprig sprig-right" aria-hidden="true">✧<span>⌁</span>✦</div>
 
-      <AnimatePresence>{lockedMessage && <motion.div className="toast-message" role="status" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}>¡Todavía no, mi amor! Las mejores sorpresas necesitan un poquito de paciencia. <span>♥</span></motion.div>}</AnimatePresence>
+      <div className="toast-container">
+        <AnimatePresence>{lockedMessage && <motion.div className="toast-message" role="status" initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduceMotion ? 0 : 12 }}>
+          <p>¡Todavía no, mi amor! Las mejores sorpresas necesitan un poquito de paciencia. <span aria-hidden="true">♥</span></p>
+          <button className="dismiss-toast" onClick={() => setLockedMessage(false)} aria-label="Cerrar aviso"><X size={18} /></button>
+        </motion.div>}</AnimatePresence>
+      </div>
 
       <AnimatePresence>{active && <motion.div className="letter-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeLetter}>
         <motion.div className="letter-scene" role="dialog" aria-modal="true" aria-labelledby="letter-title" onClick={(event) => event.stopPropagation()} initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.76, y: 50 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.86, y: 20 }} transition={{ type: 'spring', stiffness: 150, damping: 19 }}>
