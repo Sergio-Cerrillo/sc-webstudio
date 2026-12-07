@@ -3,19 +3,22 @@
 Sitio corporativo Next.js App Router, con experiencias personales y un espacio de propuestas privadas. Conserva Space Grotesk, Tailwind y Framer Motion.
 
 ```sh
-npm ci
-npm run dev
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
 ```
+
+Usar pnpm 10.10.0, declarado en `package.json`. Vercel utiliza `pnpm-lock.yaml`: cualquier cambio de dependencias debe incluir su actualización con pnpm. Mantener `--frozen-lockfile` en CI.
 
 La home y las páginas de servicios se prerenderizan. Contenido comercial: `lib/studio.ts`. Metadatos: `lib/seo.ts`. Estilos de la experiencia pública: `app/globals.css`, bajo `.studio-public` / `.studio-palette`. No se requieren variables nuevas para el rediseño.
 
 ```sh
-npm run lint
-npm run typecheck
-npm run test:proposals
-npm run build
-npm run test:studio
-npm run test:proposals:http
+pnpm lint
+pnpm typecheck
+pnpm test:proposals
+pnpm build
+pnpm test:studio
+pnpm test:proposals:http
 ```
 
 Las suites HTTP arrancan servidores temporales en 3311 y 3310 y requieren un build previo. No envían correos ni confirmaciones reales. Usar Node 22.18 o posterior. El contacto comercial prepara un borrador mailto; no hay backend de envío.

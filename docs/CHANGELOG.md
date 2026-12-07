@@ -70,3 +70,11 @@ La prueba HTTP detectó y permitió corregir un canonical heredado en administra
 - Header redondeado en todos sus estados, botones y controles con acabado glass, fallback de transparencia, foco y movimiento reducido conservados.
 - Cambios en app/globals.css y components/header.tsx. Sin cambios SEO ni dependencias nuevas. Build y TypeScript correctos; revisión visual real pendiente.
 - Suite HTTP comercial posterior correcta: siete páginas, 19 enlaces y 28 recursos, metadatos/JSON-LD y estados 404/noindex conservados.
+
+## Corrección del instalador de Vercel
+
+El despliegue fallaba antes de compilar con ERR_PNPM_OUTDATED_LOCKFILE: package.json contenía @eslint/eslintrc, eslint y eslint-config-next, pero pnpm-lock.yaml aún no los incluía. Se había validado con npm sin sincronizar el lockfile que Vercel utiliza.
+
+Se regenera pnpm-lock.yaml con pnpm 10.10.0. Las versiones de las dependencias de ejecución del lockfile anterior se conservan; se agregan las tres dependencias de desarrollo y su árbol. Framer Motion se fija en 12.40.0, la versión anterior del lockfile pnpm, evitando que latest salte a una versión mayor al resolver. package-lock.json se sincroniza también con ese specifier y README pasa a documentar pnpm.
+
+Comprobación de consistencia ejecutada: `CI=true pnpm install --frozen-lockfile --lockfile-only --offline`, correcta. Esta comprobación valida el lockfile, no reinstala node_modules desde cero; se evita duplicar una instalación completa por el espacio local disponible. El build se ejecuta con pnpm sobre las dependencias locales. Se conserva frozen-lockfile en CI. No se modifica la configuración remota ni se publica automáticamente; los cambios deben incluirse en el siguiente despliegue.
