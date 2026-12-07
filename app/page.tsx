@@ -1,75 +1,74 @@
-"use client"
-
-import { motion, type Variants } from "framer-motion"
-import Hero from "@/components/Hero"
-import ServicesSection from "@/components/services-section"
-import ProjectsSection from "@/components/projects-section"
-import WhyUsSection from "@/components/why-us-section"
-import ContactSection from "@/components/contact-section"
-import Footer from "@/components/footer"
-import Header from "@/components/header"
-
-const reveal: Variants = {
-  hidden: { opacity: 0, y: 36, filter: "blur(10px)", scale: 0.985 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    scale: 1,
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
-  },
-}
+import Hero from "@/components/Hero";
+import ServicesSection from "@/components/services-section";
+import ProjectsSection from "@/components/projects-section";
+import WhyUsSection from "@/components/why-us-section";
+import ContactSection from "@/components/contact-section";
+import Footer from "@/components/footer";
+import Header from "@/components/header";
+import {
+  Introduction,
+  LocalSection,
+  FaqSection,
+} from "@/components/studio-sections";
+import { site } from "@/lib/studio";
 
 export default function Home() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${site.url}/#organization`,
+        name: site.name,
+        url: site.url,
+        logo: `${site.url}/logo/logo-b.png`,
+        email: site.email,
+        telephone: site.telephone,
+        sameAs: [site.instagram],
+        areaServed: { "@type": "Place", name: "Mallorca" },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#website`,
+        url: site.url,
+        name: site.name,
+        inLanguage: "es",
+        publisher: { "@id": `${site.url}/#organization` },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${site.url}/#webpage`,
+        url: `${site.url}/`,
+        name: "Diseño web en Mallorca",
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": `${site.url}/#organization` },
+        inLanguage: "es",
+      },
+    ],
+  };
   return (
-    <main className="site-bg relative min-h-screen text-black dark:text-white">
+    <div className="studio-palette site-bg studio-public">
+      <a className="skip-link" href="#estudio">
+        Saltar al contenido
+      </a>
       <Header />
-      <Hero />
-
-      <motion.div
-        variants={reveal}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
-      >
+      <main>
+        <Hero />
+        <Introduction />
         <ServicesSection />
-      </motion.div>
-
-      <motion.div
-        variants={reveal}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
-      >
         <ProjectsSection />
-      </motion.div>
-
-      <motion.div
-        variants={reveal}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
-      >
         <WhyUsSection />
-      </motion.div>
-
-      <motion.div
-        variants={reveal}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
-      >
+        <LocalSection />
+        <FaqSection />
         <ContactSection />
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Footer />
-      </motion.div>
-    </main>
-  )
+      </main>
+      <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
+      />
+    </div>
+  );
 }

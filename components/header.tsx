@@ -1,49 +1,64 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import { LockKeyhole, Menu, Moon, Sun, X } from "lucide-react"
-import { motion } from "framer-motion"
-import Image from "next/image"
-import { useTheme } from "next-themes"
-import { Switch } from "@/components/ui/switch"
-import { cn } from "@/lib/utils"
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { LockKeyhole, Menu, Moon, Sun, X } from "lucide-react";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { useTheme } from "next-themes";
+import { Switch } from "@/components/ui/switch";
+import { cn } from "@/lib/utils";
 
 export default function Header({ homePath = "" }: { homePath?: string } = {}) {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24)
-    handleScroll()
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        document.getElementById("studio-menu-toggle")?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileMenuOpen]);
+
+  const overHero = !homePath && !isScrolled && !mobileMenuOpen;
   const navItems = [
     { label: "Servicios", href: "#servicios" },
     { label: "Proyectos", href: "#proyectos" },
-    { label: "Por que nosotros", href: "#porque-nosotros" },
+    { label: "Por qué nosotros", href: "#porque-nosotros" },
     { label: "Contacto", href: "#contacto" },
-  ]
+  ];
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+    <header
+      className={`studio-header pointer-events-none fixed inset-x-0 top-0 z-50 ${overHero ? "over-hero" : ""}`}
+    >
       <motion.div
-        initial={{ opacity: 0, y: -24 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "pointer-events-auto mx-auto mt-2 flex w-[calc(100%-1rem)] items-center justify-between px-4 py-3 transition-all duration-500 sm:mt-4 sm:w-[calc(100%-2rem)] sm:px-5",
+          "studio-header-shell pointer-events-auto mx-auto mt-2 flex w-[calc(100%-1rem)] items-center justify-between px-4 py-3 transition-all duration-500 sm:mt-4 sm:w-[calc(100%-2rem)] sm:px-5",
           isScrolled
-            ? "glass-surface rounded-2xl border border-white/50 shadow-[0_10px_35px_rgba(15,23,42,0.12)] dark:border-white/15 md:max-w-5xl"
-            : "rounded-none border border-transparent bg-transparent shadow-none md:max-w-6xl",
+            ? "glass-surface md:max-w-5xl"
+            : "glass-surface md:max-w-6xl",
         )}
       >
         <Link
@@ -51,16 +66,22 @@ export default function Header({ homePath = "" }: { homePath?: string } = {}) {
           className="flex items-center"
           aria-label="Inicio"
         >
-          {mounted && (
-            <Image
-              src={theme === "dark" ? "/logo/logo-w.png" : "/logo/logo-b.png"}
-              width={96}
-              height={56}
-              alt="SC WebStudio"
-              className="h-auto w-20 sm:w-24"
-              priority
-            />
-          )}
+          <Image
+            src="/logo/logo-w.png"
+            width={96}
+            height={56}
+            alt="SC WebStudio"
+            className={`h-auto w-20 sm:w-24 ${overHero ? "block" : "hidden dark:block"}`}
+            priority
+          />
+          <Image
+            src="/logo/logo-b.png"
+            width={96}
+            height={56}
+            alt="SC WebStudio"
+            className={`h-auto w-20 sm:w-24 ${overHero ? "hidden" : "block dark:hidden"}`}
+            priority
+          />
         </Link>
 
         <nav
@@ -90,7 +111,10 @@ export default function Header({ homePath = "" }: { homePath?: string } = {}) {
         <div className="hidden items-center gap-3 md:flex">
           {mounted && (
             <div className="glass-surface flex items-center gap-2 rounded-full px-2 py-1.5">
-              <Sun size={13} className="text-amber-500" />
+              <Sun
+                size={13}
+                className="text-neutral-600 dark:text-neutral-300"
+              />
               <Switch
                 checked={theme === "dark"}
                 onCheckedChange={(checked) =>
@@ -98,7 +122,10 @@ export default function Header({ homePath = "" }: { homePath?: string } = {}) {
                 }
                 aria-label="Cambiar tema"
               />
-              <Moon size={13} className="text-indigo-400" />
+              <Moon
+                size={13}
+                className="text-neutral-600 dark:text-neutral-300"
+              />
             </div>
           )}
           <Link
@@ -124,6 +151,8 @@ export default function Header({ homePath = "" }: { homePath?: string } = {}) {
           </Link>
           <button
             type="button"
+            id="studio-menu-toggle"
+            aria-controls="studio-mobile-menu"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileMenuOpen}
@@ -142,6 +171,7 @@ export default function Header({ homePath = "" }: { homePath?: string } = {}) {
           pointerEvents: mobileMenuOpen ? "auto" : "none",
         }}
         transition={{ duration: 0.3 }}
+        id="studio-mobile-menu"
         aria-hidden={!mobileMenuOpen}
         style={{ visibility: mobileMenuOpen ? "visible" : "hidden" }}
         className="pointer-events-none mx-auto mt-2 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] md:hidden"
@@ -160,14 +190,14 @@ export default function Header({ homePath = "" }: { homePath?: string } = {}) {
             ))}
             <Link
               href={`${homePath}#contacto`}
-              className="mt-1 rounded-xl border border-neutral-900/10 bg-neutral-900 px-3 py-2 text-center text-sm font-medium text-white dark:border-white/20 dark:bg-white dark:text-neutral-900"
+              className="glass-button mt-1 px-3 py-3 text-center text-sm font-medium text-neutral-900 dark:text-white"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Agendar llamada
+              Cuéntanos tu idea
             </Link>
           </nav>
         </div>
       </motion.div>
     </header>
-  )
+  );
 }

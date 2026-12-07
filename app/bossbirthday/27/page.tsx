@@ -9,6 +9,8 @@ type BossBirthday27PageProps = {
 }
 
 export const metadata: Metadata = {
+  alternates: { canonical: null },
+  twitter: null,
   title: birthday27.title,
   description: birthday27.description,
   robots: {

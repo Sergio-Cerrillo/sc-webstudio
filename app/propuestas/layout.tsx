@@ -2,6 +2,9 @@ import type { Metadata } from "next"
 import "./studio-proposals.css"
 
 export const metadata: Metadata = {
+  alternates: { canonical: null },
+  openGraph: null,
+  twitter: null,
   title: {
     default: "Propuestas privadas · SC WebStudio",
     template: "%s · Propuestas",

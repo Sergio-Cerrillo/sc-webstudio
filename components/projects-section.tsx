@@ -1,248 +1,300 @@
-"use client"
+"use client";
 
-import { useRef } from "react"
-import { motion, useInView } from "framer-motion"
-import Image from "next/image"
-import RotatingCard from "./rotating-card"
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import Reveal from "./reveal";
+
 import {
-	Dialog,
-	DialogContent,
-	DialogDescription,
-	DialogHeader,
-	DialogTitle,
-	DialogTrigger,
-} from "@/components/ui/dialog"
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 interface Project {
-	title: string
-	category: string
-	image: string
-	description: string
+  title: string;
+  category: string;
+  image: string;
+  description: string;
 }
 
 const projects: Project[] = [
-	{
-		title: "Plataforma digital a medida",
-		category: "Gestión integral",
-		image: "/happycheese.png",
-		description:
-			"Diseñamos y desarrollamos una plataforma propia que centraliza toda la operativa de la empresa: catálogo de productos, sabores, precios, porciones y tiendas, gestión de pedidos y pagos, paneles analíticos en tiempo real, automatizaciones y comunicaciones transaccionales. Además, se creó una experiencia web optimizada para la captación y conversión de clientes, conectada directamente con el sistema de gestión interno.",
-	},
-	{
-		title: "Sistema de gestión integral",
-		category: "Gestión integral",
-		image: "/lify.png",
-		description:
-			"Creamos una plataforma a medida que unifica presencia digital, operaciones y administración en un único ecosistema. La solución integra una web corporativa optimizada, gestión de maquinaria, control de recaudaciones, seguimiento de inventario, administración de clientes y un sistema avanzado de usuarios con roles y permisos personalizados. Los operadores pueden acceder de forma segura mediante credenciales para consultar, gestionar y supervisar toda la actividad desde una interfaz intuitiva y moderna, complementada con herramientas de localización geográfica, visualización en tiempo real y una experiencia de usuario adaptada a cualquier dispositivo.",
-	},
-	{
-		title: "Gimnasio con reservas online",
-		category: "Gestión integral",
-		image: "/soro.png",
-		description:
-			"Desarrollo de una experiencia web moderna y una plataforma de administración que centraliza la gestión de clases, reservas, horarios y usuarios, permitiendo optimizar la operativa del centro y mejorar la experiencia de los socios mediante herramientas digitales intuitivas y escalables.",
-	},
-	{
-		title: "Digitalización de PYME",
-		category: "Desarrollo Web",
-		image: "/asce.png",
-		description:
-			"Diseño y desarrollo de una plataforma web moderna con páginas de servicios, experiencia responsive, modos claro y oscuro, arquitectura optimizada para SEO y una interfaz orientada a transmitir confianza, profesionalidad y facilitar la captación de nuevos clientes.",
-	},
-	{
-		title: "Gestión de reservas",
-		category: "Desarrollo Web",
-		image: "/reserva-min.png",
-		description:
-			"Integración y mejoría constante de un sistema de reservas optimizado y adaptado al tipo de negocio al que pertenece el cliente.",
-	},
-	{
-		title: "Dashboard analítico",
-		category: "Digitalización",
-		image: "/dashboard-min.png",
-		description:
-			"Controlar tu negocio y sus ventas con una vista global sobre el 100% de tus productos es verdaderamente necesario. Desarrollo de dashboard adaptado al tipo de producto del local adaptado a la necesidad de control de la empresa.",
-	},
-	{
-		title: "App de aprendizaje de idiomas",
-		category: "Aplicación Móvil",
-		image: "/talk-min.jpg",
-		description:
-			"Desarrollo de una idea creativa nacida de la necesidad de tener que aprender idiomas y la falta de herramientas que existen para ello. Conectamos a personas con necesidades similares a la hora de aprender un idioma, pero siendo polos opuestos.",
-	},
-	{
-		title: "Web informativa",
-		category: "Desarrollo Web",
-		image: "/plur-min.png",
-		description:
-			"La empresa solicitó mejorar y actualizar su antigua web. Desarrollamos una web completamente nueva, integrando los colores de su marca. Destacamos los servicios en relación al público que se pretendía enfocar la web.",
-	},
-	{
-		title: "Digitalización de PYME",
-		category: "Desarrollo Web",
-		image: "/digital-min.png",
-		description:
-			"La empresa quería tener presencia digital y desarrollamos una Web adaptada a las necesidades del cliente. Trasmitiendo la seriedad del tipo de negocio al que pertenece, pero manteniendo la transparencia e información que aportan al cliente.",
-	},
-]
+  {
+    title: "Productos y pedidos en un solo lugar",
+    category: "Tienda y gestión",
+    image: "/happycheese.png",
+    description:
+      "Un catálogo conectado con la gestión del negocio: productos, precios, tiendas, pedidos y pagos. La web y la herramienta interna trabajan con la misma información.",
+  },
+  {
+    title: "Toda la gestión, conectada",
+    category: "Herramienta a medida",
+    image: "/lify.png",
+    description:
+      "Una plataforma para organizar maquinaria, inventario, clientes y recaudaciones. Cada persona accede a las herramientas que necesita según su función.",
+  },
+  {
+    title: "Clases y reservas desde el móvil",
+    category: "Reservas online",
+    image: "/soro.png",
+    description:
+      "Una web y un panel para gestionar las clases, los horarios, las reservas y los usuarios de un gimnasio desde un mismo lugar.",
+  },
+  {
+    title: "Una presencia online renovada",
+    category: "Página web",
+    image: "/asce.png",
+    description:
+      "Una web corporativa para explicar los servicios de la empresa y facilitar el contacto. Con diseño para móvil, temas claro y oscuro y una estructura preparada para buscadores.",
+  },
+  {
+    title: "Reservas online sin llamadas",
+    category: "Reservas online",
+    image: "/reserva-min.png",
+    description:
+      "Un sistema de reservas adaptado a la forma de trabajar del negocio, con mejoras continuas según sus necesidades.",
+  },
+  {
+    title: "Los datos de tu negocio, a mano",
+    category: "Gestión del negocio",
+    image: "/dashboard-min.png",
+    description:
+      "Un panel para consultar ventas y productos con una visión de conjunto, adaptado a la información que la empresa necesita controlar.",
+  },
+  {
+    title: "Una aplicación para aprender idiomas",
+    category: "Aplicación móvil",
+    image: "/talk-min.jpg",
+    description:
+      "Una idea convertida en aplicación: conectar a personas con necesidades complementarias para practicar y aprender idiomas.",
+  },
+  {
+    title: "Una web profesional para darse a conocer",
+    category: "Página web",
+    image: "/plur-min.png",
+    description:
+      "Renovación de una web informativa con los colores de la marca y una presentación de servicios pensada para las personas a las que se dirige.",
+  },
+  {
+    title: "El primer paso de un negocio en internet",
+    category: "Página web",
+    image: "/digital-min.png",
+    description:
+      "Una web para dar presencia online a la empresa y explicar su actividad con la información que necesitan sus clientes.",
+  },
+];
 
 export default function ProjectsSection() {
-	const gridRef = useRef(null)
-	const isInView = useInView(gridRef, { once: true, amount: 0.1 })
-	const featuredProject = projects[0]
-	const restProjects = projects.slice(1)
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const reduced = useReducedMotion();
 
-	return (
-		<section
-			className="relative overflow-hidden py-24 md:py-32 bg-transparent"
-			id="proyectos"
-		>
-			<div className="container mx-auto px-4 md:px-6">
-				<motion.div
-					initial={{ opacity: 0, y: 20 }}
-					whileInView={{ opacity: 1, y: 0, scale: 1 }}
-					viewport={{ once: true, amount: 0.2 }}
-					transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-				>
-					<div className="mb-16 text-center">
-						<span className="glass-surface inline-flex items-center rounded-full px-4 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-700 dark:text-neutral-300">
-							Casos reales
-						</span>
-						<h2 className="mt-5 text-3xl md:text-5xl font-light tracking-[-0.02em] text-black dark:text-white">
-							Proyectos Destacados
-						</h2>
-						<p className="mt-5 text-base md:text-lg font-light text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-							Soluciones que han transformado la presencia digital de nuestros
-							clientes.
-						</p>
-					</div>
-					<div className="space-y-6" ref={gridRef}>
-						<Dialog>
-							<motion.div
-								initial={{ opacity: 0, y: 28 }}
-								animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-								transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-							>
-								<RotatingCard>
-									<DialogTrigger asChild>
-										<div className="glass-card group cursor-pointer overflow-hidden lg:grid lg:grid-cols-2 lg:items-stretch">
-											<div className="relative h-72 overflow-hidden md:h-80 lg:h-full">
-												<Image
-													src={featuredProject.image || "/placeholder.svg"}
-													alt={featuredProject.title}
-													fill
-													className="object-cover transition-transform duration-700 group-hover:scale-105"
-												/>
-												<div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-												<div className="absolute left-4 top-4 rounded-full border border-white/35 bg-black/30 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-white whitespace-nowrap backdrop-blur-md">
-													{featuredProject.category}
-												</div>
-											</div>
-											<div className="flex h-full flex-col justify-between p-6 md:p-8">
-												<div>
-													<h3 className="text-2xl md:text-3xl font-medium text-black dark:text-white">
-														{featuredProject.title}
-													</h3>
-													<p className="mt-4 text-sm md:text-base leading-relaxed font-light text-gray-600 dark:text-gray-300">
-														{featuredProject.description}
-													</p>
-												</div>
-												<span className="mt-6 inline-flex w-fit rounded-full border border-white/20 bg-black/20 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md">
-													Ver caso completo
-												</span>
-											</div>
-										</div>
-									</DialogTrigger>
-								</RotatingCard>
-							</motion.div>
-							<DialogContent className="sm:max-w-[760px] glass-card border-white/20 bg-white/80 dark:bg-black/70">
-								<DialogHeader>
-									<DialogTitle className="text-black dark:text-white text-2xl font-medium">
-										{featuredProject.title}
-									</DialogTitle>
-								</DialogHeader>
-								<div className="relative mt-4 h-80 w-full overflow-hidden rounded-2xl">
-									<Image
-										src={featuredProject.image || "/placeholder.svg"}
-										alt={featuredProject.title}
-										fill
-										className="object-contain"
-									/>
-								</div>
-								<DialogDescription className="mt-4 text-base leading-relaxed text-gray-600 dark:text-gray-300">
-									{featuredProject.description}
-								</DialogDescription>
-							</DialogContent>
-						</Dialog>
+  useEffect(() => {
+    const element = track.current;
+    if (!element) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const slides = Array.from(element.children) as HTMLElement[];
+        let nearest = 0;
+        let distance = Infinity;
+        slides.forEach((slide, index) => {
+          const delta = Math.abs(
+            slide.offsetLeft -
+              (slides[0]?.offsetLeft ?? 0) -
+              element.scrollLeft,
+          );
+          if (delta < distance) {
+            distance = delta;
+            nearest = index;
+          }
+        });
+        setActive(nearest);
+      });
+    };
+    element.addEventListener("scroll", update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    update();
+    return () => {
+      element.removeEventListener("scroll", update);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
-						<div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-							{restProjects.map((project, index) => (
-								<Dialog key={project.title}>
-									<motion.div
-										initial={{ opacity: 0, y: 30 }}
-										animate={
-											isInView
-												? { opacity: 1, y: 0 }
-												: { opacity: 0, y: 30 }
-										}
-										transition={{ duration: 0.65, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-									>
-										<RotatingCard>
-											<DialogTrigger asChild>
-												<div className="glass-card group flex h-full cursor-pointer flex-col overflow-hidden">
-													<div className="relative h-64 overflow-hidden">
-														<Image
-															src={project.image || "/placeholder.svg"}
-															alt={project.title}
-															fill
-															className="object-cover transition-transform duration-700 group-hover:scale-110"
-														/>
-														<div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-														<div className="absolute left-4 top-4 rounded-full border border-white/30 bg-black/25 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-white whitespace-nowrap backdrop-blur-md">
-															{project.category}
-														</div>
-														<div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-															<span className="rounded-full border border-white/35 bg-black/30 px-4 py-2 text-white text-xs font-medium tracking-[0.16em] uppercase backdrop-blur-md">
-																Ver proyecto
-															</span>
-														</div>
-													</div>
-													<div className="flex flex-1 flex-col p-6">
-														<h3 className="text-xl font-medium text-black dark:text-white">
-															{project.title}
-														</h3>
-														<p className="mt-3 text-sm leading-relaxed font-light text-gray-600 dark:text-gray-300 line-clamp-4">
-															{project.description}
-														</p>
-													</div>
-												</div>
-											</DialogTrigger>
-										</RotatingCard>
-									</motion.div>
-									<DialogContent className="sm:max-w-[700px] glass-card border-white/20 bg-white/80 dark:bg-black/70">
-										<DialogHeader>
-											<DialogTitle className="text-black dark:text-white text-2xl font-medium">
-												{project.title}
-											</DialogTitle>
-										</DialogHeader>
-										<div className="relative h-80 w-full overflow-hidden rounded-2xl mt-4">
-											<Image
-												src={project.image || "/placeholder.svg"}
-												alt={project.title}
-												fill
-												className="object-contain"
-											/>
-										</div>
-										<DialogDescription className="mt-4 text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-											{project.description}
-										</DialogDescription>
-									</DialogContent>
-								</Dialog>
-							))}
-						</div>
-					</div>
-				</motion.div>
-			</div>
-		</section>
-	)
+  const goTo = (index: number) => {
+    const element = track.current;
+    const slide = element?.children[
+      Math.max(0, Math.min(projects.length - 1, index))
+    ] as HTMLElement | undefined;
+    if (!element || !slide) return;
+    element.scrollTo({
+      left: slide.offsetLeft - (element.children[0] as HTMLElement).offsetLeft,
+      behavior: reduced ? "instant" : "smooth",
+    });
+  };
+
+  return (
+    <section
+      id="proyectos"
+      className="studio-section portfolio-section"
+      aria-labelledby="projects-title"
+    >
+      <div className="studio-container">
+        <Reveal className="portfolio-heading">
+          <div>
+            <p className="eyebrow">02 — Proyectos seleccionados</p>
+            <h2 id="projects-title" className="section-title">
+              Ideas que ya
+              <br />
+              tienen forma.
+            </h2>
+          </div>
+          <p className="section-lead">
+            Una selección de los proyectos que hemos desarrollado. Diferentes
+            negocios, necesidades concretas.
+          </p>
+        </Reveal>
+        <Reveal>
+          <div
+            className="portfolio-carousel"
+            role="region"
+            aria-roledescription="carrusel"
+            aria-label="Proyectos del estudio"
+          >
+            <div
+              className="project-track"
+              id="project-track"
+              ref={track}
+              tabIndex={0}
+              aria-label="Desliza o usa las flechas del teclado para recorrer los proyectos"
+              onKeyDown={(event) => {
+                if (event.target !== event.currentTarget) return;
+                if (event.key === "ArrowRight") {
+                  event.preventDefault();
+                  goTo(active + 1);
+                }
+                if (event.key === "ArrowLeft") {
+                  event.preventDefault();
+                  goTo(active - 1);
+                }
+                if (event.key === "Home") {
+                  event.preventDefault();
+                  goTo(0);
+                }
+                if (event.key === "End") {
+                  event.preventDefault();
+                  goTo(projects.length - 1);
+                }
+              }}
+            >
+              {projects.map((project, index) => (
+                <article
+                  className="project-slide"
+                  key={project.image}
+                  role="group"
+                  aria-roledescription="diapositiva"
+                  aria-label={`${index + 1} de ${projects.length}: ${project.title}`}
+                >
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <button
+                        type="button"
+                        className="project-trigger"
+                        aria-label={`Ver proyecto: ${project.title}`}
+                      >
+                        <span className="project-image">
+                          <Image
+                            src={project.image}
+                            alt={project.title}
+                            fill
+                            sizes="(max-width: 767px) 85vw, (max-width: 1280px) 76vw, 920px"
+                            className="object-cover"
+                          />
+                        </span>
+                        <span className="project-slide-meta">
+                          <span>{project.category}</span>
+                          <span>{String(index + 1).padStart(2, "0")}</span>
+                        </span>
+                        <span className="project-open">
+                          Explorar proyecto <span aria-hidden="true">↗</span>
+                        </span>
+                      </button>
+                    </DialogTrigger>
+                    <div className="project-caption">
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                    </div>
+                    <DialogContent className="project-dialog sm:max-w-[760px] max-h-[90svh] overflow-y-auto">
+                      <DialogHeader>
+                        <DialogTitle className="text-2xl">
+                          {project.title}
+                        </DialogTitle>
+                      </DialogHeader>
+                      <div className="relative h-64 sm:h-96">
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          sizes="(max-width: 760px) 90vw, 720px"
+                          className="object-contain"
+                        />
+                      </div>
+                      <DialogDescription className="text-base leading-relaxed">
+                        {project.description}
+                      </DialogDescription>
+                    </DialogContent>
+                  </Dialog>
+                </article>
+              ))}
+            </div>
+            <div className="portfolio-controls">
+              <div className="portfolio-position">
+                <span aria-live="polite" aria-atomic="true">
+                  {String(active + 1).padStart(2, "0")}{" "}
+                  <span className="muted-text">
+                    / {String(projects.length).padStart(2, "0")}
+                  </span>
+                </span>
+                <span className="portfolio-progress" aria-hidden="true">
+                  <span
+                    style={{
+                      width: `${((active + 1) / projects.length) * 100}%`,
+                    }}
+                  />
+                </span>
+              </div>
+              <span className="portfolio-hint">Desliza para explorar</span>
+              <div className="portfolio-arrows">
+                <button
+                  type="button"
+                  aria-label="Proyecto anterior"
+                  aria-controls="project-track"
+                  onClick={() => goTo(active - 1)}
+                  disabled={active === 0}
+                >
+                  <ArrowLeft size={20} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Proyecto siguiente"
+                  aria-controls="project-track"
+                  onClick={() => goTo(active + 1)}
+                  disabled={active === projects.length - 1}
+                >
+                  <ArrowRight size={20} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
 }

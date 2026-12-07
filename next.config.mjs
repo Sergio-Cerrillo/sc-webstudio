@@ -14,9 +14,6 @@ const nextConfig = {
       { pathname: '/*.svg' },
     ],
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   webpack: (config, { isServer }) => {
     // Optional local escape hatch for machines with very little free disk.
     if (process.env.SC_BUILD_MEMORY_CACHE === '1') config.cache = false;
