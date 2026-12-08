@@ -111,6 +111,25 @@ try {
     assert.equal(scripts.length, 1);
     const schema = JSON.parse(scripts[0][1]);
     assert.ok(schema["@graph"].length >= 2);
+    assert.match(html, /<header\b[^>]*>\s*<div\b[^>]*\bdata-nosnippet=""/, path);
+    assert.match(html, /<footer\b[^>]*>\s*<div\b[^>]*\bdata-nosnippet=""/, path);
+    if (path === "/") {
+      const website = schema["@graph"].find((node) => node["@type"] === "WebSite");
+      assert.equal(website?.name, "SC WebStudio");
+      assert.equal(website?.alternateName, "SCWebStudio");
+      assert.equal(website?.url, `${canonicalOrigin}/`);
+
+      const icon = [...html.matchAll(/<link\b[^>]*>/g)]
+        .map((match) => match[0])
+        .find((tag) => attribute(tag, "rel") === "icon");
+      assert.equal(attribute(icon || "", "sizes"), "96x96");
+      const iconResponse = await fetch(new URL(attribute(icon, "href"), origin));
+      assert.equal(iconResponse.status, 200);
+      assert.equal(iconResponse.headers.get("content-type"), "image/png");
+      const png = Buffer.from(await iconResponse.arrayBuffer());
+      assert.equal(png.readUInt32BE(16), 96);
+      assert.equal(png.readUInt32BE(20), 96);
+    }
     for (const match of html.matchAll(/<(?:img|script|link)\b[^>]*>/g)) {
       const tag = match[0];
       const src =

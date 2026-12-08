@@ -1,0 +1,137 @@
+.ryanair-concept {
+  --midnight: #031b49;
+  --yellow: #ffda00;
+  --journey-progress: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  color: #fff;
+  background: var(--midnight);
+  font-family: Arial, Helvetica, sans-serif;
+  color-scheme: dark;
+}
+.ryanair-concept *, .ryanair-concept *::before, .ryanair-concept *::after { box-sizing: border-box; }
+html:has(.ryanair-concept) { background: #031b49; }
+.ryanair-concept a { color: inherit; text-decoration: none; }
+.ryanair-concept button { font: inherit; }
+.ryanair-concept :is(a, button):focus-visible { outline: 3px solid var(--yellow); outline-offset: 7px; }
+
+/* A single constant veil sits between the film and every foreground element. */
+.ryanair-concept .flight-background { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #7db7e5; }
+.ryanair-concept .flight-background video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.ryanair-concept .flight-background::after { content: ''; position: absolute; inset: 0; background: rgba(3, 18, 44, .48); pointer-events: none; }
+
+.ryanair-concept .site-nav { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 100px; padding: 0 5vw; }
+.ryanair-concept .brand-mark { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 900; letter-spacing: -.06em; }
+.ryanair-concept .brand-symbol { color: var(--yellow); font-size: 32px; }
+.ryanair-concept .site-nav nav { display: flex; align-items: center; gap: 38px; }
+.ryanair-concept .nav-destinations { font-size: 14px; font-weight: 700; }
+.ryanair-concept .nav-destinations:hover { color: var(--yellow); }
+.ryanair-concept .nav-cta { display: inline-flex; align-items: center; gap: 26px; background: var(--yellow); color: var(--midnight); padding: 17px 22px; font-size: 13px; font-weight: 800; }
+.ryanair-concept .nav-cta:hover { background: #fff; }
+
+/* Without motion enhancement the same content remains readable in document flow. */
+.ryanair-concept .flight-stage { position: relative; }
+.ryanair-concept .flight-panel { position: relative; display: flex; align-items: center; min-height: 100svh; padding: 130px 8vw 95px; scroll-margin-top: 85px; }
+.ryanair-concept[data-cinematic] .flight-stage { height: 100svh; overflow: hidden; }
+.ryanair-concept[data-cinematic] .flight-track { display: flex; height: 100%; width: 100%; will-change: transform; }
+.ryanair-concept[data-cinematic] .flight-panel { flex: 0 0 100%; width: 100%; height: 100%; min-width: 0; min-height: 0; scroll-margin-top: 0; }
+.ryanair-concept .hero-copy { width: 100%; }
+.ryanair-concept h1, .ryanair-concept h2 { margin: 0; font-weight: 900; letter-spacing: -.075em; text-shadow: 0 4px 18px rgba(0,0,0,.2); }
+.ryanair-concept h1 { font-size: clamp(80px, 12.5vw, 220px); line-height: .86; }
+.ryanair-concept h1 > span { display: block; margin: .13em 0 0 4vw; }
+.ryanair-concept h1 em { font-style: normal; color: var(--yellow); }
+.ryanair-concept .primary-cta { display: inline-flex; justify-content: space-between; align-items: center; gap: 45px; border: 0; padding: 21px 27px; color: var(--midnight); background: var(--yellow); font-size: 16px; font-weight: 800; line-height: 1.3; }
+.ryanair-concept a.primary-cta:hover { background: #fff; }
+.ryanair-concept .hero-copy .primary-cta { margin: 42px 0 0 4vw; }
+.ryanair-concept .scroll-cue { position: absolute; bottom: 42px; left: 50%; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: var(--yellow); transform: translateX(-50%); }
+.ryanair-concept .scroll-cue svg { animation: flight-scroll-cue 2s ease-in-out infinite; }
+@keyframes flight-scroll-cue { 50% { transform: translateY(5px); } }
+.ryanair-concept .explore-scene h2 { font-size: clamp(72px, 11vw, 190px); line-height: .94; }
+.ryanair-concept .explore-scene h2 span { display: block; margin: .12em 0 0 6vw; color: var(--yellow); }
+
+.ryanair-concept .destination-copy { width: 100%; }
+.ryanair-concept .destination-title { font-size: clamp(86px, var(--city-size), 350px); line-height: .92; }
+.ryanair-concept .destination-yellow .destination-title { color: var(--yellow); }
+.ryanair-concept .destination-action { display: flex; justify-content: space-between; align-items: end; gap: 30px; max-width: 980px; margin: 46px 0 0 1vw; }
+.ryanair-concept .destination-fare { display: flex; flex-direction: column; gap: 8px; margin: 0; font-size: 16px; }
+.ryanair-concept .destination-fare strong { font-size: clamp(44px, 5vw, 76px); line-height: 1; letter-spacing: -.065em; }
+.ryanair-concept .destination-fare strong span { font-size: .5em; vertical-align: top; letter-spacing: -.02em; }
+.ryanair-concept .destination-cta { display: inline-flex; align-items: center; gap: 38px; padding: 16px 0; border-bottom: 2px solid var(--yellow); font-size: 19px; font-weight: 700; }
+.ryanair-concept .destination-cta:hover { color: var(--yellow); }
+
+.ryanair-concept .arrival-scene {
+  position: relative; z-index: 1; display: flex; align-items: center;
+  min-height: 100svh; padding: 140px 8vw 110px;
+  background: var(--midnight); border-top: 4px solid var(--yellow);
+  scroll-margin-top: 0;
+}
+.ryanair-concept .arrival-scene h2 { text-shadow: none; }
+.ryanair-concept .booking-content { width: 100%; max-width: 1260px; margin: auto; }
+.ryanair-concept .booking-content h2 { font-size: clamp(66px, 8.3vw, 135px); line-height: .94; }
+.ryanair-concept .booking-content h2 span { color: var(--yellow); }
+.ryanair-concept .flight-search { display: grid; grid-template-columns: 1.3fr 1fr 1.15fr .8fr; gap: 0; margin-top: 44px; padding: 25px 0; border-top: 1px solid rgba(255,255,255,.65); border-bottom: 1px solid rgba(255,255,255,.65); }
+.ryanair-concept .search-field { display: flex; flex-direction: column; gap: 13px; min-width: 0; padding: 0 22px; border-left: 1px solid rgba(255,255,255,.35); }
+.ryanair-concept .search-field:first-child { padding-left: 0; border-left: 0; }
+.ryanair-concept .search-field > span { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; }
+.ryanair-concept .search-field strong { font-size: clamp(16px, 1.6vw, 23px); line-height: 1.25; }
+.ryanair-concept .search-submit { margin-top: 27px; min-width: 290px; }
+.ryanair-concept .back-top { position: absolute; right: 5vw; bottom: 35px; display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; }
+.ryanair-concept .journey-line { position: fixed; z-index: 20; inset: auto 0 0; height: 3px; background: rgba(255,255,255,.15); pointer-events: none; }
+.ryanair-concept .journey-line span { display: block; height: 100%; background: var(--yellow); transform-origin: left center; transform: scaleX(var(--journey-progress)); }
+
+@media (max-width: 900px) {
+  .ryanair-concept .site-nav { height: 80px; }
+  .ryanair-concept .flight-panel { padding: 110px 7vw 80px; }
+  .ryanair-concept .arrival-scene { padding: 120px 7vw 95px; }
+  .ryanair-concept h1 { font-size: 12.5vw; }
+  .ryanair-concept .booking-content h2 { font-size: 9.5vw; }
+  .ryanair-concept .search-field { padding: 0 13px; }
+  .ryanair-concept .search-field strong { font-size: 17px; }
+}
+@media (max-width: 600px) {
+  .ryanair-concept .site-nav { height: 76px; gap: 16px; padding: 0 6vw; }
+  .ryanair-concept .brand-mark { font-size: 22px; gap: 6px; }
+  .ryanair-concept .brand-symbol { font-size: 25px; }
+  .ryanair-concept .site-nav nav { gap: 16px; }
+  .ryanair-concept .nav-destinations { display: none; }
+  .ryanair-concept .nav-cta { padding: 13px 15px; gap: 15px; font-size: 11px; }
+  .ryanair-concept .flight-panel { padding: 100px 7vw 75px; }
+  .ryanair-concept .arrival-scene { padding: 110px 7vw 100px; }
+  .ryanair-concept h1 { font-size: 13vw; line-height: .93; }
+  .ryanair-concept h1 > span { margin-left: 0; }
+  .ryanair-concept .hero-copy .primary-cta { margin: 35px 0 0; }
+  .ryanair-concept .primary-cta { padding: 19px 22px; font-size: 14px; gap: 28px; }
+  .ryanair-concept .explore-scene h2 { font-size: 13vw; line-height: 1; }
+  .ryanair-concept .explore-scene h2 span { margin-left: 0; }
+  .ryanair-concept .destination-title { font-size: var(--city-size); letter-spacing: -.08em; }
+  .ryanair-concept .destination-action { flex-direction: column; align-items: start; gap: 25px; margin-top: 34px; }
+  .ryanair-concept .destination-fare { font-size: 14px; }
+  .ryanair-concept .destination-fare strong { font-size: 56px; }
+  .ryanair-concept .destination-cta { font-size: 17px; padding: 12px 0; }
+  .ryanair-concept .booking-content h2 { font-size: 12.3vw; }
+  .ryanair-concept .flight-search { grid-template-columns: 1.3fr 1fr; gap: 24px 12px; margin-top: 28px; padding: 23px 0; }
+  .ryanair-concept .search-field { padding: 0; border: 0; gap: 8px; }
+  .ryanair-concept .search-field > span { font-size: 12px; }
+  .ryanair-concept .search-field strong { font-size: 16px; }
+  .ryanair-concept .search-submit { width: 100%; min-width: 0; margin-top: 22px; }
+  .ryanair-concept .scroll-cue { bottom: 24px; width: 40px; height: 40px; }
+}
+@media (max-height: 650px) and (min-width: 601px) {
+  .ryanair-concept .flight-panel { padding-top: 95px; padding-bottom: 40px; }
+  .ryanair-concept h1 { font-size: min(11vw, 25vh); }
+  .ryanair-concept .hero-copy .primary-cta { margin-top: 25px; }
+  .ryanair-concept .booking-content h2 { font-size: min(7vw, 17vh); }
+  .ryanair-concept .flight-search { margin-top: 25px; padding: 16px 0; }
+  .ryanair-concept .search-submit { margin-top: 18px; }
+  .ryanair-concept .destination-title { font-size: min(var(--city-size), 33vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ryanair-concept .scroll-cue svg { animation: none; }
+  .ryanair-concept .journey-line { display: none; }
+}
+@media (max-height: 650px) and (max-width: 600px) {
+  .ryanair-concept .flight-panel { padding-top: 90px; padding-bottom: 35px; }
+  .ryanair-concept .flight-search { margin-top: 20px; padding: 18px 0; gap: 18px 12px; }
+  .ryanair-concept .search-submit { margin-top: 18px; }
+}

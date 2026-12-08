@@ -1,0 +1,43 @@
+.mc-experience {
+  --mc-video-scale: 1.025;
+  --mc-green: #003d2b;
+  --mc-paper: #f5f2e8;
+  --mc-gold: #e9d39a;
+  position: relative; isolation: isolate; background: var(--mc-green); color: var(--mc-paper);
+  font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased;
+}
+.mc-experience *, .mc-experience *::before, .mc-experience *::after { box-sizing: border-box; }
+.mc-experience a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.mc-experience a:focus-visible, .mc-experience button:focus-visible { outline: 2px solid currentColor; outline-offset: 7px; }
+.mc-hero-header { position: absolute; z-index: 3; top: 20px; inset-inline: 5.5vw; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 12px 6px 16px; border: 1px solid #fff9; border-radius: 16px; background: #f5f2e8f5; color: var(--mc-green); }
+.mc-hero-brand { display: flex; flex: none; }
+.mc-hero-brand img { display: block; width: 48px; height: 48px; object-fit: contain; }
+.mc-hero-header nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(14px, 3vw, 42px); font-size: 13px; font-weight: 600; }
+.mc-hero-header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mc-hero-header .mc-hero-shop { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 99px; background: var(--mc-green); color: var(--mc-paper); }
+.mc-hero-header .mc-hero-shop:focus-visible { outline-color: var(--mc-green); outline-offset: 2px; }
+.mc-stage { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; isolation: isolate; }
+.mc-experience[data-video-hidden="true"] .mc-stage { visibility: hidden; }
+.mc-video-run { position: relative; height: 210svh; pointer-events: none; }
+.mc-interlude, .mc-purchase { position: relative; z-index: 2; background: var(--mc-paper); }
+.mc-video-shell { position: absolute; inset: 0; transform: scale(var(--mc-video-scale)); }
+.mc-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; }
+.mc-brand { display: inline-flex; gap: 11px; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+.mc-mark { display: grid; place-items: center; width: 33px; height: 33px; border: 1px solid currentColor; border-radius: 50%; font: italic 27px Georgia, serif; }
+@media (max-width: 700px) {
+  .mc-hero-header { top: 12px; inset-inline: 3vw; gap: 8px; padding: 5px 8px; border-radius: 12px; }
+  .mc-hero-brand img { width: 36px; height: 36px; }
+  .mc-hero-header nav { flex-wrap: wrap; gap: 4px clamp(8px, 2.5vw, 16px); font-size: 11px; }
+  .mc-hero-header .mc-hero-shop { gap: 4px; padding: 8px; }
+  .mc-hero-shop svg { display: none; }
+  .mc-brand { font-size: 11px; gap: 8px; }
+  .mc-mark { width: 29px; height: 29px; font-size: 23px; }
+  .mc-video-shell { inset: 9svh -30% auto; height: 63svh; }
+  .mc-video { object-position: 50% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-experience { --mc-video-scale: 1 !important; }
+  .mc-experience .mc-stage { position: relative; height: 100svh; min-height: 620px; margin-bottom: 0; visibility: visible; }
+  .mc-intro-run { display: none; }
+  .mc-outro-run { height: 0; }
+}

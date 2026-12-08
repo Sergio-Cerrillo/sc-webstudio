@@ -59,7 +59,8 @@ try {
       headers: { Origin: origin, "X-Forwarded-For": "qa-http", ...extra },
       body: new URLSearchParams(fields),
     });
-  const paths = ["/propuestas"];
+  const paths = ["/propuestas", "/propuestas/ryanair", "/propuestas/ryanair/flight-sky.png", "/propuestas/ryanair/avion-volando.mp4", "/propuestas/mercadona", "/propuestas/mercadona/hero-portada.jpg", "/propuestas/mercadona/hero.mp4", "/propuestas/mercadona/cesta-portada.jpg", "/propuestas/mercadona/cesta-animacion.mp4"];
+  paths.push("/propuestas/renfe", "/propuestas/renfe/ave-cinematic.png", "/propuestas/renfe/spanish-landscape.png", "/propuestas/renfe/tren-animacion.mp4", "/propuestas/renfe/tren-portada.jpg");
   for (const path of paths) {
     const r = await request(path);
     assert.equal(r.status, 307, path);
@@ -122,7 +123,56 @@ try {
     );
   }
   const catalogHTML = await (await request("/propuestas", { headers: { Cookie: cookie } })).text();
-  assert.match(catalogHTML, /No hay propuestas disponibles/);
+  assert.match(catalogHTML, /Ryanair/);
+  assert.match(catalogHTML, /href="\/propuestas\/mercadona"/);
+  assert.match(catalogHTML, /href="\/propuestas\/renfe"/);
+  const renfeHTML = await (await request("/propuestas/renfe", { headers: { Cookie: cookie } })).text();
+  assert.match(renfeHTML, /EL VIAJE/);
+  assert.match(renfeHTML, /id="destinos"/);
+  assert.match(renfeHTML, /<video[^>]*\ssrc="\/propuestas\/renfe\/tren-animacion\.mp4"/);
+  const trainRange = await request("/propuestas/renfe/tren-animacion.mp4", {
+    headers: { Cookie: cookie, Range: "bytes=0-1023" },
+  });
+  assert.equal(trainRange.status, 206);
+  assert.match(trainRange.headers.get("content-type"), /video\/mp4/);
+  assert.equal((await trainRange.arrayBuffer()).byteLength, 1024);
+  const mercadonaHTML = await (await request("/propuestas/mercadona", { headers: { Cookie: cookie } })).text();
+  const mercadonaVideos = [...mercadonaHTML.matchAll(/<video[^>]*\ssrc="([^"]+)"/g)];
+  assert.deepEqual(mercadonaVideos.map((match) => match[1]), ["/propuestas/mercadona/hero.mp4"]);
+  assert.match(mercadonaHTML, /MIL POSIBILIDADES/i);
+  for (const id of ["relato", "frescos", "productos", "esencia", "mc-online", "final"])
+    assert.ok(mercadonaHTML.includes(`id="${id}"`), `Sección Mercadona ausente: ${id}`);
+  assert.match(mercadonaHTML, /Empezar mi compra online/);
+  for (const image of ["produce-hero.png", "produce-basket.png"]) {
+    const privatePath = `/propuestas/mercadona/${image}`;
+    assert.equal((await request(privatePath)).status, 307);
+    assert.equal((await request(privatePath, { headers: { Cookie: cookie } })).status, 200);
+  }
+  for (const video of ["hero.mp4", "cesta-animacion.mp4"]) {
+    const range = await request(`/propuestas/mercadona/${video}`, {
+      headers: { Cookie: cookie, Range: "bytes=0-1023" },
+    });
+    assert.equal(range.status, 206, video);
+    assert.equal((await range.arrayBuffer()).byteLength, 1024, video);
+  }
+  assert.match(catalogHTML, /href="\/propuestas\/ryanair"/);
+  const landingHTML = await (await request("/propuestas/ryanair", { headers: { Cookie: cookie } })).text();
+  assert.match(landingHTML, /READY TO/);
+  assert.match(landingHTML, /De imaginarlo/);
+  assert.match(landingHTML, /id="flight-search"/);
+  assert.match(landingHTML, /aria-labelledby="booking-title"/);
+  assert.match(landingHTML, /Buscar vuelos/);
+  assert.match(landingHTML, /Sin reservas reales/);
+  assert.match(landingHTML, /type="button" aria-disabled="true"/);
+  assert.match(landingHTML, /Independent redesign concept/);
+  assert.doesNotMatch(landingHTML, /<video[^>]*\sposter=/);
+  assert.match(landingHTML, /src="\/propuestas\/ryanair\/avion-volando.mp4"/);
+  const videoRange = await request("/propuestas/ryanair/avion-volando.mp4", {
+    headers: { Cookie: cookie, Range: "bytes=0-1023" },
+  });
+  assert.equal(videoRange.status, 206);
+  assert.match(videoRange.headers.get("content-type"), /video\/mp4/);
+  assert.equal((await videoRange.arrayBuffer()).byteLength, 1024);
   assert.ok(!catalogHTML.includes("Germans Moya"));
   for (const path of [
     "/propuestas/construccions-germans-moya",

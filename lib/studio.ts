@@ -126,9 +126,9 @@ export const services = [
     slug: "digitalizacion-empresas-mallorca",
     title: "Digitaliza tu negocio",
     label: "Menos tareas. Más tiempo para tu negocio.",
-    seoTitle: "Digitalización de empresas y negocios en Mallorca",
+    seoTitle: "Digitalización de empresas en Mallorca",
     description:
-      "Te ayudamos a organizar reservas, gestionar clientes y simplificar las tareas que hoy te quitan tiempo.",
+      "Digitalizamos negocios en Mallorca con herramientas para gestionar reservas, pedidos y clientes y automatizar tareas repetitivas.",
     audience:
       "Para negocios que trabajan con hojas de cálculo, llamadas o herramientas desconectadas y quieren organizar mejor su actividad.",
     problem:
@@ -202,9 +202,9 @@ export const services = [
     slug: "seo-mallorca",
     title: "Aparece en Google",
     label: "Que te encuentren cuando te necesitan.",
-    seoTitle: "SEO en Mallorca para negocios | SC WebStudio",
+    seoTitle: "SEO en Mallorca para negocios",
     description:
-      "Revisamos tu web y mejoramos su base para que Google entienda qué ofreces y dónde trabajas.",
+      "Mejora la visibilidad de tu negocio en Google con SEO local en Mallorca. Revisamos la indexación, la estructura y el contenido de tu web.",
     audience:
       "Para empresas y profesionales que quieren mejorar la presencia de su web en buscadores y atraer visitas relacionadas con su actividad.",
     problem:

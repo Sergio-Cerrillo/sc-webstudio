@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
+  // Allow isolated checks while the normal development server is running.
+  distDir: process.env.SC_NEXT_DIST_DIR || ".next",
   trailingSlash: false,
   images: {
     unoptimized: false,

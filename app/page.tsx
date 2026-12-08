@@ -30,8 +30,9 @@ export default function Home() {
       {
         "@type": "WebSite",
         "@id": `${site.url}/#website`,
-        url: site.url,
+        url: `${site.url}/`,
         name: site.name,
+        alternateName: "SCWebStudio",
         inLanguage: "es",
         publisher: { "@id": `${site.url}/#organization` },
       },

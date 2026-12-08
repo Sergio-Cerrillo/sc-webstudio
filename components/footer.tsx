@@ -9,7 +9,7 @@ export default function Footer({ homePath = "" }: { homePath?: string } = {}) {
   const reduced = useReducedMotion();
   return (
     <footer className="studio-footer">
-      <div className="studio-container">
+      <div className="studio-container" data-nosnippet="">
         <motion.a
           href={`${homePath}#contacto`}
           className="footer-invitation"

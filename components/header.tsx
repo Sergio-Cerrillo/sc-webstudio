@@ -51,6 +51,7 @@ export default function Header({ homePath = "" }: { homePath?: string } = {}) {
       className={`studio-header pointer-events-none fixed inset-x-0 top-0 z-50 ${overHero ? "over-hero" : ""}`}
     >
       <motion.div
+        data-nosnippet=""
         initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -164,6 +165,7 @@ export default function Header({ homePath = "" }: { homePath?: string } = {}) {
       </motion.div>
 
       <motion.div
+        data-nosnippet=""
         initial={false}
         animate={{
           opacity: mobileMenuOpen ? 1 : 0,

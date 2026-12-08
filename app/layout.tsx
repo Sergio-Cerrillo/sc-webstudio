@@ -14,11 +14,11 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   ...pageMetadata(
-    "Diseño web en Mallorca | SC WebStudio",
-    "Creamos páginas web, tiendas online y aplicaciones para negocios de Mallorca. Diseño a medida, SEO y trato cercano. Cuéntanos tu proyecto.",
+    "SC WebStudio | Diseño web en Mallorca",
+    "SC WebStudio es un estudio de diseño web en Palma de Mallorca. Creamos páginas web, tiendas online y aplicaciones a medida para empresas y autónomos.",
     "/",
   ),
-  icons: { icon: "/logo/logo-b.png" },
+  icons: { icon: { url: "/favicon.png", type: "image/png", sizes: "96x96" } },
 };
 
 export default function RootLayout({
