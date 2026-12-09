@@ -2,8 +2,8 @@ export const site = {
   name: "SC WebStudio",
   url: "https://www.scwebstudio.tech",
   email: "info@scwebstudio.tech",
-  phone: "+34 692 526 521",
-  telephone: "+34692526521",
+  phone: "+34 675 812 885",
+  telephone: "+34675812885",
   instagram: "https://instagram.com/scwebstudio",
 };
 
@@ -257,6 +257,6 @@ export const homeFaq = [
   ],
   [
     "¿Cómo puedo contaros mi idea?",
-    "Puedes escribir a info@scwebstudio.tech, llamar al +34 692 526 521 o preparar un correo desde el formulario de esta página.",
+    `Puedes escribir a info@scwebstudio.tech, llamar al ${site.phone} o preparar un correo desde el formulario de esta página.`,
   ],
 ] as const;

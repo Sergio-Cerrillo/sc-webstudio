@@ -21,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useIsMobile } from "@/hooks/use-mobile";
 import RotatingCard from "./rotating-card";
 import { contactDraft } from "@/lib/contact";
+import { site } from "@/lib/studio";
 
 const contactInfo = [
   {
@@ -32,8 +33,8 @@ const contactInfo = [
   {
     icon: <Phone className="w-6 h-6" />,
     title: "Teléfono",
-    value: "+34 692 526 521",
-    link: "tel:+34692526521",
+    value: site.phone,
+    link: `tel:${site.telephone}`,
   },
   {
     icon: <MapPin className="w-6 h-6" />,
