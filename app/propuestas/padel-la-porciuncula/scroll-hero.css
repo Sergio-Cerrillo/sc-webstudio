@@ -1,0 +1,200 @@
+.padel-proposal .padel-scroll-hero {
+  background: #07090c;
+}
+
+.padel-proposal .padel-scroll-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: max(580px, 100svh);
+  overflow: clip;
+  padding: 116px 7vw clamp(36px, 8svh, 94px);
+  background-color: #07090c;
+  background-image: var(--padel-poster);
+  background-position: center;
+  background-size: cover;
+}
+
+.padel-proposal .padel-scroll-hero[data-scrub="true"] {
+  min-height: 210svh;
+}
+
+.padel-proposal [data-scrub="true"] .padel-scroll-stage {
+  position: sticky;
+  top: 0;
+  background-image: none;
+}
+
+.padel-proposal .padel-scroll-video,
+.padel-proposal .padel-scroll-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.padel-proposal .padel-scroll-video {
+  z-index: -2;
+  visibility: hidden;
+  object-fit: cover;
+}
+
+.padel-proposal [data-scrub="true"] .padel-scroll-video {
+  visibility: visible;
+}
+
+.padel-proposal .padel-scroll-shade {
+  z-index: -1;
+  background: linear-gradient(0deg, #030507 0%, transparent 36%), linear-gradient(180deg, #030507b3, transparent 22%);
+}
+
+.padel-proposal .padel-scroll-shade::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #030507ec, #03050755 55%, transparent 82%);
+  content: "";
+}
+
+.padel-proposal [data-scrub="true"] .padel-scroll-shade::after,
+.padel-proposal [data-scrub="true"] .padel-scroll-intro {
+  opacity: var(--padel-intro, 1);
+}
+
+.padel-proposal .padel-scroll-intro {
+  width: min(620px, 100%);
+}
+
+.padel-proposal .padel-scroll-intro > p:first-child {
+  margin-bottom: 20px;
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 720;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.padel-proposal .padel-scroll-intro h1 {
+  margin: 0;
+  font-size: clamp(56px, 8.6vw, 124px);
+  font-weight: 850;
+  line-height: .87;
+  letter-spacing: -.085em;
+}
+
+.padel-proposal .padel-scroll-intro > p:last-child {
+  margin: 22px 0 26px;
+  color: #e0e3e7;
+  font-size: clamp(14px, 1.4vw, 18px);
+}
+
+.padel-proposal .padel-scroll-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.padel-proposal .padel-scroll-controls .button {
+  min-height: 49px;
+  padding-inline: 20px;
+  font-size: 12px;
+}
+
+.padel-proposal .padel-scroll-next {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  color: var(--ice);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.padel-proposal .padel-scroll-next:hover {
+  color: var(--lime);
+}
+
+.padel-proposal .padel-scroll-sport {
+  display: none;
+  position: absolute;
+  right: 7vw;
+  bottom: clamp(49px, 10svh, 110px);
+  padding: 6px 10px;
+  border-left: 2px solid var(--lime);
+  background: #07090c;
+  color: var(--lime);
+  opacity: calc(1 - var(--padel-intro, 1));
+  font-size: 11px;
+  font-weight: 720;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.padel-proposal [data-scrub="true"] .padel-scroll-sport {
+  display: block;
+}
+
+.padel-proposal .padel-scroll-sport span,
+.padel-proposal [data-sport="tenis"] .padel-scroll-sport span:first-child {
+  display: none;
+}
+
+.padel-proposal .padel-scroll-sport span:first-child,
+.padel-proposal [data-sport="tenis"] .padel-scroll-sport span:last-child {
+  display: inline;
+}
+
+.padel-proposal [data-scrub="true"] .padel-scroll-prompt {
+  display: block;
+}
+
+.padel-proposal .padel-scroll-prompt {
+  display: none;
+  position: absolute;
+  top: 100px;
+  right: 7vw;
+  pointer-events: none;
+  opacity: var(--padel-intro, 1);
+  color: #e0e3e7;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .06em;
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .padel-proposal .padel-scroll-stage {
+    min-height: max(540px, 100svh);
+  }
+
+  .padel-proposal [data-scrub="true"] .padel-scroll-stage {
+    min-height: 100svh;
+  }
+
+  .padel-proposal .padel-scroll-video {
+    inset: 12% 0 auto;
+    height: min(64svh, 110vw);
+    object-position: 55% center;
+    mask-image: linear-gradient(transparent, black 13%, black 87%, transparent);
+  }
+
+  .padel-proposal [data-sport="tenis"] .padel-scroll-video {
+    object-position: 67% center;
+  }
+
+  .padel-proposal .padel-scroll-sport {
+    right: auto;
+    left: 7vw;
+    bottom: clamp(106px, 18svh, 164px);
+  }
+
+  .padel-proposal .padel-scroll-intro h1 {
+    font-size: clamp(48px, 12vw, 85px);
+  }
+
+  .padel-proposal .padel-scroll-prompt {
+    top: 78px;
+  }
+}
+

@@ -1,0 +1,1112 @@
+.padel-proposal {
+  --background: #f5f6f8;
+  --foreground: #0a0c0f;
+  --card: #ffffff;
+  --card-foreground: #0a0c0f;
+  --popover: #ffffff;
+  --popover-foreground: #0a0c0f;
+  --primary: #116baf;
+  --primary-foreground: #f5f6f8;
+  --secondary: #15191f;
+  --secondary-foreground: #f5f6f8;
+  --muted: #eef0f3;
+  --muted-foreground: #68717d;
+  --accent: #d4fa48;
+  --accent-foreground: #0a0c0f;
+  --destructive: #b94747;
+  --destructive-foreground: #ffffff;
+  --border: #dce0e5;
+  --input: #dce0e5;
+  --ring: #368dff;
+  --radius: 0.25rem;
+  --obsidian: #0a0c0f;
+  --graphite: #15191f;
+  --blue: #116baf;
+  --electric: #368dff;
+  --lime: #d4fa48;
+  --ice: #f5f6f8;
+  --muted-gray: #8a929e;
+  --border-dark: #282e36;
+}
+
+.padel-proposal * { box-sizing: border-box; }
+.padel-proposal { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-geist-sans), sans-serif; font-size: 14px; line-height: 1.5; }
+.padel-proposal button, .padel-proposal input, .padel-proposal select, .padel-proposal textarea { font: inherit; }
+.padel-proposal button, .padel-proposal a, .padel-proposal select { -webkit-tap-highlight-color: transparent; }
+.padel-proposal a { color: inherit; text-decoration: none; }
+.padel-proposal button { color: inherit; }
+.padel-proposal button:focus-visible, .padel-proposal a:focus-visible, .padel-proposal input:focus-visible, .padel-proposal select:focus-visible, .padel-proposal textarea:focus-visible { outline: 2px solid var(--electric); outline-offset: 3px; }
+.padel-proposal img { display: block; max-width: 100%; }
+.padel-proposal ::selection { color: var(--obsidian); background: var(--lime); }
+
+/* Brand and public navigation */
+.padel-proposal .brand { display: inline-flex; align-items: center; gap: 10px; width: max-content; color: var(--ice); }
+.padel-proposal .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: 13px; font-weight: 800; letter-spacing: -.1em; padding-right: 2px; }
+.padel-proposal .brand-copy { display: flex; flex-direction: column; line-height: 1.08; gap: 4px; }
+.padel-proposal .brand-copy strong { font-size: 11px; font-weight: 760; letter-spacing: .095em; }
+.padel-proposal .brand-copy small { color: var(--muted-gray); font-size: 8px; letter-spacing: .15em; }
+.padel-proposal .brand-dark { color: var(--obsidian); }
+.padel-proposal .brand-dark .brand-copy small { color: var(--muted-foreground); }
+.padel-proposal .public-header { position: relative; z-index: 20; display: flex; height: 78px; align-items: center; justify-content: space-between; padding: 0 5.5%; background: var(--obsidian); color: var(--ice); }
+.padel-proposal .public-header.transparent { position: absolute; inset: 0 0 auto; background: linear-gradient(180deg, rgb(5 8 10 / 70%), transparent); }
+.padel-proposal .desktop-nav { display: flex; align-items: center; gap: 31px; height: 100%; }
+.padel-proposal .nav-item { position: relative; display: flex; align-items: center; height: 100%; }
+.padel-proposal .nav-item > a { display: flex; align-items: center; gap: 5px; color: #d8dce0; font-size: 12px; transition: color .2s; }
+.padel-proposal .nav-item > a:hover, .padel-proposal .private-link:hover { color: var(--lime); }
+.padel-proposal .nav-popover { position: absolute; top: calc(100% - 7px); left: -14px; display: none; width: 200px; padding: 8px; border: 1px solid var(--border-dark); background: var(--graphite); }
+.padel-proposal .nav-item:hover .nav-popover, .padel-proposal .nav-item:focus-within .nav-popover { display: grid; }
+.padel-proposal .nav-popover a { padding: 10px; color: #d8dce0; font-size: 12px; }
+.padel-proposal .nav-popover a:hover { color: var(--lime); background: #20252c; }
+.padel-proposal .header-actions { display: flex; align-items: center; gap: 20px; }
+.padel-proposal .private-link { display: flex; align-items: center; gap: 6px; color: #e0e3e7; font-size: 11px; }
+.padel-proposal .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 10px; padding: 0 17px; border: 1px solid transparent; border-radius: 2px; font-size: 11px; font-weight: 700; transition: background .2s, color .2s, border-color .2s, transform .2s; cursor: pointer; }
+.padel-proposal .button:hover { transform: translateY(-1px); }
+.padel-proposal .button-lime { color: var(--obsidian); background: var(--lime); }
+.padel-proposal .button-lime:hover { background: #e0ff69; }
+.padel-proposal .button-dark { color: var(--ice); background: var(--obsidian); }
+.padel-proposal .button-dark:hover { background: var(--graphite); }
+.padel-proposal .button-ghost { color: var(--ice); border-color: rgb(245 246 248 / 46%); background: rgb(10 12 15 / 25%); }
+.padel-proposal .button-ghost:hover { border-color: var(--ice); background: rgb(10 12 15 / 55%); }
+.padel-proposal .button-danger { color: #fff; background: #913a3a; }
+.padel-proposal .full-button { width: 100%; margin-top: 18px; }
+.padel-proposal .icon-button { display: inline-grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid var(--border); background: transparent; cursor: pointer; }
+.padel-proposal .icon-button svg { width: 17px; height: 17px; }
+.padel-proposal .mobile-menu-button, .padel-proposal .mobile-nav { display: none; }
+
+/* Public pages */
+.padel-proposal .public-page { background: var(--obsidian); color: var(--ice); }
+.padel-proposal .booking-hero > img, .padel-proposal .tournament-detail-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.padel-proposal .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(4 7 10 / 88%) 0%, rgb(4 7 10 / 64%) 43%, rgb(4 7 10 / 10%) 100%), linear-gradient(0deg, rgb(4 7 10 / 45%), transparent 35%); }
+.padel-proposal .eyebrow { margin: 0 0 18px; color: var(--muted-gray); font-size: 10px; font-weight: 700; letter-spacing: .18em; line-height: 1.4; text-transform: uppercase; }
+.padel-proposal .live-dot { display: inline-block; width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--lime); }
+.padel-proposal .page-kicker h1, .padel-proposal .final-cta h2, .padel-proposal .role-heading h1 { max-width: 800px; margin: 0; font-family: var(--font-geist-sans), sans-serif; font-size: clamp(52px, 8.6vw, 116px); font-weight: 850; letter-spacing: -.075em; line-height: .93; text-wrap: balance; }
+.padel-proposal .stats-strip { display: flex; align-items: center; gap: clamp(28px, 7vw, 110px); padding: 34px 9%; border-bottom: 1px solid var(--border-dark); background: #101317; }
+.padel-proposal .stats-strip > div { display: flex; align-items: center; gap: 14px; }
+.padel-proposal .stats-strip > div strong { color: var(--lime); font-size: 36px; font-weight: 800; letter-spacing: -.07em; }
+.padel-proposal .stats-strip > div span { color: #c6cbd1; font-size: 11px; line-height: 1.4; }
+.padel-proposal .stats-strip > p { margin: 0 0 0 auto; color: #8d949e; font-size: 12px; line-height: 1.5; }
+.padel-proposal .section-pad { padding: 105px 9%; }
+.padel-proposal .sports-section { display: grid; grid-template-columns: .7fr 1.3fr; align-items: start; gap: 60px; }
+.padel-proposal .section-heading h2, .padel-proposal .booking-intro h2, .padel-proposal .program-intro h2, .padel-proposal .enroll-section h2, .padel-proposal .tournament-detail-grid h2 { margin: 0; font-family: var(--font-geist-sans), sans-serif; font-size: clamp(40px, 5.4vw, 70px); font-weight: 800; letter-spacing: -.075em; line-height: .98; }
+.padel-proposal .section-heading h2 span, .padel-proposal .booking-intro h2 span, .padel-proposal .program-intro h2 span, .padel-proposal .enroll-section h2 span, .padel-proposal .tournament-detail-grid h2 span, .padel-proposal .page-kicker h1 span, .padel-proposal .role-heading h1 span { color: var(--lime); }
+.padel-proposal .section-heading .text-link { margin-top: 28px; }
+.padel-proposal .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--lime); font-size: 12px; font-weight: 600; transition: gap .2s; }
+.padel-proposal .text-link:hover { gap: 12px; }
+.padel-proposal .sport-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.padel-proposal .sport-tile { position: relative; display: flex; min-height: 395px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 20px; background: #15191f; }
+.padel-proposal .sport-tile::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(5 7 9 / 20%), rgb(5 7 9 / 76%)); content: ""; }
+.padel-proposal .sport-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+.padel-proposal .sport-tile:hover > img { transform: scale(1.04); }
+.padel-proposal .tile-index, .padel-proposal .sport-tile > div, .padel-proposal .sport-tile > small { position: relative; z-index: 1; }
+.padel-proposal .tile-index, .padel-proposal .sport-tile > small { font-size: 9px; letter-spacing: .13em; }
+.padel-proposal .sport-tile > div { display: flex; align-items: end; justify-content: space-between; }
+.padel-proposal .sport-tile h3 { margin: 0; font-size: clamp(27px, 3vw, 38px); font-weight: 780; letter-spacing: -.05em; line-height: 1.03; }
+.padel-proposal .tile-arrow { display: grid; width: 39px; height: 39px; place-items: center; color: var(--obsidian); background: var(--lime); }
+.padel-proposal .sport-tile > small { color: #c2c8cf; }
+.padel-proposal .academy-band { display: grid; min-height: 600px; grid-template-columns: 1fr 1fr; background: #12161a; }
+.padel-proposal .academy-band-image { min-height: 500px; overflow: hidden; }
+.padel-proposal .academy-band-image img { width: 100%; height: 100%; object-fit: cover; }
+.padel-proposal .academy-band-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 80px clamp(35px, 8vw, 120px); }
+.padel-proposal .academy-band-copy h2 { margin: 0; font-size: clamp(46px, 6.2vw, 78px); font-weight: 820; letter-spacing: -.075em; line-height: .98; }
+.padel-proposal .academy-band-copy h2 span { color: var(--lime); }
+.padel-proposal .academy-band-copy > p:not(.eyebrow) { max-width: 390px; margin: 20px 0 24px; color: #abb2bc; font-size: 13px; }
+.padel-proposal .academy-coaches { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 27px; }
+.padel-proposal .academy-coaches > span { display: flex; align-items: center; gap: 7px; color: #cbd0d6; font-size: 9px; }
+.padel-proposal .academy-coaches i, .padel-proposal .coach-strip i { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; color: var(--ice); background: #303b49; font-size: 8px; font-style: normal; }
+.padel-proposal .tournament-preview { padding-top: 104px; padding-bottom: 110px; }
+.padel-proposal .section-heading.horizontal { display: flex; align-items: end; justify-content: space-between; margin-bottom: 35px; }
+.padel-proposal .tournament-list { border-top: 1px solid var(--border-dark); }
+.padel-proposal .tournament-row { display: grid; min-height: 82px; grid-template-columns: 55px 85px 1fr 95px 20px; align-items: center; gap: 17px; border-bottom: 1px solid var(--border-dark); transition: background .2s; }
+.padel-proposal .tournament-row:hover { background: #15191f; }
+.padel-proposal .event-number, .padel-proposal .event-date, .padel-proposal .event-places { color: #8a929e; font-size: 10px; }
+.padel-proposal .event-main { display: flex; flex-direction: column; gap: 4px; }
+.padel-proposal .event-main strong { font-size: 14px; font-weight: 600; }
+.padel-proposal .event-main small { color: #9299a2; font-size: 10px; }
+.padel-proposal .event-arrow { color: var(--lime); }
+.padel-proposal .final-cta h2 { font-size: clamp(62px, 10vw, 125px); }
+.padel-proposal .final-cta h2 span { color: var(--lime); }
+.padel-proposal .club-finale[data-scrub="true"] .final-cta { opacity: 0; visibility: hidden; }
+.padel-proposal .club-finale[data-scrub="true"][data-finale-revealed] .final-cta { opacity: 1; visibility: visible; transition: opacity 280ms ease-out; }
+.padel-proposal .final-cta > div { display: flex; align-items: center; gap: 25px; margin-top: 32px; }
+.padel-proposal .site-footer { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 15px 30px; padding: 35px 5.5%; color: var(--ice); background: #07090b; }
+.padel-proposal .site-footer > p { margin: 0; color: #9299a2; font-size: 11px; }
+.padel-proposal .footer-links { display: flex; gap: 22px; color: var(--lime); font-size: 10px; }
+.padel-proposal .footer-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.padel-proposal .site-footer > span { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--border-dark); color: #747c85; font-size: 9px; }
+
+/* Internal public pages */
+.padel-proposal .inner-public { min-height: 70vh; padding: 75px 9% 100px; }
+.padel-proposal .page-kicker { max-width: 770px; margin-bottom: 54px; }
+.padel-proposal .page-kicker h1 { font-size: clamp(52px, 8vw, 102px); }
+.padel-proposal .page-kicker > p:not(.eyebrow) { max-width: 540px; margin: 21px 0 0; color: #a8afb8; font-size: 15px; line-height: 1.65; }
+.padel-proposal .club-feature { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 8%; margin-bottom: 74px; }
+.padel-proposal .club-feature.reverse { grid-template-columns: .8fr 1.2fr; }
+.padel-proposal .club-feature.reverse img { order: 2; }
+.padel-proposal .club-feature img { width: 100%; height: 360px; object-fit: cover; }
+.padel-proposal .club-feature > div { display: flex; flex-direction: column; align-items: flex-start; }
+.padel-proposal .club-feature > div > span { color: var(--muted-gray); font-size: 9px; letter-spacing: .15em; }
+.padel-proposal .club-feature strong { margin: 16px 0 10px; font-size: 40px; letter-spacing: -.06em; line-height: 1; }
+.padel-proposal .club-feature p { margin: 0 0 22px; color: #a8afb8; line-height: 1.7; }
+.padel-proposal .club-facts { display: flex; align-items: center; gap: 45px; padding-top: 27px; border-top: 1px solid var(--border-dark); }
+.padel-proposal .club-facts > span { display: flex; flex-direction: column; color: var(--lime); font-size: 38px; font-weight: 800; letter-spacing: -.06em; }
+.padel-proposal .club-facts small { color: #a8afb8; font-size: 9px; font-weight: 500; letter-spacing: .1em; }
+.padel-proposal .club-facts .button { margin-left: auto; }
+.padel-proposal .sport-switch { display: flex; align-items: center; gap: 8px; margin: -20px 0 35px; }
+.padel-proposal .sport-switch a, .padel-proposal .sport-switch button { padding: 9px 13px; border: 1px solid #343a42; color: #c3c9d0; background: transparent; font-size: 11px; cursor: pointer; }
+.padel-proposal .sport-switch .active { border-color: var(--lime); color: var(--lime); }
+.padel-proposal .academy-page { --hero-photo: url("/propuestas/padel-la-porciuncula/background-academia.jpg"); }
+.padel-proposal .tournaments-page { --hero-photo: url("/propuestas/padel-la-porciuncula/torneo-background.jpg"); }
+.padel-proposal .inner-public.photo-hero-page { padding-top: 0; padding-inline: 0; }
+.padel-proposal .photo-hero-page .photo-hero {
+  margin-bottom: 54px;
+  padding: clamp(75px, 9vw, 130px) 9%;
+  background:
+    linear-gradient(90deg, rgba(10, 12, 14, .88), rgba(10, 12, 14, .27)),
+    linear-gradient(0deg, var(--obsidian), transparent 38%),
+    var(--hero-photo) center / cover no-repeat;
+}
+.padel-proposal .photo-hero-page .photo-hero .page-kicker { margin-bottom: 0; }
+.padel-proposal .photo-hero-page .photo-hero .page-kicker > p:not(.eyebrow) { color: #e0e5eb; }
+.padel-proposal .photo-hero-page .photo-hero-content { padding-inline: 9%; }
+.padel-proposal .academy-programs { display: grid; grid-template-columns: .7fr 1.3fr; gap: 55px; padding: 45px 0; border-top: 1px solid var(--border-dark); }
+.padel-proposal .program-intro h2 { font-size: 42px; }
+.padel-proposal .program-intro > p:not(.eyebrow) { max-width: 280px; color: #a8afb8; font-size: 12px; line-height: 1.65; }
+.padel-proposal .program-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.padel-proposal .program-card { min-height: 152px; padding: 16px; border: 1px solid var(--border-dark); background: #111519; }
+.padel-proposal .program-card-top, .padel-proposal .program-card-bottom { display: flex; align-items: center; justify-content: space-between; }
+.padel-proposal .program-card-top span { color: #aeb5be; font-size: 9px; }
+.padel-proposal .program-card-top span:last-child { color: var(--electric); }
+.padel-proposal .program-card h3 { margin: 16px 0 4px; font-size: 14px; }
+.padel-proposal .program-card p { margin: 0; color: #969ea8; font-size: 10px; }
+.padel-proposal .program-card-bottom { margin-top: 16px; color: var(--lime); font-size: 13px; }
+.padel-proposal .program-card-bottom small, .padel-proposal .program-admin strong small { color: #9299a2; font-size: 9px; font-weight: 400; }
+.padel-proposal .program-card-bottom > span:last-child { color: #a8afb8; font-size: 9px; }
+.padel-proposal .enroll-section { display: grid; grid-template-columns: .85fr 1.15fr; gap: 8%; padding: 55px 0; border-top: 1px solid var(--border-dark); }
+.padel-proposal .enroll-section h2 { font-size: 50px; }
+.padel-proposal .enroll-section > div > p:not(.eyebrow) { color: #a8afb8; font-size: 12px; }
+.padel-proposal .enroll-form, .padel-proposal .modal-form { display: flex; flex-direction: column; gap: 15px; padding: 22px; border: 1px solid var(--border-dark); background: #111519; }
+.padel-proposal .enroll-form label, .padel-proposal .modal-form label, .padel-proposal .registration-box label { display: flex; flex-direction: column; gap: 6px; color: #d1d5da; font-size: 11px; }
+.padel-proposal .enroll-form input, .padel-proposal .enroll-form select, .padel-proposal .enroll-form textarea, .padel-proposal .modal-form input, .padel-proposal .modal-form select, .padel-proposal .registration-box input:not([type="checkbox"]) { width: 100%; min-height: 40px; padding: 9px 11px; border: 1px solid #363c44; border-radius: 1px; color: var(--ice); background: #0d1013; }
+.padel-proposal .enroll-form textarea { min-height: 105px; resize: vertical; }
+.padel-proposal .enroll-form option, .padel-proposal .modal-form option, .padel-proposal .registration-box option { color: var(--ice); background: var(--graphite); }
+.padel-proposal .enroll-form small { color: #838b95; font-size: 9px; }
+.padel-proposal .coach-strip { padding: 33px 0; border-top: 1px solid var(--border-dark); }
+.padel-proposal .coach-strip > div { display: flex; flex-wrap: wrap; gap: 22px; }
+.padel-proposal .coach-strip > div > span { display: grid; min-width: 170px; grid-template-columns: 36px auto; align-items: center; gap: 2px 9px; }
+.padel-proposal .coach-strip i { grid-row: span 2; width: 34px; height: 34px; }
+.padel-proposal .coach-strip strong { font-size: 11px; }
+.padel-proposal .coach-strip small { color: #9299a2; font-size: 9px; }
+.padel-proposal .booking-hero { position: relative; display: flex; min-height: 420px; align-items: end; overflow: hidden; padding: 65px 9%; }
+.padel-proposal .booking-hero .hero-shade { background: linear-gradient(0deg, rgb(4 7 10 / 85%), transparent 90%); }
+.padel-proposal .booking-hero-copy { position: relative; z-index: 1; max-width: 650px; }
+.padel-proposal .booking-hero-copy h1 { margin: 0; font-size: clamp(40px, 6vw, 76px); font-weight: 820; letter-spacing: -.07em; line-height: .98; }
+.padel-proposal .booking-hero-copy p:last-child { color: #c7ccd2; font-size: 13px; }
+.padel-proposal .booking-content { padding-top: 65px; }
+.padel-proposal .booking-intro { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 35px; }
+.padel-proposal .booking-intro h2 { font-size: 50px; }
+.padel-proposal .booking-intro > p { max-width: 390px; margin: 0 0 5px; color: #a8afb8; font-size: 12px; line-height: 1.65; }
+.padel-proposal .booking-box { padding: 24px; color: var(--foreground); background: var(--ice); }
+.padel-proposal .booking-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #dce0e5; }
+.padel-proposal .booking-top h3 { margin: 9px 0 0; font-size: 19px; letter-spacing: -.03em; }
+.padel-proposal .booking-top label { display: flex; align-items: center; gap: 9px; color: #626a74; font-size: 10px; }
+.padel-proposal .booking-top select, .padel-proposal .filter-select { min-height: 35px; padding: 0 10px; border: 1px solid #dce0e5; color: var(--foreground); background: var(--card); font-size: 11px; }
+.padel-proposal .demo-pill { display: inline-flex; padding: 5px 7px; color: #284a61; background: #e6f1f8; font-size: 8px; font-weight: 700; letter-spacing: .1em; }
+.padel-proposal .date-selector { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; }
+.padel-proposal .date-selector > div { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.padel-proposal .date-selector small { color: #707985; font-size: 8px; letter-spacing: .12em; }
+.padel-proposal .date-selector strong { font-size: 13px; text-transform: capitalize; }
+.padel-proposal .date-selector .icon-button { border-color: #dce0e5; }
+.padel-proposal .court-row { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 18px; padding: 15px 0; border-top: 1px solid #dfe3e7; }
+.padel-proposal .court-title { display: flex; align-items: center; gap: 11px; }
+.padel-proposal .court-number { display: grid; width: 34px; height: 34px; place-items: center; color: var(--ice); background: var(--blue); font-size: 11px; font-weight: 700; }
+.padel-proposal .court-title > div { display: flex; flex-direction: column; gap: 3px; }
+.padel-proposal .court-title strong { font-size: 11px; }
+.padel-proposal .court-title small { color: #727b86; font-size: 9px; }
+.padel-proposal .slots { display: grid; grid-template-columns: repeat(8, minmax(55px, 1fr)); gap: 6px; }
+.padel-proposal .slot { display: flex; min-height: 42px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border: 1px solid #bfd8e9; color: #195e8b; background: #f5fafc; font-size: 9px; cursor: pointer; }
+.padel-proposal .slot small { font-size: 8px; }
+.padel-proposal .slot:hover, .padel-proposal .slot.selected { border-color: var(--blue); color: var(--ice); background: var(--blue); }
+.padel-proposal .slot.unavailable { border-color: #e1e3e6; color: #aeb4bb; background: #eff0f2; text-decoration: line-through; cursor: not-allowed; }
+.padel-proposal .booking-submit { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #dce0e5; }
+.padel-proposal .booking-submit > span { font-size: 11px; }
+.padel-proposal .booking-submit .button { color: var(--obsidian); }
+.padel-proposal .facility-gallery { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+.padel-proposal .facility-gallery img { width: 130px; height: 80px; object-fit: cover; }
+.padel-proposal .facility-gallery > div { display: flex; flex-direction: column; gap: 5px; }
+.padel-proposal .facility-gallery strong { font-size: 13px; }
+.padel-proposal .facility-gallery span { color: #969ea8; font-size: 10px; }
+.padel-proposal .confirmation { display: flex; flex-direction: column; align-items: center; padding: 30px 10px; text-align: center; }
+.padel-proposal .confirmation-icon { display: grid; width: 45px; height: 45px; place-items: center; border-radius: 50%; color: var(--obsidian); background: var(--lime); }
+.padel-proposal .confirmation h3 { margin: 14px 0 2px; font-size: 18px; }
+.padel-proposal .confirmation p { max-width: 380px; color: #707985; font-size: 12px; line-height: 1.6; }
+.padel-proposal .confirmation .button { margin-top: 10px; }
+.padel-proposal .tournament-detail-hero { position: relative; display: flex; min-height: 420px; align-items: end; overflow: hidden; padding: 45px; }
+.padel-proposal .tournament-detail-hero .hero-shade { background: linear-gradient(0deg, rgb(4 7 10 / 90%), rgb(4 7 10 / 10%)); }
+.padel-proposal .tournament-detail-hero > div:last-child { position: relative; z-index: 1; }
+.padel-proposal .tournament-detail-hero h1 { margin: 8px 0; font-size: clamp(36px, 5vw, 68px); font-weight: 820; letter-spacing: -.07em; line-height: 1; }
+.padel-proposal .tournament-detail-hero > div p { color: #d1d5da; font-size: 12px; }
+.padel-proposal .tournament-detail-grid { display: grid; grid-template-columns: 1fr 350px; gap: 60px; padding: 55px 0; }
+.padel-proposal .tournament-detail-grid h2 { font-size: 45px; }
+.padel-proposal .tournament-detail-grid > section > p:not(.eyebrow) { max-width: 460px; color: #a8afb8; font-size: 13px; line-height: 1.7; }
+.padel-proposal .detail-facts { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px; }
+.padel-proposal .detail-facts span { display: flex; flex-direction: column; gap: 5px; font-size: 11px; }
+.padel-proposal .detail-facts small { color: #9299a2; font-size: 8px; letter-spacing: .12em; }
+.padel-proposal .registration-box { align-self: start; padding: 22px; color: var(--foreground); background: var(--ice); }
+.padel-proposal .registration-box h3 { margin: 13px 0 4px; font-size: 19px; }
+.padel-proposal .registration-box > p { color: #6c7480; font-size: 11px; }
+.padel-proposal .registration-box .capacity-track { height: 4px; margin: 14px 0; background: #dce0e5; }
+.padel-proposal .capacity-track span { display: block; height: 100%; background: var(--blue); }
+.padel-proposal .registration-box > small { display: block; margin-top: 10px; color: #767e88; font-size: 9px; line-height: 1.5; }
+.padel-proposal .registration-box form { display: flex; flex-direction: column; gap: 13px; margin-top: 18px; }
+.padel-proposal .registration-box form > label:has(input[type="checkbox"]) { flex-direction: row; align-items: start; font-size: 10px; }
+.padel-proposal .registration-box input[type="checkbox"] { margin: 1px 3px 0 0; accent-color: var(--blue); }
+.padel-proposal .registration-box .payment-note { margin: 0; color: #747c85; font-size: 10px; }
+.padel-proposal .registration-box .confirmation { color: var(--foreground); }
+.padel-proposal .registration-box .confirmation p { color: #707985; }
+.padel-proposal .event-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.padel-proposal .event-card { overflow: hidden; border: 1px solid var(--border-dark); background: #111519; transition: transform .2s, border-color .2s; }
+.padel-proposal .event-card:hover { transform: translateY(-3px); border-color: #53606e; }
+.padel-proposal .event-card > img { width: 100%; height: 180px; object-fit: cover; }
+.padel-proposal .event-card-copy { padding: 18px; }
+.padel-proposal .event-card-copy > span { color: var(--lime); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.padel-proposal .event-card-copy h3 { min-height: 45px; margin: 10px 0 4px; font-size: 18px; letter-spacing: -.04em; }
+.padel-proposal .event-card-copy > p { color: #999fa8; font-size: 10px; }
+.padel-proposal .event-card-copy > div { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border-dark); }
+.padel-proposal .event-card-copy > div strong { color: var(--lime); font-size: 15px; }
+.padel-proposal .event-card-copy > div span { color: #b1b7bf; font-size: 9px; }
+.padel-proposal .demo-note { margin: 25px 0 0; color: #89919a; font-size: 10px; }
+.padel-proposal .contact-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+.padel-proposal .contact-details { display: flex; flex-direction: column; gap: 24px; }
+.padel-proposal .contact-details span { display: flex; flex-direction: column; gap: 5px; color: #e2e5e8; font-size: 13px; }
+.padel-proposal .contact-details small { color: #89919a; font-size: 8px; letter-spacing: .14em; }
+.padel-proposal .contact-layout .enroll-form { border-color: var(--border-dark); }
+
+/* Role selector */
+.padel-proposal .role-page { min-height: 100svh; padding: 28px 6% 32px; color: var(--ice); background: var(--obsidian); }
+.padel-proposal .role-back { display: inline-flex; align-items: center; gap: 8px; color: #aab1bb; font-size: 11px; }
+.padel-proposal .role-page > .brand { display: flex; margin-top: 32px; }
+.padel-proposal .role-heading { margin: 45px 0 28px; }
+.padel-proposal .role-heading h1 { font-size: clamp(45px, 7vw, 82px); }
+.padel-proposal .role-heading > p:last-child { color: #aab1bb; font-size: 12px; }
+.padel-proposal .role-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.padel-proposal .role-card { display: flex; min-height: 235px; flex-direction: column; padding: 19px; border: 1px solid #2a3037; background: #111519; transition: background .2s, border-color .2s, transform .2s; }
+.padel-proposal .role-card:hover { transform: translateY(-3px); border-color: var(--lime); background: #171c21; }
+.padel-proposal .role-card-top { display: flex; align-items: center; justify-content: space-between; color: var(--lime); }
+.padel-proposal .role-card-top > span { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid #39424d; }
+.padel-proposal .role-card-top svg { width: 17px; }
+.padel-proposal .role-card-top small { color: #747d87; font-size: 9px; }
+.padel-proposal .role-card h2 { margin: 24px 0 7px; font-size: 18px; letter-spacing: -.04em; }
+.padel-proposal .role-card p { margin: 0; color: #9ca4ad; font-size: 11px; line-height: 1.6; }
+.padel-proposal .role-card > strong { display: flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 22px; color: var(--lime); font-size: 10px; }
+.padel-proposal .demo-disclaimer { display: inline-block; margin-top: 25px; color: #737c86; font-size: 9px; letter-spacing: .12em; }
+
+/* Private dashboards */
+.padel-proposal .workspace { display: flex; min-height: 100svh; background: var(--background); color: var(--foreground); }
+.padel-proposal .workspace-sidebar { position: fixed; z-index: 30; inset: 0 auto 0 0; display: flex; width: 238px; flex-direction: column; padding: 20px 13px 12px; color: #e8ebef; background: var(--obsidian); }
+.padel-proposal .workspace-sidebar > .brand { padding: 0 8px; }
+.padel-proposal .workspace-sidebar .brand-mark { width: 32px; height: 32px; font-size: 11px; }
+.padel-proposal .workspace-sidebar .brand-copy strong { font-size: 9px; }
+.padel-proposal .workspace-sidebar .brand-copy small { font-size: 7px; }
+.padel-proposal .workspace-demo { display: flex; align-items: center; gap: 7px; margin: 22px 5px 16px; padding: 8px 9px; border: 1px solid #29313a; color: #bac1c9; font-size: 8px; }
+.padel-proposal .workspace-demo .live-dot { width: 6px; height: 6px; }
+.padel-proposal .workspace-links { flex: 1; overflow-y: auto; }
+.padel-proposal .sidebar-section { margin-bottom: 17px; }
+.padel-proposal .sidebar-section > small { display: block; padding: 0 10px 6px; color: #747d87; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
+.padel-proposal .workspace-links > a, .padel-proposal .sidebar-section > a { display: flex; min-height: 35px; align-items: center; gap: 10px; padding: 0 10px; color: #aeb5bd; font-size: 10px; transition: color .15s, background .15s; }
+.padel-proposal .workspace-links > a:hover, .padel-proposal .sidebar-section > a:hover { color: white; background: #191e24; }
+.padel-proposal .workspace-links > a.active, .padel-proposal .sidebar-section > a.active { color: var(--ice); background: #20262e; }
+.padel-proposal .sidebar-section > a.active svg, .padel-proposal .workspace-links > a.active svg { color: var(--lime); }
+.padel-proposal .sidebar-section > a em { display: grid; width: 17px; height: 17px; place-items: center; margin-left: auto; border-radius: 50%; color: var(--obsidian); background: var(--lime); font-size: 8px; font-style: normal; }
+.padel-proposal .sidebar-bottom { display: flex; align-items: center; gap: 9px; padding: 12px 5px 4px; border-top: 1px solid #272d34; }
+.padel-proposal .sidebar-avatar, .padel-proposal .top-avatar { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: var(--obsidian); background: var(--lime); font-size: 11px; font-weight: 800; }
+.padel-proposal .sidebar-bottom > div:nth-child(2) { display: flex; flex: 1; flex-direction: column; gap: 2px; }
+.padel-proposal .sidebar-bottom strong { font-size: 9px; font-weight: 600; }
+.padel-proposal .sidebar-bottom small { color: #818a94; font-size: 8px; }
+.padel-proposal .sidebar-bottom > svg { color: #87909a; }
+.padel-proposal .workspace-main { display: flex; min-width: 0; flex: 1; flex-direction: column; margin-left: 238px; }
+.padel-proposal .workspace-topbar { position: sticky; z-index: 10; top: 0; display: flex; height: 58px; align-items: center; justify-content: space-between; gap: 20px; padding: 0 28px; border-bottom: 1px solid #e1e4e8; background: rgb(255 255 255 / 94%); backdrop-filter: blur(8px); }
+.padel-proposal .breadcrumb { display: flex; align-items: center; gap: 8px; color: #89919a; font-size: 10px; text-transform: capitalize; }
+.padel-proposal .breadcrumb strong { color: #222831; font-weight: 600; }
+.padel-proposal .workspace-tools { display: flex; align-items: center; gap: 14px; }
+.padel-proposal .workspace-search { display: flex; width: 205px; height: 31px; align-items: center; gap: 7px; padding: 0 8px; border: 1px solid #e1e4e8; color: #7f8791; background: #fafbfc; }
+.padel-proposal .workspace-search input { width: 100%; border: 0; outline: 0; color: var(--foreground); background: transparent; font-size: 9px; }
+.padel-proposal .workspace-search kbd { white-space: nowrap; color: #8d949d; font-size: 8px; }
+.padel-proposal .notification-button { position: relative; width: 31px; height: 31px; border-color: transparent; color: #5e6671; }
+.padel-proposal .notification-button i { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: #d4a744; }
+.padel-proposal .top-avatar { width: 28px; height: 28px; font-size: 10px; }
+.padel-proposal .workspace-content { flex: 1; padding: 27px 30px 42px; }
+.padel-proposal .workspace-footer { display: flex; min-height: 45px; align-items: center; justify-content: space-between; gap: 15px; padding: 10px 30px; border-top: 1px solid #e1e4e8; color: #7f8791; background: #fff; font-size: 9px; }
+.padel-proposal .workspace-footer .text-link { color: var(--blue); font-size: 9px; }
+.padel-proposal .dashboard-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.padel-proposal .dashboard-heading .eyebrow { margin-bottom: 7px; color: #7a828c; font-size: 8px; }
+.padel-proposal .dashboard-heading h1 { margin: 0; font-size: clamp(24px, 3vw, 30px); font-weight: 700; letter-spacing: -.055em; text-transform: capitalize; }
+.padel-proposal .dashboard-heading > div > p:last-child { margin: 6px 0 0; color: #737b86; font-size: 11px; }
+.padel-proposal .dashboard-heading .button { min-height: 36px; font-size: 10px; }
+.padel-proposal .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 14px; }
+.padel-proposal .kpi-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.padel-proposal .kpi-card { min-width: 0; padding: 13px 14px; border: 1px solid #e2e5e9; background: #fff; }
+.padel-proposal .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #737b86; font-size: 9px; }
+.padel-proposal .kpi-top svg { color: #98a0a9; }
+.padel-proposal .kpi-card > strong { display: block; overflow: hidden; margin: 13px 0 5px; font-size: 24px; font-weight: 720; letter-spacing: -.06em; text-overflow: ellipsis; white-space: nowrap; }
+.padel-proposal .kpi-card > small { color: #89919a; font-size: 8px; }
+.padel-proposal .kpi-card > small span { margin-right: 4px; color: #2f8865; font-weight: 650; }
+.padel-proposal .dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 13px; }
+.padel-proposal .panel { min-width: 0; padding: 15px; border: 1px solid #e2e5e9; background: #fff; }
+.padel-proposal .dashboard-grid > .panel.span-two { grid-column: span 2; }
+.padel-proposal .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.padel-proposal .panel-heading h2 { margin: 0; font-size: 12px; font-weight: 650; letter-spacing: -.02em; }
+.padel-proposal .subtle-button, .padel-proposal .subtle-link { display: inline-flex; min-height: 28px; align-items: center; justify-content: center; gap: 5px; padding: 0 8px; border: 1px solid #e0e4e8; color: #565e68; background: #fff; font-size: 9px; cursor: pointer; }
+.padel-proposal .subtle-button:hover { background: #f4f6f8; }
+.padel-proposal .subtle-link { border: 0; color: var(--blue); }
+.padel-proposal .chart-total { display: flex; align-items: center; gap: 10px; }
+.padel-proposal .chart-total > strong { font-size: 22px; letter-spacing: -.06em; }
+.padel-proposal .chart-total > span { padding: 3px 5px; color: #237855; background: #e6f3ed; font-size: 8px; }
+.padel-proposal .chart-total > small { margin-left: auto; color: #858d97; font-size: 8px; }
+.padel-proposal .bar-chart { display: flex; height: 122px; align-items: end; gap: 10px; margin-top: 15px; border-bottom: 1px solid #e5e8eb; }
+.padel-proposal .chart-column { display: flex; height: 100%; flex: 1; flex-direction: column; align-items: center; justify-content: end; gap: 5px; }
+.padel-proposal .bar-track { display: flex; width: 100%; height: 100px; align-items: end; justify-content: center; }
+.padel-proposal .bar-track i { width: min(30px, 70%); min-height: 8px; background: var(--blue); }
+.padel-proposal .chart-column:nth-child(2n) .bar-track i { background: #368dff; }
+.padel-proposal .chart-column small { margin-bottom: -18px; color: #848c95; font-size: 8px; }
+.padel-proposal .sport-breakdown { display: flex; min-height: 140px; align-items: center; justify-content: center; gap: 29px; }
+.padel-proposal .donut-chart { display: grid; width: 102px; height: 102px; place-items: center; border: 17px solid var(--blue); border-right-color: var(--lime); border-bottom-color: var(--lime); border-radius: 50%; }
+.padel-proposal .donut-chart span { font-size: 21px; font-weight: 700; }
+.padel-proposal .sport-breakdown > div:last-child { display: flex; flex-direction: column; gap: 11px; }
+.padel-proposal .sport-breakdown > div:last-child > span { display: flex; align-items: center; gap: 7px; color: #5d6570; font-size: 9px; }
+.padel-proposal .sport-breakdown > div:last-child > span strong { margin-left: auto; color: var(--foreground); }
+.padel-proposal .sport-breakdown > div:last-child > small { margin-top: 3px; color: #89919a; font-size: 8px; }
+.padel-proposal .legend-blue, .padel-proposal .legend-lime { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.padel-proposal .legend-lime { background: #b7d72e; }
+.padel-proposal .data-table-wrap { width: 100%; overflow-x: auto; }
+.padel-proposal .data-table { width: 100%; border-collapse: collapse; text-align: left; }
+.padel-proposal .data-table th { padding: 9px 10px; border-bottom: 1px solid #e5e8eb; color: #858d97; font-size: 8px; font-weight: 600; letter-spacing: .07em; white-space: nowrap; }
+.padel-proposal .data-table td { padding: 10px; border-bottom: 1px solid #eef0f2; color: #58616c; font-size: 9px; white-space: nowrap; }
+.padel-proposal .data-table tbody tr:last-child td { border-bottom: 0; }
+.padel-proposal .data-table td strong { color: #252b33; font-weight: 600; }
+.padel-proposal .empty-cell { padding: 25px !important; color: #818a94 !important; text-align: center; }
+.padel-proposal .status { display: inline-flex; align-items: center; padding: 4px 7px; color: #53606b; background: #eff1f3; font-size: 8px; }
+.padel-proposal .status-al-día, .padel-proposal .status-pagado, .padel-proposal .status-aprobada, .padel-proposal .status-activo, .padel-proposal .status-programada, .padel-proposal .status-inscripciones-abiertas { color: #287452; background: #e8f4ed; }
+.padel-proposal .status-pendiente, .padel-proposal .status-lista-de-espera, .padel-proposal .status-publicado { color: #8a671b; background: #f9f1d9; }
+.padel-proposal .status-rechazada, .padel-proposal .status-cancelado { color: #9b4141; background: #f8eaea; }
+.padel-proposal .compact-list { display: flex; flex-direction: column; }
+.padel-proposal .compact-list > a, .padel-proposal .compact-list > span { display: flex; min-height: 50px; align-items: center; gap: 10px; border-bottom: 1px solid #eef0f2; }
+.padel-proposal .compact-list > :last-child { border-bottom: 0; }
+.padel-proposal .compact-list > a > span:nth-child(2), .padel-proposal .compact-list > span > span:nth-child(2) { display: flex; flex: 1; flex-direction: column; gap: 3px; }
+.padel-proposal .compact-list strong { color: #2a3037; font-size: 9px; font-weight: 600; }
+.padel-proposal .compact-list small { color: #818a94; font-size: 8px; }
+.padel-proposal .compact-list > a > svg { color: #969ea8; }
+.padel-proposal .compact-date { display: grid; min-width: 39px; height: 30px; place-items: center; padding: 0 4px; color: var(--blue); background: #edf5fa; font-size: 9px; font-weight: 650; }
+.padel-proposal .sport-chip { padding: 4px 6px; color: #52606c; background: #eff1f3; font-size: 8px; }
+.padel-proposal .activity-list { display: flex; flex-direction: column; gap: 13px; }
+.padel-proposal .activity-list > span { position: relative; display: grid; grid-template-columns: 9px 1fr; gap: 2px 8px; color: #4e5661; font-size: 9px; }
+.padel-proposal .activity-list > span small { grid-column: 2; color: #8a929b; font-size: 8px; }
+.padel-proposal .activity-dot { width: 7px; height: 7px; margin-top: 3px; border-radius: 50%; background: var(--electric); }
+.padel-proposal .activity-dot.lime { background: #a3be2e; }
+.padel-proposal .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -5px 0 13px; }
+.padel-proposal .table-search { display: flex; width: min(300px, 100%); height: 34px; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #e0e4e8; color: #828b95; background: #fff; }
+.padel-proposal .table-search input { width: 100%; border: 0; outline: 0; color: var(--foreground); font-size: 10px; }
+.padel-proposal .filter-select { height: 34px; }
+.padel-proposal .row-actions { display: flex; gap: 5px; }
+.padel-proposal .mini-button { min-height: 25px; padding: 0 8px; border: 1px solid #dce1e6; color: #5d6570; background: white; font-size: 8px; cursor: pointer; }
+.padel-proposal .mini-button:hover { background: #f3f5f7; }
+.padel-proposal .mini-button.approve { border-color: #d0e5d8; color: #2b754f; background: #f0f8f3; }
+.padel-proposal .notice-banner { display: flex; align-items: center; gap: 8px; margin: 0 0 13px; padding: 9px 12px; border: 1px solid #cfe5d7; color: #287452; background: #eff8f2; font-size: 10px; }
+.padel-proposal .notice-banner button { display: grid; place-items: center; margin-left: auto; border: 0; background: transparent; cursor: pointer; }
+.padel-proposal .coach-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.padel-proposal .coach-directory article { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #e2e5e9; background: #fff; }
+.padel-proposal .coach-avatar { display: grid; width: 41px; height: 41px; flex: 0 0 auto; place-items: center; color: var(--ice); background: var(--blue); font-size: 11px; font-weight: 700; }
+.padel-proposal .coach-directory article > div { flex: 1; }
+.padel-proposal .coach-directory h3 { margin: 0 0 3px; font-size: 11px; }
+.padel-proposal .coach-directory p, .padel-proposal .coach-directory small { margin: 0; color: #7e8791; font-size: 9px; }
+.padel-proposal .panel-description { color: #747d87; font-size: 10px; line-height: 1.7; }
+.padel-proposal .program-admin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.padel-proposal .program-admin { display: flex; flex-direction: column; gap: 10px; }
+.padel-proposal .program-admin h3 { margin: 6px 0 0; font-size: 16px; text-transform: capitalize; }
+.padel-proposal .program-admin p { flex: 1; margin: 0; color: #78818b; font-size: 9px; }
+.padel-proposal .program-admin > strong { color: var(--blue); font-size: 18px; }
+.padel-proposal .program-admin .subtle-button { align-self: start; }
+.padel-proposal .calendar-toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.padel-proposal .calendar-toolbar > strong { min-width: 130px; text-align: center; font-size: 12px; text-transform: capitalize; }
+.padel-proposal .calendar-toolbar > div { display: flex; margin-left: auto; }
+.padel-proposal .calendar-view { min-height: 29px; padding: 0 10px; border: 1px solid #e0e4e8; color: #636c76; background: #fff; font-size: 9px; }
+.padel-proposal .calendar-view.active { color: white; background: var(--obsidian); }
+.padel-proposal .calendar-grid { overflow-x: auto; padding: 10px; border: 1px solid #e2e5e9; background: white; }
+.padel-proposal .calendar-dayhead { display: flex; min-height: 40px; flex-direction: column; align-items: center; justify-content: center; color: #7c858f; font-size: 8px; }
+.padel-proposal .calendar-dayhead strong { color: #333a43; font-size: 12px; }
+.padel-proposal .calendar-dayhead.today strong { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; color: white; background: var(--blue); }
+.padel-proposal .calendar-grid { display: grid; min-width: 660px; grid-template-columns: 46px repeat(5, minmax(100px, 1fr)); }
+.padel-proposal .calendar-grid > .calendar-time { grid-column: 1; }
+.padel-proposal .calendar-grid > .calendar-dayhead { grid-row: 1; }
+.padel-proposal .calendar-grid > .calendar-hour-row { display: contents; }
+.padel-proposal .calendar-hour-row > span { grid-column: 1; padding: 12px 4px; border-top: 1px solid #edf0f2; color: #818a94; font-size: 8px; }
+.padel-proposal .calendar-event { display: flex; min-height: 50px; flex-direction: column; justify-content: center; gap: 4px; margin: 2px; padding: 5px; border: 0; border-left: 2px solid var(--blue); color: #234f70; background: #eaf3f9; text-align: left; cursor: pointer; }
+.padel-proposal .calendar-event.tennis { border-color: #a1ba35; color: #53621e; background: #f3f6e6; }
+.padel-proposal .calendar-event strong { overflow: hidden; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.padel-proposal .calendar-event small { font-size: 7px; }
+.padel-proposal .settings-lines { display: flex; flex-direction: column; }
+.padel-proposal .settings-lines > span { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid #eef0f2; color: #717a84; font-size: 10px; }
+.padel-proposal .settings-lines > span:last-child { border: 0; }
+.padel-proposal .settings-lines strong { color: #343b44; font-weight: 550; }
+.padel-proposal .content-form { display: flex; align-items: end; gap: 10px; }
+.padel-proposal .content-form label { display: flex; flex: 1; flex-direction: column; gap: 6px; color: #69717b; font-size: 9px; }
+.padel-proposal .content-form input { min-height: 36px; padding: 0 10px; border: 1px solid #dce1e6; }
+.padel-proposal .content-row { display: flex; align-items: center; justify-content: space-between; }
+.padel-proposal .content-row > span { display: flex; flex-direction: column; gap: 4px; }
+.padel-proposal .content-row strong { font-size: 10px; }
+.padel-proposal .content-row small { color: #818a94; font-size: 9px; }
+.padel-proposal .route-shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.padel-proposal .route-shortcuts a { display: flex; align-items: center; gap: 9px; padding: 12px; border: 1px solid #e7e9ec; color: #47515c; font-size: 10px; }
+.padel-proposal .route-shortcuts a svg:first-child { color: var(--blue); }
+.padel-proposal .route-shortcuts a svg:last-child { width: 14px; margin-left: auto; }
+.padel-proposal .modal-backdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 15px; background: rgb(6 9 12 / 55%); }
+.padel-proposal .modal { width: min(440px, 100%); max-height: min(90svh, 700px); overflow-y: auto; padding: 20px; border: 1px solid #e1e5e8; background: white; box-shadow: 0 20px 70px rgb(0 0 0 / 25%); }
+.padel-proposal .modal-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.padel-proposal .modal-heading h2 { margin: 0; font-size: 17px; }
+.padel-proposal .modal-heading .icon-button { width: 30px; height: 30px; border-color: #e4e7ea; }
+.padel-proposal .modal-form { padding: 0; border: 0; background: white; }
+.padel-proposal .modal-form label { color: #515a64; }
+.padel-proposal .modal-form input, .padel-proposal .modal-form select { border-color: #dce0e5; color: var(--foreground); background: white; }
+.padel-proposal .modal-form .button { align-self: flex-start; margin-top: 5px; }
+.padel-proposal .role-switcher { width: 106px; height: 29px; padding: 0 5px; border: 1px solid #e1e4e8; color: #39414b; background: white; font-size: 9px; }
+.padel-proposal .workspace-menu-button { display: none; }
+.padel-proposal .mobile-backdrop { display: none; }
+
+/* Coach and student portal modules */
+.padel-proposal .note-label { display: flex; flex-direction: column; gap: 6px; color: #69717b; font-size: 9px; }
+.padel-proposal .note-label textarea { min-height: 70px; padding: 9px; border: 1px solid #dce1e6; resize: vertical; font-size: 10px; }
+.padel-proposal .workspace-content .filter-select { max-width: 180px; }
+.padel-proposal .checkbox-label { display: flex; align-items: center; gap: 6px; margin: 9px 0; color: #6e7781; font-size: 9px; }
+.padel-proposal .checkbox-label input { accent-color: var(--blue); }
+.padel-proposal .attendance-list { display: flex; flex-direction: column; gap: 12px; }
+.padel-proposal .attendance-session { padding: 13px; border: 1px solid #e6e9ec; }
+.padel-proposal .attendance-session-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 9px; border-bottom: 1px solid #edf0f2; }
+.padel-proposal .attendance-session-heading > span { display: flex; flex-direction: column; gap: 3px; }
+.padel-proposal .attendance-session-heading strong { font-size: 10px; }
+.padel-proposal .attendance-session-heading small { color: #7c858f; font-size: 8px; }
+.padel-proposal .attendance-student { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 2px; border-bottom: 1px solid #f0f2f4; color: #444c56; font-size: 9px; }
+.padel-proposal .attendance-student > div { display: flex; gap: 4px; }
+.padel-proposal .attendance-student button { min-height: 28px; padding: 0 8px; border: 1px solid #e1e5e8; color: #626b75; background: white; font-size: 8px; cursor: pointer; }
+.padel-proposal .attendance-student button.selected { border-color: var(--blue); color: #175d91; background: #edf5fa; }
+.padel-proposal .attendance-save { min-height: 32px; margin-top: 10px; font-size: 9px; }
+.padel-proposal .student-next { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 20px; color: white; background: var(--obsidian); }
+.padel-proposal .student-next .eyebrow { color: #a7afb7; font-size: 8px; }
+.padel-proposal .student-next h2 { margin: 0; font-size: 20px; letter-spacing: -.04em; }
+.padel-proposal .student-next p:last-child { margin: 5px 0 0; color: #a9b0b8; font-size: 10px; }
+.padel-proposal .next-date { display: flex; width: 68px; height: 75px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #3b444d; }
+.padel-proposal .next-date span, .padel-proposal .next-date small { color: #a9b0b8; font-size: 8px; letter-spacing: .12em; }
+.padel-proposal .next-date strong { color: var(--lime); font-size: 26px; line-height: 1.1; }
+.padel-proposal .progress-meter { display: grid; grid-template-columns: 1fr auto; gap: 9px; color: #66707a; font-size: 9px; }
+.padel-proposal .progress-meter > div { height: 7px; grid-column: 1 / -1; overflow: hidden; background: #e9edf0; }
+.padel-proposal .progress-meter > div i { display: block; height: 100%; background: var(--blue); }
+.padel-proposal .progress-meter > strong { grid-column: 2; grid-row: 1; color: #313a43; }
+.padel-proposal .progress-note { margin-top: 15px; padding: 11px; border-left: 2px solid var(--blue); background: #f5f7f9; }
+.padel-proposal .progress-note p { margin: 0 0 7px; color: #444c56; font-size: 10px; line-height: 1.6; }
+.padel-proposal .progress-note small { color: #818a94; font-size: 8px; }
+.padel-proposal .inline-request { display: flex; align-items: end; gap: 8px; margin-top: 12px; }
+.padel-proposal .inline-request label { display: flex; flex: 1; flex-direction: column; gap: 5px; color: #6c7580; font-size: 9px; }
+.padel-proposal .inline-request select { min-height: 31px; padding: 0 6px; border: 1px solid #dce0e5; font-size: 9px; }
+.padel-proposal .compact-event { display: flex; align-items: center; gap: 8px; padding: 11px 0; border-bottom: 1px solid #edf0f2; }
+.padel-proposal .compact-event > span { color: var(--blue); font-size: 8px; }
+.padel-proposal .compact-event > strong { flex: 1; font-size: 9px; }
+.padel-proposal .compact-event > svg { color: #79828c; }
+
+@media (max-width: 1000px) {
+  .padel-proposal .desktop-nav { gap: 18px; }
+  .padel-proposal .header-actions { gap: 12px; }
+  .padel-proposal .public-header { padding: 0 4%; }
+  .padel-proposal .sports-section { grid-template-columns: 1fr; gap: 30px; }
+  .padel-proposal .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+  .padel-proposal .section-heading .text-link { margin: 0 0 4px; }
+  .padel-proposal .sport-tile { min-height: 330px; }
+  .padel-proposal .workspace-sidebar { width: 220px; }
+  .padel-proposal .workspace-main { margin-left: 220px; }
+  .padel-proposal .workspace-content { padding-right: 20px; padding-left: 20px; }
+  .padel-proposal .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .padel-proposal .slots { grid-template-columns: repeat(4, minmax(55px, 1fr)); }
+  .padel-proposal .court-row { grid-template-columns: 160px 1fr; }
+  .padel-proposal .academy-programs { grid-template-columns: 1fr; gap: 25px; }
+  .padel-proposal .program-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 720px) {
+  .padel-proposal .public-header { height: 64px; padding: 0 18px; }
+  .padel-proposal .public-header .brand-mark { width: 32px; height: 32px; font-size: 11px; }
+  .padel-proposal .public-header .brand-copy strong { font-size: 9px; }
+  .padel-proposal .public-header .brand-copy small { font-size: 7px; }
+  .padel-proposal .desktop-nav, .padel-proposal .header-actions { display: none; }
+  .padel-proposal .mobile-menu-button { display: grid; width: 34px; height: 34px; border-color: #434a52; }
+  .padel-proposal .mobile-menu-button svg { color: var(--ice); }
+  .padel-proposal .mobile-nav { position: absolute; top: 64px; right: 0; left: 0; display: flex; flex-direction: column; padding: 10px 18px 17px; border-top: 1px solid #282e36; background: var(--obsidian); }
+  .padel-proposal .mobile-nav a { padding: 12px 4px; border-bottom: 1px solid #242a30; color: #e2e5e8; font-size: 12px; }
+  .padel-proposal .hero-shade { background: linear-gradient(90deg, rgb(4 7 10 / 78%), rgb(4 7 10 / 24%)), linear-gradient(0deg, rgb(4 7 10 / 56%), transparent 60%); }
+  .padel-proposal .stats-strip { flex-wrap: wrap; gap: 18px 28px; padding: 23px; }
+  .padel-proposal .stats-strip > div { gap: 8px; }
+  .padel-proposal .stats-strip > div strong { font-size: 30px; }
+  .padel-proposal .stats-strip > div span { font-size: 9px; }
+  .padel-proposal .stats-strip > p { width: 100%; margin: 0; font-size: 10px; }
+  .padel-proposal .section-pad { padding: 67px 22px; }
+  .padel-proposal .section-heading h2, .padel-proposal .booking-intro h2 { font-size: 46px; }
+  .padel-proposal .section-heading { align-items: start; }
+  .padel-proposal .section-heading .text-link { max-width: 120px; margin-top: 37px; font-size: 9px; }
+  .padel-proposal .sport-tiles { gap: 8px; }
+  .padel-proposal .sport-tile { min-height: 270px; padding: 12px; }
+  .padel-proposal .sport-tile h3 { font-size: 24px; }
+  .padel-proposal .sport-tile > small, .padel-proposal .tile-index { font-size: 7px; }
+  .padel-proposal .tile-arrow { width: 31px; height: 31px; }
+  .padel-proposal .tile-arrow svg { width: 17px; }
+  .padel-proposal .academy-band { grid-template-columns: 1fr; }
+  .padel-proposal .academy-band-image { min-height: 260px; height: 260px; }
+  .padel-proposal .academy-band-copy { padding: 43px 24px; }
+  .padel-proposal .academy-band-copy h2 { font-size: 58px; }
+  .padel-proposal .academy-coaches { gap: 8px; }
+  .padel-proposal .academy-coaches > span { font-size: 8px; }
+  .padel-proposal .tournament-preview { padding-top: 65px; padding-bottom: 72px; }
+  .padel-proposal .section-heading.horizontal { align-items: end; }
+  .padel-proposal .tournament-row { min-height: 74px; grid-template-columns: 28px 50px 1fr 17px; gap: 8px; }
+  .padel-proposal .event-number { font-size: 8px; }
+  .padel-proposal .event-date, .padel-proposal .event-places { font-size: 8px; }
+  .padel-proposal .event-places { display: none; }
+  .padel-proposal .event-main strong { font-size: 11px; }
+  .padel-proposal .event-main small { font-size: 8px; }
+  .padel-proposal .final-cta h2 { font-size: clamp(44px, 13vw, 69px); }
+  .padel-proposal .final-cta > div { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .padel-proposal .site-footer { grid-template-columns: 1fr; gap: 14px; padding: 28px 22px; }
+  .padel-proposal .site-footer > p { font-size: 10px; }
+  .padel-proposal .footer-links { flex-wrap: wrap; gap: 12px 18px; font-size: 9px; }
+  .padel-proposal .site-footer > span { grid-column: 1; }
+  .padel-proposal .inner-public { padding: 55px 22px 70px; }
+  .padel-proposal .photo-hero-page .photo-hero { margin-bottom: 38px; padding: 55px 22px; background-position: center, center, 60% center; }
+  .padel-proposal .photo-hero-page .photo-hero-content { padding-inline: 22px; }
+  .padel-proposal .page-kicker { margin-bottom: 38px; }
+  .padel-proposal .page-kicker h1 { font-size: clamp(50px, 15vw, 82px); }
+  .padel-proposal .page-kicker > p:not(.eyebrow) { font-size: 13px; }
+  .padel-proposal .club-feature, .padel-proposal .club-feature.reverse { grid-template-columns: 1fr; gap: 20px; margin-bottom: 45px; }
+  .padel-proposal .club-feature.reverse img { order: 0; }
+  .padel-proposal .club-feature img { height: 230px; }
+  .padel-proposal .club-feature strong { font-size: 34px; }
+  .padel-proposal .club-facts { flex-wrap: wrap; gap: 15px 22px; }
+  .padel-proposal .club-facts > span { font-size: 31px; }
+  .padel-proposal .club-facts small { max-width: 125px; font-size: 7px; }
+  .padel-proposal .club-facts .button { width: 100%; margin: 5px 0 0; }
+  .padel-proposal .sport-switch { flex-wrap: wrap; margin: -12px 0 24px; }
+  .padel-proposal .sport-switch a, .padel-proposal .sport-switch button { padding: 8px 10px; font-size: 9px; }
+  .padel-proposal .program-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .padel-proposal .program-card { min-height: 148px; padding: 11px; }
+  .padel-proposal .program-card h3 { font-size: 12px; }
+  .padel-proposal .program-card p { min-height: 25px; font-size: 8px; }
+  .padel-proposal .program-card-bottom { font-size: 11px; }
+  .padel-proposal .academy-programs { gap: 15px; padding: 28px 0; }
+  .padel-proposal .program-intro h2 { font-size: 38px; }
+  .padel-proposal .enroll-section { grid-template-columns: 1fr; gap: 20px; padding: 35px 0; }
+  .padel-proposal .enroll-section h2 { font-size: 42px; }
+  .padel-proposal .enroll-form { padding: 16px; }
+  .padel-proposal .coach-strip > div { gap: 12px; }
+  .padel-proposal .coach-strip > div > span { min-width: 140px; }
+  .padel-proposal .booking-hero { min-height: 350px; padding: 35px 22px; }
+  .padel-proposal .booking-hero-copy h1 { font-size: 49px; }
+  .padel-proposal .booking-content { padding-top: 43px; }
+  .padel-proposal .booking-intro { align-items: start; flex-direction: column; gap: 13px; }
+  .padel-proposal .booking-intro > p { font-size: 11px; }
+  .padel-proposal .booking-box { padding: 14px; }
+  .padel-proposal .booking-top { align-items: start; flex-direction: column; }
+  .padel-proposal .booking-top label { width: 100%; justify-content: space-between; }
+  .padel-proposal .booking-top select { flex: 1; }
+  .padel-proposal .court-row { grid-template-columns: 1fr; gap: 11px; }
+  .padel-proposal .slots { grid-template-columns: repeat(4, 1fr); }
+  .padel-proposal .slot { min-height: 38px; }
+  .padel-proposal .booking-submit { align-items: stretch; flex-direction: column; }
+  .padel-proposal .booking-submit .button { width: 100%; }
+  .padel-proposal .facility-gallery img { width: 90px; height: 65px; }
+  .padel-proposal .tournament-detail-hero { min-height: 340px; padding: 25px; }
+  .padel-proposal .tournament-detail-grid { grid-template-columns: 1fr; gap: 26px; padding: 35px 0; }
+  .padel-proposal .tournament-detail-grid h2 { font-size: 40px; }
+  .padel-proposal .registration-box { width: 100%; }
+  .padel-proposal .event-cards { grid-template-columns: 1fr; gap: 12px; }
+  .padel-proposal .event-card { display: grid; grid-template-columns: 105px 1fr; }
+  .padel-proposal .event-card > img { height: 100%; min-height: 170px; }
+  .padel-proposal .event-card-copy { padding: 13px; }
+  .padel-proposal .event-card-copy h3 { min-height: 0; font-size: 15px; }
+  .padel-proposal .event-card-copy > p { margin: 5px 0; }
+  .padel-proposal .event-card-copy > div { margin-top: 12px; }
+  .padel-proposal .contact-layout { grid-template-columns: 1fr; gap: 25px; }
+  .padel-proposal .role-page { padding: 22px 20px 28px; }
+  .padel-proposal .role-page > .brand { margin-top: 25px; }
+  .padel-proposal .role-heading { margin: 38px 0 20px; }
+  .padel-proposal .role-heading h1 { font-size: 62px; }
+  .padel-proposal .role-cards { grid-template-columns: 1fr; gap: 9px; }
+  .padel-proposal .role-card { min-height: 180px; padding: 16px; }
+  .padel-proposal .role-card h2 { margin: 17px 0 6px; }
+  .padel-proposal .role-card > strong { padding-top: 14px; }
+  .padel-proposal .workspace { display: block; }
+  .padel-proposal .workspace-sidebar { width: 250px; transform: translateX(-100%); transition: transform .22s; }
+  .padel-proposal .workspace-sidebar.open { transform: translateX(0); }
+  .padel-proposal .mobile-backdrop { position: fixed; z-index: 29; inset: 0; display: block; border: 0; background: rgb(0 0 0 / 40%); }
+  .padel-proposal .workspace-main { min-height: 100svh; margin: 0; }
+  .padel-proposal .workspace-topbar { height: 52px; gap: 8px; padding: 0 12px; }
+  .padel-proposal .workspace-menu-button { display: grid; width: 31px; height: 31px; border-color: #e3e6e9; }
+  .padel-proposal .breadcrumb { flex: 1; gap: 4px; font-size: 8px; }
+  .padel-proposal .workspace-tools { gap: 3px; }
+  .padel-proposal .workspace-search { width: 31px; justify-content: center; padding: 0; border-color: transparent; background: transparent; }
+  .padel-proposal .workspace-search input, .padel-proposal .workspace-search kbd { display: none; }
+  .padel-proposal .workspace-search svg { width: 17px; }
+  .padel-proposal .notification-button { width: 29px; height: 29px; }
+  .padel-proposal .top-avatar { width: 25px; height: 25px; }
+  .padel-proposal .workspace-content { padding: 19px 12px 28px; }
+  .padel-proposal .workspace-footer { flex-wrap: wrap; padding: 10px 12px; font-size: 8px; }
+  .padel-proposal .workspace-footer .text-link { margin-left: auto; }
+  .padel-proposal .dashboard-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 15px; }
+  .padel-proposal .dashboard-heading h1 { font-size: 25px; }
+  .padel-proposal .dashboard-heading > .button, .padel-proposal .dashboard-heading > .filter-select { align-self: stretch; max-width: none; }
+  .padel-proposal .kpi-grid { gap: 7px; margin-bottom: 8px; }
+  .padel-proposal .kpi-card { padding: 10px; }
+  .padel-proposal .kpi-top { align-items: start; font-size: 8px; }
+  .padel-proposal .kpi-top svg { width: 14px; height: 14px; }
+  .padel-proposal .kpi-card > strong { margin: 9px 0 3px; font-size: 21px; }
+  .padel-proposal .kpi-card > small { font-size: 7px; }
+  .padel-proposal .dashboard-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
+  .padel-proposal .dashboard-grid > .panel.span-two { grid-column: auto; }
+  .padel-proposal .panel { padding: 12px; }
+  .padel-proposal .panel-heading { margin-bottom: 10px; }
+  .padel-proposal .panel-heading h2 { font-size: 11px; }
+  .padel-proposal .toolbar { gap: 6px; }
+  .padel-proposal .table-search { width: 100%; }
+  .padel-proposal .data-table th { padding: 8px; font-size: 7px; }
+  .padel-proposal .data-table td { padding: 8px; font-size: 8px; }
+  .padel-proposal .coach-directory { grid-template-columns: 1fr; }
+  .padel-proposal .program-admin-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .padel-proposal .program-admin { padding: 10px; }
+  .padel-proposal .program-admin h3 { font-size: 13px; }
+  .padel-proposal .program-admin p { font-size: 8px; }
+  .padel-proposal .calendar-toolbar { gap: 4px; }
+  .padel-proposal .calendar-toolbar > strong { min-width: 85px; font-size: 10px; }
+  .padel-proposal .calendar-view { padding: 0 7px; font-size: 8px; }
+  .padel-proposal .route-shortcuts { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .padel-proposal .route-shortcuts a { gap: 6px; padding: 9px; font-size: 8px; }
+  .padel-proposal .chart-total > small { display: none; }
+  .padel-proposal .sport-breakdown { gap: 18px; }
+  .padel-proposal .student-next { padding: 14px; }
+  .padel-proposal .student-next h2 { max-width: 230px; font-size: 17px; }
+  .padel-proposal .next-date { width: 55px; height: 65px; }
+  .padel-proposal .attendance-session { padding: 9px; }
+  .padel-proposal .attendance-session-heading { align-items: start; flex-direction: column; }
+  .padel-proposal .attendance-student { align-items: start; flex-direction: column; }
+  .padel-proposal .attendance-student > div { width: 100%; }
+  .padel-proposal .attendance-student button { flex: 1; min-height: 34px; }
+  .padel-proposal .role-switcher { width: 75px; font-size: 8px; }
+  .padel-proposal .content-form { align-items: stretch; flex-direction: column; }
+  .padel-proposal .content-form .button { align-self: start; }
+  .padel-proposal .settings-lines > span { font-size: 9px; }
+  .padel-proposal .settings-lines strong { max-width: 55%; text-align: right; }
+}
+
+/* Dedicated coach and student portals */
+.padel-proposal .portal-shell { min-height: 100vh; color: var(--foreground); background: var(--background); }
+.padel-proposal .portal-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 30; display: flex; width: 250px; flex-direction: column; padding: 24px 15px 14px; color: var(--ice); background: var(--obsidian); }
+.padel-proposal .portal-brand { display: flex; flex-direction: column; gap: 5px; padding: 5px 10px 22px; }
+.padel-proposal .portal-brand strong { font-size: 11px; letter-spacing: .12em; }
+.padel-proposal .portal-brand small { color: var(--muted-gray); font-size: 8px; letter-spacing: .14em; }
+.padel-proposal .portal-demo { padding: 11px 10px; border-block: 1px solid var(--border-dark); color: var(--muted-gray); font-size: 8px; letter-spacing: .11em; }
+.padel-proposal .portal-sidebar nav { display: flex; flex-direction: column; gap: 4px; margin-top: 20px; }
+.padel-proposal .portal-sidebar nav a { display: flex; min-height: 42px; align-items: center; gap: 12px; padding: 0 11px; color: #a8afb8; font-size: 12px; transition: color .2s, background .2s; }
+.padel-proposal .portal-sidebar nav a:hover, .padel-proposal .portal-sidebar nav a.is-active { color: var(--ice); background: var(--graphite); }
+.padel-proposal .portal-sidebar nav a.is-active { box-shadow: inset 2px 0 var(--lime); }
+.padel-proposal .portal-side-footer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 14px 7px 2px; border-top: 1px solid var(--border-dark); }
+.padel-proposal .portal-side-footer > span, .padel-proposal .portal-avatar { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: var(--obsidian); background: var(--lime); font-size: 10px; font-weight: 750; }
+.padel-proposal .portal-side-footer > div { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+.padel-proposal .portal-side-footer strong { overflow: hidden; color: var(--ice); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.padel-proposal .portal-side-footer small { color: var(--muted-gray); font-size: 9px; }
+.padel-proposal .portal-main { min-height: 100vh; margin-left: 250px; }
+.padel-proposal .portal-topbar { position: sticky; top: 0; z-index: 10; display: flex; min-height: 60px; align-items: center; gap: 18px; padding: 0 34px; border-bottom: 1px solid var(--border); background: rgb(255 255 255 / 94%); backdrop-filter: blur(10px); }
+.padel-proposal .portal-crumb { display: flex; flex: 1; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 11px; text-transform: capitalize; }
+.padel-proposal .portal-crumb strong { color: var(--foreground); font-weight: 650; }
+.padel-proposal .portal-profile-picker { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 10px; }
+.padel-proposal .portal-profile-picker select, .padel-proposal .portal-tools select, .padel-proposal .portal-filters select, .padel-proposal .portal-form-grid input, .padel-proposal .portal-form-grid select, .padel-proposal .portal-form-stack select, .padel-proposal .portal-inline-form select, .padel-proposal .portal-inline-form textarea, .padel-proposal .portal-inline-form input, .padel-proposal .attendance-tools input, .padel-proposal .attendance-tools select { min-height: 36px; max-width: 250px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 2px; color: var(--foreground); background: var(--card); font-size: 11px; }
+.padel-proposal .portal-exit { display: flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: 10px; }
+.padel-proposal .portal-menu, .padel-proposal .portal-scrim { display: none; }
+.padel-proposal .portal-content { max-width: 1440px; margin: 0 auto; padding: 34px; }
+.padel-proposal .portal-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+.padel-proposal .portal-eyebrow { margin: 0 0 9px; color: var(--muted-foreground); font-size: 9px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+.padel-proposal .portal-heading h1 { margin: 0; font-size: clamp(25px, 3vw, 34px); font-weight: 760; letter-spacing: -.055em; line-height: 1.1; text-transform: capitalize; }
+.padel-proposal .portal-heading > div > p:last-child { margin: 8px 0 0; color: var(--muted-foreground); font-size: 12px; }
+.padel-proposal .portal-date-chip { padding: 9px 12px; border: 1px solid var(--border); color: var(--muted-foreground); background: var(--card); font-size: 10px; text-transform: capitalize; }
+.padel-proposal .portal-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 15px; }
+.padel-proposal .portal-metric { min-width: 0; padding: 17px; border: 1px solid var(--border); background: var(--card); }
+.padel-proposal .portal-metric > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted-foreground); font-size: 10px; }
+.padel-proposal .portal-metric > span svg { color: var(--primary); }
+.padel-proposal .portal-metric > strong { display: block; overflow-wrap: anywhere; margin: 13px 0 4px; font-size: clamp(18px, 2vw, 24px); font-weight: 760; letter-spacing: -.04em; }
+.padel-proposal .portal-metric > small { color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 15px; }
+.padel-proposal .portal-box { min-width: 0; margin-bottom: 15px; padding: 17px; border: 1px solid var(--border); background: var(--card); }
+.padel-proposal .portal-columns .portal-box { margin: 0; }
+.padel-proposal .portal-box > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.padel-proposal .portal-box > header h2 { margin: 0; font-size: 13px; font-weight: 720; letter-spacing: -.02em; }
+.padel-proposal .portal-box > header a { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-size: 10px; font-weight: 650; }
+.padel-proposal .portal-list { display: flex; flex-direction: column; }
+.padel-proposal .portal-list-row { display: flex; width: 100%; min-height: 58px; align-items: center; gap: 12px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--border); color: var(--foreground); background: transparent; text-align: left; cursor: pointer; }
+.padel-proposal .portal-list-row:last-child { border-bottom: 0; }
+.padel-proposal .portal-list-row > time { min-width: 76px; color: var(--primary); font-size: 10px; font-weight: 650; line-height: 1.5; text-transform: capitalize; }
+.padel-proposal .portal-list-row > span:not(.portal-status):not(.portal-avatar) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+.padel-proposal .portal-list-row strong { font-size: 11px; }
+.padel-proposal .portal-list-row small { color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-list-row > svg:last-child { margin-left: auto; color: var(--muted-foreground); }
+.padel-proposal .portal-observations { display: flex; flex-direction: column; gap: 13px; }
+.padel-proposal .portal-observations article { display: flex; align-items: flex-start; gap: 10px; padding: 2px 0 12px; border-bottom: 1px solid var(--border); }
+.padel-proposal .portal-observations article:last-child { border-bottom: 0; padding-bottom: 0; }
+.padel-proposal .portal-observations article > span { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: var(--primary); background: var(--muted); font-size: 9px; font-weight: 700; }
+.padel-proposal .portal-observations article > div { min-width: 0; flex: 1; }
+.padel-proposal .portal-observations article strong { font-size: 10px; }
+.padel-proposal .portal-observations article p { margin: 4px 0; color: var(--muted-foreground); font-size: 10px; line-height: 1.5; }
+.padel-proposal .portal-observations article small { color: var(--muted-foreground); font-size: 8px; }
+.padel-proposal .portal-quick-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.padel-proposal .portal-quick-actions a { display: flex; min-height: 54px; align-items: center; gap: 9px; padding: 10px; border: 1px solid var(--border); color: var(--foreground); font-size: 10px; font-weight: 600; }
+.padel-proposal .portal-quick-actions a > svg:first-child { width: 16px; color: var(--primary); }
+.padel-proposal .portal-quick-actions a > svg:last-child { width: 14px; margin-left: auto; }
+.padel-proposal .portal-quick-actions a:hover { border-color: var(--primary); }
+.padel-proposal .portal-muted { margin: 13px 0 0; color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-empty { padding: 18px 10px; color: var(--muted-foreground); font-size: 11px; line-height: 1.6; }
+.padel-proposal .portal-tools { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+.padel-proposal .portal-search { display: flex; min-width: 200px; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--border); background: var(--card); }
+.padel-proposal .portal-search svg { color: var(--muted-foreground); }
+.padel-proposal .portal-search input { width: 100%; min-height: 36px; border: 0; outline: 0; background: transparent; font-size: 11px; }
+.padel-proposal .portal-student-grid, .padel-proposal .portal-group-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.padel-proposal .portal-student-card { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 13px; border: 1px solid var(--border); background: var(--card); }
+.padel-proposal .portal-student-card > div:nth-child(2) { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.padel-proposal .portal-student-card > div:nth-child(2) strong { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.padel-proposal .portal-student-card small { color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-student-card > p { grid-column: 2 / 4; overflow: hidden; margin: 0; color: var(--muted-foreground); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.padel-proposal .portal-attendance-mini { display: flex; flex-direction: column; align-items: end; gap: 3px; }
+.padel-proposal .portal-attendance-mini strong { color: var(--primary); font-size: 12px; }
+.padel-proposal .portal-group-card { display: flex; min-height: 184px; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--border); background: var(--card); transition: border-color .2s, transform .2s; }
+.padel-proposal .portal-group-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.padel-proposal .portal-group-card > div:first-child, .padel-proposal .portal-enrollment-current { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.padel-proposal .sport-tag, .padel-proposal .portal-status { display: inline-flex; width: max-content; align-items: center; padding: 4px 7px; color: var(--primary); background: #e8f2f8; font-size: 8px; font-weight: 700; }
+.padel-proposal .sport-tag.tennis { color: var(--foreground); background: var(--muted); }
+.padel-proposal .portal-status { color: #356230; background: #edf4e8; }
+.padel-proposal .portal-status.pending { color: #76601d; background: #f7f1dc; }
+.padel-proposal .portal-group-card h2 { margin: 4px 0 0; font-size: 15px; }
+.padel-proposal .portal-group-card p, .padel-proposal .portal-group-card > small { margin: 0; color: var(--muted-foreground); font-size: 10px; }
+.padel-proposal .portal-group-meta { display: flex; gap: 14px; margin-top: auto; }
+.padel-proposal .portal-group-meta span { display: flex; align-items: center; gap: 5px; color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-group-meta svg { color: var(--primary); }
+.padel-proposal .portal-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.padel-proposal .portal-tabs button { padding: 10px 13px; border: 0; border-bottom: 2px solid transparent; color: var(--muted-foreground); background: transparent; font-size: 10px; cursor: pointer; }
+.padel-proposal .portal-tabs button.active { border-color: var(--primary); color: var(--primary); font-weight: 700; }
+.padel-proposal .static-tabs { gap: 7px; border: 0; }
+.padel-proposal .static-tabs span { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .static-tabs span:first-child { color: var(--primary); }
+.padel-proposal .portal-lesson-list { display: flex; flex-direction: column; gap: 8px; }
+.padel-proposal .portal-lesson-card { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 20px; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--border); background: var(--card); text-align: left; cursor: pointer; }
+.padel-proposal .portal-lesson-date { display: flex; flex-direction: column; align-items: center; color: var(--primary); }
+.padel-proposal .portal-lesson-date strong { font-size: 20px; line-height: 1; }
+.padel-proposal .portal-lesson-date small { margin-top: 3px; font-size: 9px; text-transform: uppercase; }
+.padel-proposal .portal-lesson-card h2 { margin: 5px 0; font-size: 12px; }
+.padel-proposal .portal-lesson-card p { margin: 0; color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-lesson-right { display: flex; flex-direction: column; align-items: end; gap: 5px; }
+.padel-proposal .portal-lesson-right strong { font-size: 11px; }
+.padel-proposal .portal-lesson-right small { color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .calendar-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.padel-proposal .calendar-period, .padel-proposal .portal-filters { display: flex; align-items: center; gap: 6px; }
+.padel-proposal .calendar-period strong { margin-left: 7px; font-size: 12px; text-transform: capitalize; }
+.padel-proposal .portal-icon-btn, .padel-proposal .portal-quiet { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; gap: 5px; padding: 0 9px; border: 1px solid var(--border); color: var(--muted-foreground); background: var(--card); font-size: 9px; cursor: pointer; }
+.padel-proposal .portal-icon-btn { width: 32px; padding: 0; }
+.padel-proposal .portal-icon-btn svg { width: 15px; }
+.padel-proposal .portal-quiet.selected { border-color: var(--primary); color: var(--primary); background: #e8f2f8; }
+.padel-proposal .portal-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: auto; border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+.padel-proposal .portal-calendar > section { min-height: 168px; min-width: 90px; padding: 7px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--card); }
+.padel-proposal .portal-calendar > section.today { background: #f1f6f9; }
+.padel-proposal .portal-calendar > section > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; color: var(--muted-foreground); font-size: 9px; text-transform: capitalize; }
+.padel-proposal .portal-calendar > section > header strong { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; color: var(--foreground); font-size: 10px; }
+.padel-proposal .portal-calendar > section.today > header strong { color: var(--ice); background: var(--primary); }
+.padel-proposal .portal-calendar-event { display: flex; width: 100%; flex-direction: column; gap: 4px; margin-bottom: 5px; padding: 7px; border: 0; border-left: 2px solid var(--primary); color: var(--foreground); background: #e8f2f8; text-align: left; cursor: pointer; }
+.padel-proposal .portal-calendar-event.tennis { border-left-color: var(--lime); background: #f3f5e6; }
+.padel-proposal .portal-calendar-event.tournament { border-left-color: var(--secondary); background: var(--muted); }
+.padel-proposal .portal-calendar-event strong { overflow: hidden; font-size: 8px; text-overflow: ellipsis; }
+.padel-proposal .portal-calendar-event span, .padel-proposal .portal-calendar-event small { color: var(--muted-foreground); font-size: 8px; }
+.padel-proposal .portal-calendar.month-view { grid-template-columns: repeat(7, minmax(95px, 1fr)); }
+.padel-proposal .portal-calendar.month-view > section { min-height: 110px; }
+.padel-proposal .portal-calendar.day-view { grid-template-columns: minmax(180px, 1fr); }
+.padel-proposal .portal-calendar.day-view > section { min-height: 210px; }
+.padel-proposal .portal-legend { display: flex; align-items: center; gap: 15px; padding-top: 12px; }
+.padel-proposal .portal-legend span { display: flex; align-items: center; gap: 5px; color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-legend i { width: 8px; height: 8px; background: var(--primary); }
+.padel-proposal .portal-legend span:nth-child(2) i { background: var(--lime); }
+.padel-proposal .portal-legend small { margin-left: auto; color: var(--muted-foreground); font-size: 8px; }
+.padel-proposal .portal-primary, .padel-proposal .portal-secondary { display: inline-flex; min-height: 37px; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border: 1px solid var(--secondary); color: var(--ice); background: var(--secondary); font-size: 10px; font-weight: 650; cursor: pointer; }
+.padel-proposal .portal-primary:hover { background: var(--primary); border-color: var(--primary); }
+.padel-proposal .portal-secondary { border-color: var(--border); color: var(--foreground); background: var(--card); }
+.padel-proposal .portal-primary.small, .padel-proposal .portal-secondary.small { min-height: 29px; padding: 0 8px; font-size: 9px; }
+.padel-proposal .portal-event-detail h3 { margin: 11px 0 5px; font-size: 18px; }
+.padel-proposal .portal-event-detail > p { margin: 0; color: var(--muted-foreground); font-size: 11px; text-transform: capitalize; }
+.padel-proposal .portal-event-detail dl, .padel-proposal .portal-info-list { margin: 17px 0; }
+.padel-proposal .portal-event-detail dl > div, .padel-proposal .portal-info-list > div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 10px; }
+.padel-proposal .portal-event-detail dt, .padel-proposal .portal-info-list dt { color: var(--muted-foreground); }
+.padel-proposal .portal-event-detail dd, .padel-proposal .portal-info-list dd { margin: 0; text-align: right; }
+.padel-proposal .portal-table-wrap { overflow-x: auto; }
+.padel-proposal .portal-table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.padel-proposal .portal-table th { padding: 9px 8px; color: var(--muted-foreground); font-size: 8px; text-align: left; }
+.padel-proposal .portal-table td { padding: 10px 8px; border-top: 1px solid var(--border); font-size: 10px; }
+.padel-proposal .portal-inline-form { display: flex; flex-wrap: wrap; align-items: end; gap: 9px; margin-bottom: 16px; padding: 12px; background: var(--muted); }
+.padel-proposal .portal-inline-form label, .padel-proposal .portal-form-grid label, .padel-proposal .portal-form-stack label, .padel-proposal .attendance-tools label { display: flex; flex-direction: column; gap: 5px; color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-inline-form select, .padel-proposal .portal-inline-form textarea, .padel-proposal .portal-inline-form input { width: 100%; max-width: none; }
+.padel-proposal .portal-inline-form textarea { min-width: 220px; min-height: 36px; resize: vertical; }
+.padel-proposal .portal-inline-form .portal-grow { flex: 1; }
+.padel-proposal .portal-check { display: inline-flex !important; align-items: center; flex-direction: row !important; gap: 7px !important; min-height: 35px; }
+.padel-proposal .portal-check input { accent-color: var(--primary); }
+.padel-proposal .attendance-tools { align-items: end; padding: 13px; border: 1px solid var(--border); background: var(--card); }
+.padel-proposal .attendance-tools label { flex: 1; }
+.padel-proposal .attendance-tools input, .padel-proposal .attendance-tools select { max-width: none; }
+.padel-proposal .attendance-board { margin-bottom: 15px; border: 1px solid var(--border); background: var(--card); }
+.padel-proposal .attendance-board > header { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 16px; border-bottom: 1px solid var(--border); }
+.padel-proposal .attendance-board > header h2 { margin: 3px 0; font-size: 16px; }
+.padel-proposal .attendance-board > header p { margin: 0; color: var(--muted-foreground); font-size: 10px; text-transform: capitalize; }
+.padel-proposal .attendance-roster article { display: grid; grid-template-columns: 34px minmax(130px, 1fr) auto minmax(120px, .7fr); align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+.padel-proposal .roster-student { display: flex; flex-direction: column; gap: 4px; }
+.padel-proposal .roster-student strong { font-size: 10px; }
+.padel-proposal .roster-student small { color: var(--muted-foreground); font-size: 8px; }
+.padel-proposal .roster-statuses { display: flex; flex-wrap: wrap; gap: 4px; }
+.padel-proposal .roster-statuses button { padding: 6px 7px; border: 1px solid var(--border); color: var(--muted-foreground); background: var(--card); font-size: 8px; cursor: pointer; }
+.padel-proposal .roster-statuses button.chosen { border-color: var(--primary); color: var(--primary); background: #e8f2f8; }
+.padel-proposal .roster-note { width: 100%; min-height: 31px; padding: 5px 7px; border: 1px solid var(--border); font-size: 9px; }
+.padel-proposal .attendance-board > footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 15px; color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-notice { position: fixed; top: 74px; right: 24px; z-index: 60; display: flex; max-width: min(520px, calc(100vw - 32px)); align-items: center; gap: 9px; padding: 12px 14px; border: 1px solid var(--border); color: var(--foreground); background: var(--card); box-shadow: 0 8px 28px rgb(10 12 15 / 12%); font-size: 10px; }
+.padel-proposal .portal-notice > svg { flex: 0 0 auto; color: var(--primary); }
+.padel-proposal .portal-notice button { display: grid; margin-left: auto; place-items: center; border: 0; background: transparent; cursor: pointer; }
+.padel-proposal .portal-modal-scrim { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; background: rgb(10 12 15 / 55%); }
+.padel-proposal .portal-modal { width: min(520px, 100%); max-height: 88vh; overflow: auto; padding: 19px; border: 1px solid var(--border); background: var(--card); box-shadow: 0 20px 70px rgb(10 12 15 / 25%); }
+.padel-proposal .portal-modal > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.padel-proposal .portal-modal > header h2 { margin: 0; font-size: 15px; }
+.padel-proposal .portal-modal > header button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--border); background: transparent; cursor: pointer; }
+.padel-proposal .portal-form-stack { display: flex; flex-direction: column; gap: 13px; }
+.padel-proposal .portal-form-stack p { margin: 0; color: var(--muted-foreground); font-size: 10px; line-height: 1.5; }
+.padel-proposal .portal-form-stack label select { max-width: none; }
+.padel-proposal .portal-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.padel-proposal .portal-form-grid input, .padel-proposal .portal-form-grid select { max-width: none; }
+.padel-proposal .portal-form-grid > button { justify-self: start; }
+.padel-proposal .profile-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; }
+.padel-proposal .profile-card { display: flex; min-height: 210px; flex-direction: column; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--border); background: var(--card); text-align: center; }
+.padel-proposal .portal-avatar.large { width: 68px; height: 68px; font-size: 18px; }
+.padel-proposal .profile-card h2 { margin: 13px 0 4px; font-size: 15px; }
+.padel-proposal .profile-card p { margin: 0 0 10px; color: var(--muted-foreground); font-size: 10px; }
+.padel-proposal .portal-chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.padel-proposal .portal-chip-list > a, .padel-proposal .portal-chip-list > span { display: flex; min-width: 180px; flex-direction: column; gap: 5px; padding: 10px; border: 1px solid var(--border); font-size: 10px; }
+.padel-proposal .portal-chip-list > a span, .padel-proposal .portal-chip-list small { color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-enrollment-current { justify-content: flex-start; padding: 5px; }
+.padel-proposal .portal-enrollment-current > div { flex: 1; }
+.padel-proposal .portal-enrollment-current strong { font-size: 12px; }
+.padel-proposal .portal-enrollment-current p, .padel-proposal .portal-enrollment-current small { margin: 5px 0; color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-icon-tile { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; color: var(--primary); background: var(--muted); }
+.padel-proposal .portal-icon-tile svg { width: 17px; }
+.padel-proposal .portal-payment-list { display: flex; flex-direction: column; }
+.padel-proposal .portal-payment-list article { display: flex; align-items: center; gap: 11px; padding: 10px 2px; border-top: 1px solid var(--border); }
+.padel-proposal .portal-payment-list article > div { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 5px; }
+.padel-proposal .portal-payment-list article strong { font-size: 10px; }
+.padel-proposal .portal-payment-list article small { color: var(--muted-foreground); font-size: 9px; }
+.padel-proposal .portal-payment-list article > b { font-size: 11px; }
+.padel-proposal .portal-payment-confirm { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
+.padel-proposal .portal-payment-confirm p { margin: 0; color: var(--muted-foreground); font-size: 11px; line-height: 1.6; }
+.padel-proposal .student-hero-card, .padel-proposal .progress-hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 14px; padding: 25px; color: var(--ice); background: var(--obsidian); }
+.padel-proposal .student-hero-card h2, .padel-proposal .progress-hero h2 { margin: 0 0 7px; font-size: clamp(19px, 3vw, 28px); letter-spacing: -.04em; }
+.padel-proposal .student-hero-card p, .padel-proposal .progress-hero p { margin: 0 0 10px; color: #b6bdc5; font-size: 11px; text-transform: capitalize; }
+.padel-proposal .student-hero-card small { color: var(--lime); font-size: 9px; }
+.padel-proposal .student-hero-card .portal-eyebrow, .padel-proposal .progress-hero .portal-eyebrow { color: var(--muted-gray); }
+.padel-proposal .countdown { display: flex; min-width: 110px; flex-direction: column; align-items: center; padding: 13px; border: 1px solid var(--border-dark); }
+.padel-proposal .countdown strong { color: var(--lime); font-size: 30px; letter-spacing: -.05em; }
+.padel-proposal .countdown span { color: #b6bdc5; font-size: 8px; text-align: center; }
+.padel-proposal .student-progress-line { display: grid; grid-template-columns: 86px minmax(60px, 1fr) 38px; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 9px; }
+.padel-proposal .student-progress-line > span, .padel-proposal .student-progress-line > strong { color: var(--muted-foreground); }
+.padel-proposal .student-progress-line > i, .padel-proposal .skill-bars i { height: 7px; overflow: hidden; background: var(--muted); }
+.padel-proposal .student-progress-line b, .padel-proposal .skill-bars b { display: block; height: 100%; background: var(--primary); }
+.padel-proposal .student-note { padding: 9px 0; border-top: 1px solid var(--border); }
+.padel-proposal .student-note > span { color: var(--primary); font-size: 8px; font-weight: 700; text-transform: uppercase; }
+.padel-proposal .student-note p { margin: 5px 0; color: var(--foreground); font-size: 10px; line-height: 1.5; }
+.padel-proposal .student-note small { color: var(--muted-foreground); font-size: 8px; }
+.padel-proposal .progress-hero { background: var(--secondary); }
+.padel-proposal .progress-hero-stats { display: flex; gap: 20px; }
+.padel-proposal .progress-hero-stats span { display: flex; flex-direction: column; gap: 5px; color: #b6bdc5; font-size: 8px; }
+.padel-proposal .progress-hero-stats strong { color: var(--lime); font-size: 17px; }
+.padel-proposal .skill-bars { display: flex; flex-direction: column; gap: 13px; margin-bottom: 12px; }
+.padel-proposal .skill-bars > div { display: grid; grid-template-columns: 105px minmax(80px, 1fr) 28px; align-items: center; gap: 9px; font-size: 9px; }
+.padel-proposal .skill-bars > div > span { color: var(--muted-foreground); }
+.padel-proposal .skill-bars strong { text-align: right; font-size: 9px; }
+.padel-proposal .portal-milestones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.padel-proposal .portal-milestones article { display: flex; align-items: center; gap: 9px; padding: 11px; border: 1px solid var(--border); }
+.padel-proposal .portal-milestones article > span { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; color: var(--primary); background: var(--muted); }
+.padel-proposal .portal-milestones svg { width: 15px; }
+.padel-proposal .portal-milestones article > div { display: flex; flex-direction: column; gap: 4px; }
+.padel-proposal .portal-milestones strong { font-size: 9px; }
+.padel-proposal .portal-milestones small { color: var(--muted-foreground); font-size: 8px; }
+.padel-proposal .attendance-chart { display: flex; height: 150px; align-items: end; justify-content: space-around; gap: 10px; padding: 12px 6px 0; border-bottom: 1px solid var(--border); }
+.padel-proposal .attendance-chart > div { display: flex; height: 100%; flex: 1; flex-direction: column; align-items: center; justify-content: end; gap: 7px; }
+.padel-proposal .attendance-chart > div > span { width: min(32px, 75%); min-height: 3px; background: var(--primary); }
+.padel-proposal .attendance-chart small { color: var(--muted-foreground); font-size: 8px; }
+@media (max-width: 900px) {
+ .padel-proposal .portal-sidebar { width: 230px; transform: translateX(-100%); transition: transform .2s; }
+ .padel-proposal .portal-sidebar.is-open { transform: translateX(0); }
+ .padel-proposal .portal-scrim { position: fixed; inset: 0; z-index: 25; display: block; border: 0; background: rgb(10 12 15 / 48%); }
+ .padel-proposal .portal-main { margin-left: 0; }
+ .padel-proposal .portal-menu { display: grid; width: 33px; height: 33px; place-items: center; border: 1px solid var(--border); background: transparent; }
+ .padel-proposal .portal-menu svg { width: 17px; }
+ .padel-proposal .portal-topbar { min-height: 55px; gap: 10px; padding: 0 16px; }
+ .padel-proposal .portal-content { padding: 24px 18px; }
+}
+@media (max-width: 620px) {
+ .padel-proposal .portal-content { padding: 18px 12px; }
+ .padel-proposal .portal-topbar { gap: 8px; padding: 0 10px; }
+ .padel-proposal .portal-crumb { gap: 4px; font-size: 9px; }
+ .padel-proposal .portal-profile-picker { gap: 0; }
+ .padel-proposal .portal-profile-picker > span, .padel-proposal .portal-exit { display: none; }
+ .padel-proposal .portal-profile-picker select { width: 125px; min-height: 32px; padding: 4px; font-size: 9px; }
+ .padel-proposal .portal-heading { align-items: stretch; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+ .padel-proposal .portal-heading h1 { font-size: 26px; }
+ .padel-proposal .portal-heading > .portal-primary, .padel-proposal .portal-heading > .portal-secondary, .padel-proposal .portal-heading > .portal-date-chip { align-self: flex-start; }
+ .padel-proposal .portal-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
+ .padel-proposal .portal-metric { padding: 11px; }
+ .padel-proposal .portal-metric > span { font-size: 9px; }
+ .padel-proposal .portal-metric > strong { margin-top: 9px; font-size: 19px; }
+ .padel-proposal .portal-columns, .padel-proposal .profile-layout { grid-template-columns: 1fr; gap: 9px; margin-bottom: 9px; }
+ .padel-proposal .portal-box { margin-bottom: 9px; padding: 12px; }
+ .padel-proposal .portal-quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .padel-proposal .portal-student-grid, .padel-proposal .portal-group-grid { grid-template-columns: 1fr; gap: 7px; }
+ .padel-proposal .portal-student-card { padding: 10px; }
+ .padel-proposal .portal-tools { flex-wrap: wrap; }
+ .padel-proposal .portal-search { flex: 1; }
+ .padel-proposal .portal-calendar { grid-template-columns: repeat(7, minmax(78px, 1fr)); }
+ .padel-proposal .portal-calendar > section { min-height: 128px; padding: 5px; }
+ .padel-proposal .calendar-controls { align-items: flex-start; flex-direction: column; }
+ .padel-proposal .portal-filters { flex-wrap: wrap; }
+ .padel-proposal .portal-legend { flex-wrap: wrap; }
+ .padel-proposal .portal-legend small { flex-basis: 100%; margin-left: 0; }
+ .padel-proposal .attendance-tools { align-items: stretch; flex-direction: column; }
+ .padel-proposal .attendance-board > header { align-items: flex-start; flex-direction: column; }
+ .padel-proposal .attendance-roster article { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; padding: 10px; }
+ .padel-proposal .roster-statuses, .padel-proposal .roster-note { grid-column: 1 / -1; }
+ .padel-proposal .roster-statuses button { flex: 1; min-height: 35px; }
+ .padel-proposal .attendance-board > footer { align-items: flex-start; flex-direction: column; }
+ .padel-proposal .portal-form-grid { grid-template-columns: 1fr; }
+ .padel-proposal .portal-inline-form { align-items: stretch; flex-direction: column; }
+ .padel-proposal .portal-inline-form textarea { min-width: 0; }
+ .padel-proposal .portal-inline-form .portal-primary { align-self: flex-start; }
+ .padel-proposal .portal-lesson-card { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 8px; padding: 10px; }
+ .padel-proposal .portal-lesson-card > svg { display: none; }
+ .padel-proposal .portal-lesson-right { grid-column: 2 / -1; align-items: flex-start; flex-direction: row; gap: 8px; }
+ .padel-proposal .student-hero-card, .padel-proposal .progress-hero { align-items: flex-start; flex-direction: column; padding: 17px; }
+ .padel-proposal .countdown { min-width: 0; align-items: flex-start; padding: 7px 0 0; border: 0; }
+ .padel-proposal .progress-hero-stats { width: 100%; justify-content: space-between; gap: 8px; }
+ .padel-proposal .progress-hero-stats strong { font-size: 15px; }
+ .padel-proposal .portal-milestones { grid-template-columns: 1fr; }
+ .padel-proposal .portal-payment-list article { flex-wrap: wrap; }
+ .padel-proposal .portal-payment-list article > div { min-width: calc(100% - 60px); }
+ .padel-proposal .portal-payment-list article > .portal-primary { margin-left: auto; }
+ .padel-proposal .portal-enrollment-current { align-items: flex-start; flex-wrap: wrap; }
+}
+
+.padel-proposal {
+  min-height: 100svh;
+  color-scheme: light;
+}
+
+.padel-proposal .padel-experience {
+  position: relative;
+}
+
+.padel-proposal .brand-emblem {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+}
+
+.padel-proposal .club-discovery,
+.padel-proposal .club-finale {
+  background: #07090c;
+}
+
+.padel-proposal .club-discovery[data-scrub="true"] {
+  min-height: 160svh;
+}
+
+.padel-proposal .club-finale[data-scrub="true"] {
+  min-height: 190svh;
+}
+
+.padel-proposal .padel-video-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: max(540px, 100svh);
+  overflow: clip;
+  padding: clamp(32px, 7vw, 112px) 7vw;
+  background: #07090c var(--padel-video-poster) center / cover no-repeat;
+}
+
+.padel-proposal [data-scrub="true"] .padel-video-stage {
+  position: sticky;
+  top: 0;
+  background-image: none;
+}
+
+.padel-proposal .padel-video-stage video,
+.padel-proposal .padel-video-stage::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.padel-proposal .padel-video-stage video {
+  z-index: -2;
+  visibility: hidden;
+  object-fit: cover;
+}
+
+.padel-proposal [data-scrub="true"] .padel-video-stage video {
+  visibility: visible;
+}
+
+.padel-proposal .padel-video-stage::before {
+  z-index: -1;
+  background: linear-gradient(90deg, #030507 4%, #030507dc 25%, #03050749 58%, transparent 85%);
+  content: "";
+}
+
+.padel-proposal .club-discovery-copy {
+  max-width: 720px;
+}
+
+.padel-proposal .club-discovery-copy .eyebrow {
+  color: var(--lime);
+}
+
+.padel-proposal .club-discovery h2 {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 104px);
+  font-weight: 850;
+  line-height: .88;
+  letter-spacing: -.08em;
+}
+
+.padel-proposal .club-discovery h2 span {
+  color: var(--lime);
+}
+
+.padel-proposal .club-discovery-copy > p:not(.eyebrow) {
+  max-width: 31ch;
+  margin: 22px 0;
+  color: #c3c9d0;
+}
+
+@media (max-width: 720px) {
+  .padel-proposal .brand-emblem {
+    width: 34px;
+    height: 34px;
+  }
+
+  .padel-proposal .padel-video-stage {
+    align-items: end;
+    padding-bottom: max(48px, 9svh);
+  }
+
+  .padel-proposal .padel-video-stage::before {
+    background: linear-gradient(0deg, #030507 5%, #030507e8 26%, #03050755 55%, transparent 81%);
+  }
+}

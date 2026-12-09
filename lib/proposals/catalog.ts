@@ -28,4 +28,11 @@ export const proposals: Proposal[] = [
     description: "Una experiencia visual de vuelo con animaciones y destinos europeos. Propuesta de diseño sin reservas reales.",
     cover: "/propuestas/ryanair/flight-sky.png",
   },
+  {
+    slug: "padel-la-porciuncula",
+    name: "Pádel Indoor La Porciúncula",
+    category: "Web y plataforma de gestión · Deporte",
+    description: "La web del club de pádel y tenis de Mallorca, con reservas simuladas, academia, torneos y áreas de demostración para administración, profesorado y alumnado.",
+    cover: "/propuestas/padel-la-porciuncula/padel-tenis-portada.jpg",
+  },
 ]

@@ -61,6 +61,10 @@ try {
     });
   const paths = ["/propuestas", "/propuestas/ryanair", "/propuestas/ryanair/flight-sky.png", "/propuestas/ryanair/avion-volando.mp4", "/propuestas/mercadona", "/propuestas/mercadona/hero-portada.jpg", "/propuestas/mercadona/hero.mp4", "/propuestas/mercadona/cesta-portada.jpg", "/propuestas/mercadona/cesta-animacion.mp4"];
   paths.push("/propuestas/renfe", "/propuestas/renfe/ave-cinematic.png", "/propuestas/renfe/spanish-landscape.png", "/propuestas/renfe/tren-animacion.mp4", "/propuestas/renfe/tren-portada.jpg");
+  const padel = "/propuestas/padel-la-porciuncula";
+  paths.push(...["", "/reservas/tenis", "/admin/calendario", "/profesor/asistencia?clase=1", "/alumno", "/padel-court.png", "/tennis-courts.png"].map((path) => padel + path));
+  paths.push(`${padel}/animacion-padel-tenis-scroll.mp4`, `${padel}/padel-tenis-portada.jpg`, `${padel}/club-animacion-scroll.mp4`, `${padel}/club-portada.jpg`, `${padel}/logo-club.png`);
+  paths.push(`${padel}/padel-cierre-scroll.mp4`, `${padel}/padel-cierre-portada.jpg`);
   for (const path of paths) {
     const r = await request(path);
     assert.equal(r.status, 307, path);
@@ -126,6 +130,25 @@ try {
   assert.match(catalogHTML, /Ryanair/);
   assert.match(catalogHTML, /href="\/propuestas\/mercadona"/);
   assert.match(catalogHTML, /href="\/propuestas\/renfe"/);
+  assert.ok(catalogHTML.includes(`href="${padel}"`));
+  const padelHTML = await (await request(padel, { headers: { Cookie: cookie } })).text();
+  assert.ok(padelHTML.includes(`href="${padel}/reservas/padel"`));
+  assert.ok(padelHTML.includes(`src="${padel}/animacion-padel-tenis-scroll.mp4"`));
+  assert.ok(padelHTML.includes(`poster="${padel}/padel-tenis-portada.jpg"`));
+  assert.ok(padelHTML.includes(`href="#padel-descubre-el-club"`));
+  assert.ok(padelHTML.includes(`src="${padel}/club-animacion-scroll.mp4"`));
+  assert.ok(padelHTML.includes(`src="${padel}/padel-cierre-scroll.mp4"`));
+  assert.ok(padelHTML.includes(`poster="${padel}/padel-cierre-portada.jpg"`));
+  assert.ok(padelHTML.includes(`src="${padel}/logo-club.png"`));
+  assert.ok(!padelHTML.includes("padel-scroll-progress"));
+  const padelRange = await request(`${padel}/animacion-padel-tenis-scroll.mp4`, {
+    headers: { Cookie: cookie, Range: "bytes=0-1023" },
+  });
+  assert.equal(padelRange.status, 206);
+  assert.match(padelRange.headers.get("content-type"), /video\/mp4/);
+  assert.equal((await padelRange.arrayBuffer()).byteLength, 1024);
+  const attendanceHTML = await (await request(`${padel}/profesor/asistencia?clase=1`, { headers: { Cookie: cookie } })).text();
+  assert.ok(attendanceHTML.includes(`class="is-active" href="${padel}/profesor/asistencia"`));
   const renfeHTML = await (await request("/propuestas/renfe", { headers: { Cookie: cookie } })).text();
   assert.match(renfeHTML, /EL VIAJE/);
   assert.match(renfeHTML, /id="destinos"/);
