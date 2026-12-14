@@ -1,65 +1,17 @@
 import { homeFaq } from "@/lib/studio";
 import Reveal from "./reveal";
-import EditorialBackdrop from "./editorial-backdrop";
-import StudioCraft from "./studio-craft";
-
+import EditorialDisclosure from "./editorial-disclosure";
+import { studioType } from "./studio-type";
 export function Introduction() {
   return (
-    <section id="estudio" className="studio-section intro-section">
-      <EditorialBackdrop word="Estudio." />
-      <div className="studio-container intro-editorial-grid">
-        <p className="intro-side-note">
-          <span aria-hidden="true">SC /</span> Ideas digitales.
-          <br />
-          Negocios reales.
-        </p>
-        <Reveal className="intro-foreground">
-          <p className="eyebrow">SC WebStudio · Mallorca</p>
-          <h1>Diseño web en Mallorca para hacer crecer tu negocio.</h1>
-          <div className="intro-bottom">
-            <p>
-              Creamos páginas web, tiendas online, aplicaciones y herramientas
-              que hacen más fácil tu día a día. Tú nos cuentas tu idea. Nosotros
-              la hacemos realidad.
-            </p>
-            <a className="studio-cta" href="#contacto">
-              Cuéntanos tu proyecto <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-export function LocalSection() {
-  return (
-    <section
-      className="studio-section local-section"
-      aria-labelledby="local-title"
-    >
-      <EditorialBackdrop word="Mallorca." />
-      <div className="studio-container local-editorial-grid">
-        <Reveal>
-          <p className="eyebrow">Desde Palma de Mallorca</p>
-          <h2 id="local-title" className="section-title">
-            Cerca de tu negocio.
-            <br />
-            <span className="muted-text">Desde la primera idea.</span>
-          </h2>
-        </Reveal>
-        <Reveal className="local-foreground" delay={0.1}>
-          <p className="section-lead">
-            Una cafetería que necesita darse a conocer. Un comercio que quiere
-            vender online. Una empresa que busca organizar mejor su trabajo.
-            Ayudamos a negocios de Mallorca a dar ese siguiente paso con una
-            solución pensada para cada caso.
-          </p>
-          <a className="text-link" href="#contacto">
-            Hablemos de lo que necesitas <span aria-hidden="true">↗</span>
-          </a>
-          <StudioCraft />
-        </Reveal>
+    <section id="estudio" className="studio-section creative-statement" tabIndex={-1} aria-labelledby="studio-title">
+      <div className="studio-container">
+        <h1 id="studio-title" className="creative-kicker">Estudio de diseño web y digitalización · Mallorca</h1>
+        <h2 className="statement-type"><span data-home-entrance="left">Diseño.</span><span data-home-entrance="lift">Tecnología.</span><span data-home-entrance="right">Impacto.</span></h2>
+        <div className="statement-footer">
+          <p>Webs, apps y software a medida.</p>
+          <a href="#proyectos" className="creative-action">Ver proyectos <span aria-hidden="true">↘</span></a>
+        </div>
       </div>
     </section>
   );
@@ -71,7 +23,7 @@ export function FaqSection({
   items?: readonly (readonly [string, string])[];
 }) {
   return (
-    <section className="studio-section" aria-labelledby="faq-title">
+    <section className={`studio-section creative-faq ${studioType.className}`} aria-labelledby="faq-title">
       <div className="studio-container faq-layout">
         <Reveal>
           <p className="eyebrow">Antes de empezar</p>
@@ -81,15 +33,11 @@ export function FaqSection({
             te preguntes.
           </h2>
         </Reveal>
-        <div className="faq-list">
+        <div className="editorial-disclosure-list">
           {items.map(([question, answer]) => (
-            <details key={question}>
-              <summary>
-                {question}
-                <span aria-hidden="true">+</span>
-              </summary>
+            <EditorialDisclosure key={question} group="studio-faq" title={question}>
               <p>{answer}</p>
-            </details>
+            </EditorialDisclosure>
           ))}
         </div>
       </div>

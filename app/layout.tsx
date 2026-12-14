@@ -1,5 +1,9 @@
+import { AnalyticsConsent } from "@/components/analytics-consent";
+import { analyticsConfig, analyticsPages } from "@/lib/analytics/config";
 import type React from "react";
 import "./globals.css";
+import "./studio-scroll.css";
+import "@/components/editorial-links.css";
 import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/studio";
@@ -26,6 +30,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const analytics = analyticsConfig();
   return (
     <html lang="es" suppressHydrationWarning>
       <body
@@ -37,7 +42,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          {children}
+          {analytics ? <AnalyticsConsent config={analytics} pages={analyticsPages()}>{children}</AnalyticsConsent> : children}
         </ThemeProvider>
       </body>
     </html>

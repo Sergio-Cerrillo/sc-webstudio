@@ -1,14 +1,24 @@
 "use client";
 
+import { ContactSocials } from "./contact-socials";
+import { studioType } from "./studio-type";
+import { AnalyticsPreferencesButton } from "@/components/analytics-preferences";
 import Image from "next/image";
+import "./studio-footer.css";
 import Link from "next/link";
-import { site, services } from "@/lib/studio";
+import { services, site } from "@/lib/studio";
+import { enrichedServicePaths, landingIntents } from "@/lib/landing-context";
 import { motion, useReducedMotion } from "framer-motion";
+
+const links = [
+  ...enrichedServicePaths.map((path) => ({ slug: path.slice(1), title: landingIntents[path].service })),
+  ...services,
+];
 
 export default function Footer({ homePath = "" }: { homePath?: string } = {}) {
   const reduced = useReducedMotion();
   return (
-    <footer className="studio-footer">
+    <footer className={`studio-footer ${studioType.className}`}>
       <div className="studio-container" data-nosnippet="">
         <motion.a
           href={`${homePath}#contacto`}
@@ -18,19 +28,19 @@ export default function Footer({ homePath = "" }: { homePath?: string } = {}) {
           Hagamos algo grande.<span aria-hidden="true">↗</span>
         </motion.a>
         <div className="footer-grid">
-          <div>
+          <div className="footer-brand">
             <Link href="/" aria-label="SC WebStudio, inicio">
               <Image
-                src="/logo/logo-w.png"
-                width={96}
-                height={56}
+                src="/logo/logo-full-w.png"
+                width={320}
+                height={90}
                 alt="SC WebStudio"
                 className="footer-logo-dark"
               />
               <Image
-                src="/logo/logo-b.png"
-                width={96}
-                height={56}
+                src="/logo/logo-full-b.png"
+                width={320}
+                height={90}
                 alt="SC WebStudio"
                 className="footer-logo-light"
               />
@@ -43,25 +53,24 @@ export default function Footer({ homePath = "" }: { homePath?: string } = {}) {
           </div>
           <nav aria-label="Servicios del estudio">
             <p className="eyebrow">Qué hacemos</p>
-            {services.map((service) => (
-              <Link key={service.slug} href={`/${service.slug}`}>
+            {links.map((service) => (
+              <Link className="editorial-link" key={service.slug} href={`/${service.slug}`}>
                 {service.title}
               </Link>
             ))}
           </nav>
           <nav aria-label="Navegación del pie">
             <p className="eyebrow">El estudio</p>
-            <Link href={`${homePath}#proyectos`}>Proyectos</Link>
-            <Link href={`${homePath}#porque-nosotros`}>Por qué nosotros</Link>
-            <Link href={`${homePath}#contacto`}>Contacto</Link>
+            <Link className="editorial-link" href={`${homePath}#proyectos`}>Proyectos</Link>
+            <Link className="editorial-link" href={`${homePath}#porque-nosotros`}>Por qué nosotros</Link>
+            <Link className="editorial-link" href={`${homePath}#contacto`}>Contacto</Link>
           </nav>
-          <div>
+          <div className="footer-contact">
             <p className="eyebrow">Hablemos</p>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={`tel:${site.telephone}`}>{site.phone}</a>
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer">
-              Instagram <span aria-hidden="true">↗</span>
-            </a>
+            <a data-analytics-contact="footer" href={`mailto:${site.email}`}>{site.email}</a>
+            <a data-analytics-contact="footer" href={`tel:${site.telephone}`}>{site.phone}</a>
+            <ContactSocials location="footer" />
+            <AnalyticsPreferencesButton />
           </div>
         </div>
         <div className="footer-bottom">

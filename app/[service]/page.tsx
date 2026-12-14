@@ -1,3 +1,6 @@
+import { CommercialLanding } from "@/components/commercial-landing";
+import { LandingCta } from "@/components/landing-cta";
+import { commercialServices, findLanding, landingPaths } from "@/lib/landings";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,10 +15,13 @@ import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ service: string }> };
 export function generateStaticParams() {
-  return services.map((service) => ({ service: service.slug }));
+  return [...services.map(({ slug }) => slug), ...landingPaths.filter((path) => !path.startsWith("/soluciones/")).map((path) => path.slice(1))]
+    .map((service) => ({ service }));
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { service: slug } = await params;
+  const landing = findLanding(`/${slug}`);
+  if (landing) return pageMetadata(...landing.metadata, landing.path);
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
   return pageMetadata(
@@ -26,34 +32,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 export default async function ServicePage({ params }: Props) {
   const { service: slug } = await params;
+  const landing = findLanding(`/${slug}`);
+  if (landing) return <CommercialLanding landing={landing} />;
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
   const url = `${site.url}/${service.slug}`;
   const visual = {
-    "paginas-web-para-empresas": {
-      word: "Web.",
-      caption: "Presencia propia",
-      number: "01",
-    },
     "tiendas-online-mallorca": {
       word: "Tienda.",
       caption: "Del catálogo al pedido",
       number: "02",
     },
-    "desarrollo-apps-mallorca": {
-      word: "Apps.",
-      caption: "Ideas que se pueden tocar",
-      number: "03",
-    },
     "digitalizacion-empresas-mallorca": {
       word: "Orden.",
       caption: "Todo en su lugar",
       number: "04",
-    },
-    "software-a-medida": {
-      word: "A medida.",
-      caption: "Tu forma de trabajar",
-      number: "05",
     },
     "seo-mallorca": {
       word: "Visible.",
@@ -113,9 +106,7 @@ export default async function ServicePage({ params }: Props) {
                 <h1>{service.seoTitle}</h1>
                 <p className="service-tagline">{service.label}</p>
                 <p className="section-lead">{service.description}</p>
-                <Link href="/#contacto" className="studio-cta">
-                  Hablemos de tu proyecto <span aria-hidden="true">↗</span>
-                </Link>
+                <LandingCta path={`/${service.slug}`} origin="cabecera">Hablemos de tu proyecto</LandingCta>
               </Reveal>
               <Reveal className="landing-hero-visual" delay={0.12}>
                 <figure className="landing-project-frame">
@@ -206,14 +197,12 @@ export default async function ServicePage({ params }: Props) {
             </Reveal>
           </div>
         </section>
-        <section className="studio-section landing-next">
+        <section className="studio-section landing-next landing-contact-band">
           <div className="studio-container service-detail">
             <h2 className="section-title">El primer paso.</h2>
             <div>
               <p className="section-lead">{service.preparation}</p>
-              <Link href="/#contacto" className="studio-cta">
-                Cuéntanos tu idea <span aria-hidden="true">↗</span>
-              </Link>
+              <LandingCta path={`/${service.slug}`} origin="cierre">Cuéntanos tu idea</LandingCta>
             </div>
           </div>
         </section>
@@ -222,7 +211,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="studio-container">
             <h2 className="section-title">Otras formas de ayudarte.</h2>
             <nav aria-label="Otros servicios" className="related-services">
-              {services
+              {commercialServices
                 .filter((item) => item.slug !== service.slug)
                 .map((item) => (
                   <Link

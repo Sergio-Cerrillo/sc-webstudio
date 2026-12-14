@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto"
 import { NextRequest, NextResponse } from "next/server"
 import type { BirthdayRsvp, BirthdayRsvpListResponse } from "@/app/bossbirthday/27/rsvp"
 
@@ -40,7 +41,13 @@ function isAuthorized(request: NextRequest) {
     return process.env.NODE_ENV !== "production"
   }
 
-  return request.nextUrl.searchParams.get("key") === adminKey
+  const authorization = request.headers.get("authorization")
+  const supplied = authorization?.startsWith("Bearer ")
+    ? authorization.slice(7)
+    : request.nextUrl.searchParams.get("key")
+  if (!supplied || supplied.length > 512) return false
+  const digest = (value: string) => createHash("sha256").update(value).digest()
+  return timingSafeEqual(digest(supplied), digest(adminKey))
 }
 
 async function insertSupabaseRsvp(rsvp: BirthdayRsvp) {

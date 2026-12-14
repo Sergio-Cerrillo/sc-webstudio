@@ -1,0 +1,79 @@
+.sc-private-shell {
+  --private-paper: #efebe3;
+  --private-ink: #1b1815;
+  --private-quiet: #59524a;
+  --private-line: #bfb6aa;
+  --private-accent: #982b27;
+  --private-panel: #faf6ef;
+  --editorial-fill: var(--private-ink);
+  --editorial-over: var(--private-paper);
+  background: var(--private-paper);
+  color: var(--private-ink);
+  min-height: 100svh;
+  font-family: var(--studio-manrope), sans-serif;
+}
+.dark .sc-private-shell {
+  --private-paper: #141312;
+  --private-ink: #f3eee6;
+  --private-quiet: #c1b6ab;
+  --private-line: #5d554c;
+  --private-accent: #ff8478;
+  --private-panel: #211f1c;
+}
+.sc-private-shell :is(a,button,input,summary):focus-visible {
+  outline: 2px solid var(--private-accent);
+  outline-offset: 3px;
+}
+.sc-private-header {
+  width: min(100% - 2rem, 1440px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--private-line);
+}
+.sc-private-header .sc-proposals-logo { width: clamp(110px, 13vw, 168px); margin: 0; }
+.sc-private-nav, .sc-private-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; }
+.sc-private-nav a, .sc-private-tools .suite-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.83rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.sc-private-nav [aria-current="page"] { box-shadow: inset 0 -2px var(--private-accent); }
+.sc-private-tools .suite-button {
+  border: 1px solid var(--private-line);
+  background: var(--private-panel);
+  color: var(--private-ink);
+  border-radius: 0;
+}
+.sc-private-tools .suite-button:hover { border-color: var(--private-accent); }
+.sc-private-shell .sc-proposals-main { padding-top: clamp(2.5rem, 7vw, 6.5rem); }
+.sc-private-shell :is(.sc-access-intro, .sc-catalog-intro) h1 {
+  font-size: clamp(2.7rem, 7vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.085em;
+  line-height: 0.93;
+}
+.sc-private-shell :is(.sc-access-intro,.sc-catalog-intro) h1 span { color: var(--private-accent); }
+.sc-private-shell :is(.sc-access-intro p,.sc-catalog-intro p,.sc-proposal-content p) { color: var(--private-quiet); }
+.sc-private-shell :is(.sc-access-card,.sc-proposal-card) {
+  border: 1px solid var(--private-line);
+  background: var(--private-panel);
+  border-radius: 0;
+  box-shadow: none;
+}
+.sc-private-shell .sc-proposal-cover { border-radius: 0; }
+.sc-private-shell .sc-access-submit { border-radius: 0; }
+.sc-private-shell .sc-catalog-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%, 23rem),1fr)); }
+.sc-private-shell .sc-access-layout { min-height: 0; }
+@media (max-width: 700px) {
+  .sc-private-nav { order: 2; width: 100%; }
+  .sc-private-tools { justify-content: flex-end; }
+}

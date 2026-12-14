@@ -29,7 +29,7 @@ export default function ScrollHero({ headline, navigation }: { headline: string;
           poster={poster}
           muted
           playsInline
-          preload="auto"
+          preload="none"
         />
         <div className="padel-scroll-shade" aria-hidden="true" />
         {navigation}

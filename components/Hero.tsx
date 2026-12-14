@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import {
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -14,6 +15,7 @@ import { ArrowDown } from "lucide-react";
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const visible = useInView(ref);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const rotateX = useSpring(useTransform(mouseY, [-100, 100], [2, -2]), {
@@ -58,12 +60,11 @@ export default function Hero() {
         }
         className="hero-statement"
       >
-        <p aria-label="Imagine It. Experience It. Digitalize It.">
+        <p lang="en">
           {["Imagine It.", "Experience It.", "Digitalize It."].map(
             (line, index) => (
               <motion.span
                 key={line}
-                aria-hidden="true"
                 initial={false}
                 animate={
                   reduced
@@ -80,7 +81,7 @@ export default function Hero() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                {line}
+                {line}{" "}
               </motion.span>
             ),
           )}
@@ -89,13 +90,12 @@ export default function Hero() {
       <a
         href="#estudio"
         className="hero-scroll"
-        aria-label="Descubre cómo podemos ayudarte"
       >
         <span>Desliza para descubrir</span>
         <motion.span
           aria-hidden="true"
-          animate={reduced ? {} : { y: [0, 7, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
+          animate={reduced || !visible ? { y: 0 } : { y: [0, 7, 0] }}
+          transition={reduced || !visible ? { duration: 0 } : { repeat: Infinity, duration: 2 }}
         >
           <ArrowDown size={18} />
         </motion.span>

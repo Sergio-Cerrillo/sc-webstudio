@@ -1,7 +1,7 @@
 # SEO y plan de seguimiento
 
 ## Estrategia
-La home cubre la intención principal «diseño web Mallorca». La página de páginas web amplía el alcance concreto para empresas/autónomos y preparación de un presupuesto, sin duplicar la introducción de la home. Tiendas, apps, digitalización, software a medida y SEO tienen intención y contenido propios. No se crean páginas por localidad ni sector cambiando solo palabras. El contacto y el portfolio permanecen en anclas de la home: no requieren otra URL sin contenido adicional.
+La portada presenta el estudio y su propuesta comercial. `/diseno-web-mallorca` atiende a quien ya busca una web a medida y es el destino previsto para la primera campaña. Las demás landings responden a necesidades propias de producto, operación, visibilidad o sector. El diagnóstico permanece en portada y los casos tienen fichas enlazables.
 
 Se prioriza una estructura comprensible para personas y rastreable mediante enlaces HTML. Referencias consultadas: [guía de Google Search Central](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) y [contenido útil para personas](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). No se prometen posiciones ni plazos de posicionamiento.
 
@@ -9,23 +9,27 @@ Se prioriza una estructura comprensible para personas y rastreable mediante enla
 
 | URL | Intención principal | Title / H1 |
 | --- | --- | --- |
-| / | Diseño web Mallorca | Diseño web en Mallorca · SC WebStudio / Diseño web en Mallorca para hacer crecer tu negocio. |
-| /paginas-web-para-empresas | Web profesional para empresas y autónomos, alcance y preparación | Páginas web para empresas y autónomos en Mallorca |
-| /tiendas-online-mallorca | Crear una tienda online, catálogo, pedidos y compra | Creación de tiendas online en Mallorca |
-| /desarrollo-apps-mallorca | Desarrollo de una idea de app | Desarrollo de aplicaciones móviles en Mallorca |
-| /digitalizacion-empresas-mallorca | Reservas, organización y tareas repetitivas | Digitalización de empresas y negocios en Mallorca |
-| /software-a-medida | Herramientas para procesos propios | Software a medida para empresas · SC WebStudio |
-| /seo-mallorca | Mejorar la base técnica y el contenido para buscadores | SEO en Mallorca para negocios · SC WebStudio |
+| / | Presentación del estudio | Estudio de diseño web y digitalización · Mallorca |
+| /diseno-web-mallorca | Diseño web a medida y contacto comercial | Diseño web en Mallorca para negocios que quieren destacar |
+| /software-a-medida-mallorca | Desarrollo de herramientas de gestión | Software a medida en Mallorca para simplificar la gestión de tu empresa |
+| /desarrollo-apps-mallorca | Definición, prototipo y desarrollo de producto | Desarrollo de aplicaciones a medida en Mallorca |
+| /marketing-digital-mallorca | Contenidos, redes y publicidad | Marketing digital en Mallorca para negocios que quieren crecer |
+| /soluciones/restaurantes | Carta digital, reservas y pedidos | Diseño web y soluciones digitales para restaurantes en Mallorca |
+| /soluciones/bienestar | Agendas, servicios y citas | Soluciones digitales para centros de estética, fisioterapia y bienestar |
+| /soluciones/deporte | Gestión de clubes y academias | Plataformas digitales para clubes deportivos y academias |
+| /tiendas-online-mallorca | Catálogo, pedidos y compra online | Creación de tiendas online en Mallorca |
+| /digitalizacion-empresas-mallorca | Revisión y priorización de procesos | Digitalización de empresas en Mallorca |
+| /seo-mallorca | Visibilidad orgánica y optimización técnica | SEO en Mallorca para negocios |
 
-Los valores exactos de titles, H1 y descripciones se mantienen en lib/studio.ts, lib/seo.ts y app/layout.tsx. Cada servicio usa su descripción específica como metadescripción; cada uno incluye público, problema, funciones, preparación, ejemplo existente, preguntas frecuentes y enlaces a los demás servicios. Solo existe un H1 por página. El hero usa texto estilizado en inglés y el H1 local aparece después. No hay texto oculto para SEO.
+Los metadatos de las siete landings y sus enlaces se definen en `lib/landings.ts`. Los servicios conservados se definen en `lib/studio.ts` y la política común de metadatos, en `lib/seo.ts`. La composición de marca en inglés se mantiene en portada, seguida de su H1 en español.
 
 ## Técnico
-- Next SSG para home y seis páginas mediante generateStaticParams; las rutas existentes dinámicas se mantienen.
+- Next prerenderiza la portada, diez servicios y soluciones, y nueve fichas de portfolio. Las rutas privadas y personales conservan su comportamiento.
 - Origen canónico: https://www.scwebstudio.tech. La consulta de la web pública redirigió de sin-www a www. La uniformidad completa HTTP/HTTPS y por ruta debe revisarse en el hosting tras publicar.
 - Canonical absoluto, metadataBase, Open Graph, Twitter summary_large_image e imagen 1200×630 generada localmente. Favicon usa el logotipo existente.
-- Sitemap automático con siete URLs comerciales canónicas. Sin fechas lastModified artificiales ni URLs personales/privadas.
+- Sitemap automático con veinte URLs canónicas. Las rutas privadas, personales y redirigidas se excluyen.
 - robots referencia el sitemap, permite recursos públicos y bloquea propuestas/API. Las experiencias personales pueden rastrearse para que se lea su noindex; no se incluyen en el sitemap. Propuestas mantiene autenticación y X-Robots-Tag. Noindex no es un control de acceso.
-- Se elimina canonical de home heredado en propuestas y páginas personales/admin. No se cambian URLs existentes ni se precisan redirecciones por renombrado.
+- Propuestas y páginas personales conservan su política de noindex. Diseño web y software migran con 308 y conservación de la consulta. Véase el inventario de fase 6 en ROADMAP.md.
 - 404 con estado real y enlace útil al inicio. Slugs desconocidos no producen páginas de servicio vacías.
 - JSON-LD: Organization, WebSite y WebPage en home; Service y BreadcrumbList en cada servicio, con identificador coherente del proveedor. Datos de contacto tomados de la web existente. Sin dirección inventada, coordenadas, ratings, precios ni horarios. No se añade FAQPage para intentar obtener resultados enriquecidos.
 - Imágenes con sizes, lazy loading por defecto fuera del hero y dimensiones/aspect-ratio reservados. Hero tipográfico sin imágenes pesadas. Fuente original gestionada por next/font.

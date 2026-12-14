@@ -1,0 +1,77 @@
+/* Each chapter owns a timeline. Only its foreground moves, so spacing and anchors stay stable. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.local-landing, .service-landing) main > .studio-section:not(.service-intro) {
+      view-timeline-name: --studio-chapter;
+      --chapter-in: chapter-lift;
+      --chapter-out: chapter-settle;
+    }
+    .local-landing main > .commercial-surface {
+      --chapter-in: chapter-mask;
+      --chapter-out: chapter-settle;
+    }
+    :is(.local-landing, .service-landing) main > :is(.landing-cases-band, .landing-case) {
+      --chapter-in: chapter-scale;
+      --chapter-out: chapter-recede;
+    }
+    :is(.local-landing, .service-landing) main > .landing-contact-band {
+      --chapter-in: chapter-side;
+      --chapter-out: chapter-recede;
+    }
+    :is(.local-landing, .service-landing) main > .studio-section:not(.service-intro, :focus-within, :target) > .studio-container {
+      animation: var(--chapter-in) linear, var(--chapter-out) linear;
+      animation-timeline: --studio-chapter, --studio-chapter;
+      animation-range: entry 0% entry 45%, exit 25% exit 100%;
+    }
+  }
+}
+
+@keyframes chapter-lift {
+  from { opacity: 0.15; translate: 0 2.2rem; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes chapter-mask {
+  from { opacity: 0.25; clip-path: inset(14% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes chapter-scale {
+  from { opacity: 0.2; scale: 0.965; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes chapter-side {
+  from { opacity: 0.2; translate: -1.6rem 0; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes chapter-settle {
+  from { opacity: 1; translate: none; }
+  to { opacity: 0.18; translate: 0 -1.2rem; }
+}
+@keyframes chapter-recede {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0.18; scale: 0.98; }
+}
+
+/* Later chapters paint over the previous edge while the page scrolls normally. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.studio-creative, .local-landing, .service-landing) main > .studio-section {
+    position: relative;
+    isolation: isolate;
+  }
+  :where(.studio-creative, .local-landing, .service-landing) main > :where(.studio-section) {
+    background-color: var(--creative-paper, var(--studio-paper));
+  }
+  :is(.studio-creative, .local-landing, .service-landing) main > .studio-section + .studio-section {
+    --chapter-overlap: clamp(0.85rem, 2.6vw, 2.6rem);
+    margin-block-start: calc(-1 * var(--chapter-overlap));
+    border-start-start-radius: clamp(0.8rem, 2.6vw, 2.5rem);
+    border-start-end-radius: clamp(0.8rem, 2.6vw, 2.5rem);
+    box-shadow: 0 -1px 0 var(--creative-line, var(--studio-line));
+  }
+  :is(.local-landing, .service-landing) main > :is(.landing-cases-band, .landing-case) {
+    --chapter-in: chapter-layer;
+  }
+}
+@keyframes chapter-layer {
+  from { opacity: 0.25; translate: 0 clamp(2rem,7vw,6rem); scale: 0.98; }
+  to { opacity: 1; translate: none; scale: 1; }
+}

@@ -9,6 +9,7 @@ import {
   validSession,
   proposalOrigin,
 } from "@/lib/proposals/auth"
+import { businessPath } from "@/lib/business-suite/model"
 import { allowLogin } from "@/lib/proposals/rate-limit"
 
 export const runtime = "nodejs"
@@ -81,7 +82,7 @@ export async function POST(request: NextRequest) {
     })
     return response
   }
-  const next = safeReturnPath(form.get("next"))
+  const next = safeReturnPath(form.get("next") || businessPath)
   const fail = (error: string) => {
     const url = new URL("/propuestas/acceso", origin)
     url.searchParams.set("error", error)

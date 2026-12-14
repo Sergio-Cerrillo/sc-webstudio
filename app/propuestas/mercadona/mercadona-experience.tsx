@@ -119,7 +119,7 @@ export default function MercadonaExperience() {
     </div>
     <div className="mc-video-run mc-intro-run" ref={introRef} aria-hidden="true" />
     <div className="mc-interlude" ref={middleRef}><MercadonaLandings /></div>
-    <div className="mc-video-run mc-outro-run" ref={outroRef} id="mc-online" aria-label="Tu compra online" />
+    <div className="mc-video-run mc-outro-run" ref={outroRef} id="mc-online" />
     <div className="mc-purchase" ref={purchaseRef}><FinalSection /></div>
   </main>
 }

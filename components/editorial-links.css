@@ -1,0 +1,108 @@
+/* The full-height fill from the service index, shared at each navigation scale. */
+.editorial-link {
+  position: relative;
+  isolation: isolate;
+  --editorial-fill: var(--creative-ink, var(--studio-ink, #171615));
+  --editorial-over: var(--creative-paper, var(--studio-paper, #fff));
+}
+.editorial-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--editorial-fill);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 260ms cubic-bezier(.23,.66,.2,1);
+}
+.editorial-link:not(:disabled):is(:hover,:focus-visible)::before { transform: scaleY(1); }
+.editorial-link:not(:disabled):is(:hover,:focus-visible) { color: var(--editorial-over); }
+.editorial-link > :where(strong, svg, [data-direction]) {
+  transition: transform 260ms cubic-bezier(.23,.66,.2,1);
+}
+.editorial-link:is(:hover,:focus-visible) > strong { transform: translateX(0.1em); }
+.editorial-link:is(:hover,:focus-visible) > :where(svg, [data-direction]) { transform: translate(2px,-2px); }
+.editorial-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-link::before, .editorial-link > :where(strong, svg, [data-direction]) { transition: none; }
+  .editorial-link:is(:hover,:focus-visible) > :where(strong, svg, [data-direction]) { transform: none; }
+}
+.studio-footer :is(.footer-logo-light,.footer-logo-dark) {
+  width: min(100%, 240px);
+  height: auto;
+  aspect-ratio: 32 / 9;
+}
+.studio-footer .footer-grid nav .editorial-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline-start: -0.36rem;
+  padding-inline: 0.36rem;
+}
+.studio-public .studio-footer .footer-grid nav .editorial-link:is(:hover,:focus-visible) { color: var(--editorial-over); }
+
+.contact-socials { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.studio-public :is(.commercial-actions, .footer-grid) .contact-social {
+  display: grid;
+  place-items: center;
+  inline-size: 46px;
+  min-block-size: 46px;
+  padding: 0;
+  border: 1px solid var(--studio-line);
+  border-radius: 50%;
+  overflow: hidden;
+  color: var(--studio-ink);
+}
+.studio-public :is(.commercial-actions, .footer-grid) .contact-social:is(:hover,:focus-visible) {
+  color: var(--editorial-over);
+}
+.contact-glyph {
+  inline-size: 19px;
+  block-size: 19px;
+  background: currentColor;
+  mask: var(--contact-glyph) center / contain no-repeat;
+  transition: transform 260ms cubic-bezier(.23,.66,.2,1);
+}
+.contact-glyph-instagram { --contact-glyph: url("/logo/instagram.svg"); }
+.contact-glyph-whatsapp { --contact-glyph: url("/logo/whatsapp.svg"); }
+.contact-social:is(:hover,:focus-visible) .contact-glyph { transform: translate(1px,-2px) scale(1.09); }
+@media (prefers-reduced-motion: reduce) {
+  .contact-glyph { transition: none; }
+  .contact-social:is(:hover,:focus-visible) .contact-glyph { transform: none; }
+}
+
+.contact-direct {
+  margin-block-start: 2rem;
+  padding-block-start: 1.2rem;
+  border-block-start: 1px solid var(--creative-line);
+}
+.contact-direct h3 {
+  margin-block-end: 0.9rem;
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+  font-weight: 750;
+}
+.studio-public :is(.contact-direct, .footer-grid) .contact-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
+  inline-size: auto;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--studio-line);
+  border-radius: 0;
+  color: var(--studio-ink);
+}
+.studio-public :is(.contact-direct, .footer-grid) .contact-social:is(:hover, :focus-visible) {
+  color: var(--editorial-over);
+}
+.studio-public .contact-direct .contact-social {
+  min-block-size: 54px;
+  border-color: currentColor;
+  font-size: 1rem;
+}
+.contact-social .contact-glyph, .contact-social svg { flex: none; }

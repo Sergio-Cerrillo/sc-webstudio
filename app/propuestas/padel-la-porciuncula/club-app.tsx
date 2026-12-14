@@ -2,7 +2,7 @@
 
 import { ClubLink as Link, clubHref, useClubPathname } from "./club-navigation"
 import { useState } from "react"
-import { Activity, ArrowDownRight, ArrowLeft, ArrowRight, Bell, CalendarDays, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, CreditCard, Dumbbell, ExternalLink, Filter, Globe2, LayoutDashboard, Menu, MoreHorizontal, Plus, Search, Settings, ShieldCheck, SlidersHorizontal, Sparkles, Trophy, Users, X } from "lucide-react"
+import { Activity, ArrowDownRight, ArrowLeft, ArrowRight, Bell, CalendarDays, Check, ChevronDown, ChevronRight, Clock3, CreditCard, Dumbbell, Filter, Globe2, LayoutDashboard, Menu, MoreHorizontal, Plus, Search, Settings, ShieldCheck, SlidersHorizontal, Trophy, Users, X } from "lucide-react"
 import { useDemoData } from "./demo-data-provider"
 import type { Sport } from "./demo-data"
 import { AdminSchedule } from "./portals"
@@ -20,7 +20,7 @@ const fmt = (date: string) => new Intl.DateTimeFormat("es-ES", { day: "numeric",
 const dayFull = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long" }).format(new Date())
 
 function Wordmark({ dark = false }: { dark?: boolean }) {
-  return <Link href="/" className={`brand ${dark ? "brand-dark" : ""}`} aria-label="Pádel Indoor La Porciúncula, inicio"><img className="brand-emblem" src={clubHref("/logo-club.png")} alt="" width={42} height={42} /><span className="brand-copy"><strong>LA PORCIÚNCULA</strong><small>PÁDEL & TENIS · MALLORCA · 2025</small></span></Link>
+  return <Link href="/" className={`brand ${dark ? "brand-dark" : ""}`}><img className="brand-emblem" src={clubHref("/logo-club.png")} alt="" width={42} height={42} /><span className="brand-copy"><strong>LA PORCIÚNCULA</strong><small>PÁDEL & TENIS · MALLORCA · 2025</small></span></Link>
 }
 
 function PublicHeader({ transparent = false }: { transparent?: boolean }) {

@@ -18,7 +18,7 @@ const categories = [
 const fruits = ["Fresas", "Aguacates", "Naranjas", "Tomates"]
 
 export function Wordmark() {
-  return <a href="#mc-inicio" className="mc-brand" aria-label="Mercadona, volver al inicio">
+  return <a href="#mc-inicio" className="mc-brand">
     <span className="mc-mark" aria-hidden="true">m</span>MERCADONA
   </a>
 }

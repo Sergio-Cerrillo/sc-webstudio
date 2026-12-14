@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { RefreshCw } from "lucide-react"
 import { listBirthdayRsvps, type BirthdayRsvpListResponse } from "../rsvp"
 
@@ -16,15 +16,20 @@ export function Birthday27Admin({ title, emptyText }: { title: string; emptyText
     return new URLSearchParams(window.location.search).get("key") ?? undefined
   }, [])
 
-  async function loadRsvps() {
+  const loadRsvps = useCallback(async () => {
     setLoading(true)
-    setData(await listBirthdayRsvps(adminKey))
-    setLoading(false)
-  }
+    try {
+      setData(await listBirthdayRsvps(adminKey))
+    } catch {
+      setData(null)
+    } finally {
+      setLoading(false)
+    }
+  }, [adminKey])
 
   useEffect(() => {
     void loadRsvps()
-  }, [])
+  }, [loadRsvps])
 
   const yesCount = data?.rsvps.filter((rsvp) => rsvp.attending).length ?? 0
   const noCount = data?.rsvps.filter((rsvp) => !rsvp.attending).length ?? 0

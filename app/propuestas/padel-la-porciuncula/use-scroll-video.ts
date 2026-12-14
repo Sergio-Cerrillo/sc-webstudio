@@ -19,10 +19,12 @@ export function useScrollVideo(
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 480px)")
     let frame = 0
+    let nearby = !("IntersectionObserver" in window)
+    let started = false
 
     function syncFrame() {
       frame = 0
-      if (!section || !stage || !video || section.dataset.scrub !== "true") return
+      if (!section || !stage || !video || !nearby || document.hidden || section.dataset.scrub !== "true") return
 
       const bounds = section.getBoundingClientRect()
       const height = stage.offsetHeight
@@ -44,7 +46,7 @@ export function useScrollVideo(
     }
 
     function scheduleFrame() {
-      if (!frame) frame = requestAnimationFrame(syncFrame)
+      if (!frame && nearby && !document.hidden && section?.dataset.scrub === "true") frame = requestAnimationFrame(syncFrame)
     }
 
     function updateAvailability() {
@@ -55,21 +57,47 @@ export function useScrollVideo(
       if (enabled) scheduleFrame()
     }
 
+    function updateLoading() {
+      if (!video || !nearby || document.hidden || motion.matches) return
+      if (!started) {
+        // Before the hero expands, the next poster can be within the margin of the initial viewport.
+        if (entryRatio > 0 && window.scrollY === 0) return
+        started = true
+        video.preload = "auto"
+        video.load()
+      }
+      scheduleFrame()
+    }
+
+    function onMotionChange() {
+      updateAvailability()
+      updateLoading()
+    }
+
+    const observer = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting
+      updateLoading()
+    }, { rootMargin: "240px 0px" }) : undefined
+    observer?.observe(section)
     updateAvailability()
+    updateLoading()
     video.addEventListener("loadeddata", updateAvailability)
     video.addEventListener("error", updateAvailability)
     video.addEventListener("seeked", scheduleFrame)
-    motion.addEventListener("change", updateAvailability)
-    window.addEventListener("scroll", scheduleFrame, { passive: true })
+    motion.addEventListener("change", onMotionChange)
+    document.addEventListener("visibilitychange", updateLoading)
+    window.addEventListener("scroll", updateLoading, { passive: true })
     window.addEventListener("resize", scheduleFrame)
 
     return () => {
       cancelAnimationFrame(frame)
+      observer?.disconnect()
+      document.removeEventListener("visibilitychange", updateLoading)
       video.removeEventListener("loadeddata", updateAvailability)
       video.removeEventListener("error", updateAvailability)
       video.removeEventListener("seeked", scheduleFrame)
-      motion.removeEventListener("change", updateAvailability)
-      window.removeEventListener("scroll", scheduleFrame)
+      motion.removeEventListener("change", onMotionChange)
+      window.removeEventListener("scroll", updateLoading)
       window.removeEventListener("resize", scheduleFrame)
     }
   }, [entryRatio, onProgress, endOffsetRatio])

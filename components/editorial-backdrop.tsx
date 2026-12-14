@@ -7,8 +7,6 @@ export default function EditorialBackdrop({
   className?: string;
 }) {
   return (
-    <span aria-hidden="true" className={`editorial-backdrop ${className}`}>
-      {word}
-    </span>
+    <span aria-hidden="true" className={`editorial-backdrop ${className}`} data-word={word} />
   );
 }

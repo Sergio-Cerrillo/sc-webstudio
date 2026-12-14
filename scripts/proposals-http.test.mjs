@@ -7,6 +7,7 @@ const keepServing = process.argv.includes("--serve");
 const port = Number(process.env.PROPOSALS_TEST_PORT || 3310);
 const origin = `http://localhost:${port}`;
 const key = process.env.PROPOSALS_TEST_KEY || randomBytes(24).toString("hex");
+const rsvpKey = randomBytes(24).toString("hex");
 const child = spawn(
   process.execPath,
   ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)],
@@ -14,6 +15,10 @@ const child = spawn(
     env: {
       ...process.env,
       PROPOSALS_ACCESS_KEY: key,
+      BOSSBIRTHDAY_ADMIN_KEY: rsvpKey,
+      NEXT_PUBLIC_SUPABASE_URL: "",
+      SUPABASE_SERVICE_ROLE_KEY: "",
+      BUSINESS_SUITE_SUPABASE_PUBLISHABLE_KEY: "",
     },
     stdio: ["ignore", "pipe", "pipe"],
   },
@@ -59,7 +64,7 @@ try {
       headers: { Origin: origin, "X-Forwarded-For": "qa-http", ...extra },
       body: new URLSearchParams(fields),
     });
-  const paths = ["/propuestas", "/propuestas/ryanair", "/propuestas/ryanair/flight-sky.png", "/propuestas/ryanair/avion-volando.mp4", "/propuestas/mercadona", "/propuestas/mercadona/hero-portada.jpg", "/propuestas/mercadona/hero.mp4", "/propuestas/mercadona/cesta-portada.jpg", "/propuestas/mercadona/cesta-animacion.mp4"];
+  const paths = ["/propuestas", "/propuestas/business-suite", "/propuestas/ryanair", "/propuestas/ryanair/flight-sky.png", "/propuestas/ryanair/avion-volando.mp4", "/propuestas/mercadona", "/propuestas/mercadona/hero-portada.jpg", "/propuestas/mercadona/hero.mp4", "/propuestas/mercadona/cesta-portada.jpg", "/propuestas/mercadona/cesta-animacion.mp4"];
   paths.push("/propuestas/renfe", "/propuestas/renfe/ave-cinematic.png", "/propuestas/renfe/spanish-landscape.png", "/propuestas/renfe/tren-animacion.mp4", "/propuestas/renfe/tren-portada.jpg");
   const padel = "/propuestas/padel-la-porciuncula";
   paths.push(...["", "/reservas/tenis", "/admin/calendario", "/profesor/asistencia?clase=1", "/alumno", "/padel-court.png", "/tennis-courts.png"].map((path) => padel + path));
@@ -99,6 +104,9 @@ try {
   );
   const wrong = await post({ key: "incorrecta" });
   assert.match(wrong.headers.get("location"), /error=key/);
+  const directLogin = await post({ key });
+  assert.equal(directLogin.status, 303);
+  assert.equal(new URL(directLogin.headers.get("location")).pathname, "/propuestas/business-suite");
   const login = await post({ key, next: `${paths[0]}?seccion=detalle` });
   assert.equal(login.status, 303);
   assert.equal(new URL(login.headers.get("location")).pathname, paths[0]);
@@ -117,6 +125,17 @@ try {
   assert.match(accessHTML, /logo-full-b\.png/);
   assert.match(accessHTML, /Palabra clave/);
   const cookie = setCookie.split(";")[0];
+  const retiredPath = "/propuestas/ai-office";
+  for (const suffix of ["", "/acceso", "/crm", "/oficina", "/pipeline", "/oportunidades", "/empleados", "/prospeccion", "/tareas", "/actividad", "/configuracion", "/automatizaciones", "/oficina/estado", "/oficina/eventos", "/actions", "/prospeccion/acciones", "/oportunidades/acciones"]) {
+    const path = retiredPath + suffix;
+    const response = await request(path, { headers: { Cookie: cookie } });
+    assert.equal(response.status, 404, path);
+    if (path.endsWith("acciones") || path.endsWith("actions")) {
+      assert.equal((await request(path, { method: "POST", headers: { Cookie: cookie, Origin: origin } })).status, 404, path);
+    }
+  }
+  console.log("✓ Módulo retirado y endpoints inaccesibles con sesión válida");
+
   for (const path of paths) {
     const response = await request(path, { headers: { Cookie: cookie } });
     assert.equal(response.status, 200, path);
@@ -127,6 +146,25 @@ try {
     );
   }
   const catalogHTML = await (await request("/propuestas", { headers: { Cookie: cookie } })).text();
+  assert.match(catalogHTML, /href="\/propuestas\/business-suite"/);
+  const business = await request("/propuestas/business-suite", { headers: { Cookie: cookie } });
+  assert.equal(business.status, 200);
+  const businessHTML = await business.text();
+  assert.match(businessHTML, /SC Business Suite/);
+  assert.match(businessHTML, /href="\/propuestas\/business-suite\?vista=propuestas">Propuestas<\/a>/);
+  const businessCatalog = await request("/propuestas/business-suite?vista=propuestas", { headers: { Cookie: cookie } });
+  assert.equal(businessCatalog.status, 200);
+  assert.match(await businessCatalog.text(), /href="\/propuestas\/mercadona"/);
+  const businessAction = (originHeader) => request("/propuestas/business-suite/acciones", {
+    method: "POST", headers: { Cookie: cookie, Origin: originHeader },
+    body: new URLSearchParams({ intent: "lead-new" }),
+  });
+  assert.equal((await businessAction("https://example.invalid")).status, 403);
+  const ownerRequired = await businessAction(origin);
+  assert.equal(ownerRequired.status, 303);
+  assert.equal(new URL(ownerRequired.headers.get("location")).searchParams.get("estado"), "acceso");
+  assert.equal((await request("/api/diagnostico", { method: "POST", headers: { Origin: origin } })).status, 503);
+  assert.ok(!catalogHTML.includes(retiredPath));
   assert.match(catalogHTML, /Ryanair/);
   assert.match(catalogHTML, /href="\/propuestas\/mercadona"/);
   assert.match(catalogHTML, /href="\/propuestas\/renfe"/);
@@ -229,6 +267,19 @@ try {
   assert.ok(publicHTML.includes('href="/propuestas/acceso"'));
   assert.match(publicHTML, /Acceso privado a propuestas/);
   assert.equal((await request("/bossbirthday/27")).status, 200);
+  const admin = await request("/bossbirthday/27/admin");
+  assert.equal(admin.headers.get("referrer-policy"), "no-referrer");
+  const rsvpApi = "/api/bossbirthday/27/rsvps";
+  for (const [path, options] of [
+    [rsvpApi, { headers: { Authorization: `Bearer ${rsvpKey}` } }],
+    [`${rsvpApi}?key=${rsvpKey}`, {}],
+  ]) {
+    const response = await request(path, options);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("cache-control"), /private, no-store/);
+    assert.deepEqual((await response.json()).rsvps, []);
+  }
+  assert.equal((await request(rsvpApi, { headers: { Authorization: "Bearer incorrecto" } })).status, 401);
   assert.equal((await request("/logo/logo-w.png")).status, 200);
   assert.equal(
     (await request("/_next/image?url=%2Flogo%2Flogo-w.png&w=256&q=75")).status,

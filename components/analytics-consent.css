@@ -1,0 +1,63 @@
+.analytics-banner, .analytics-dialog {
+  --consent-paper: #fff;
+  --consent-ink: #171717;
+  --consent-line: #bbb;
+  background: var(--consent-paper);
+  color: var(--consent-ink);
+  border: 1px solid var(--consent-line);
+  border-radius: 0.75rem;
+  padding: clamp(0.9rem, 3vw, 1.5rem);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
+}
+.dark :is(.analytics-banner, .analytics-dialog) {
+  --consent-paper: #151515;
+  --consent-ink: #f5f5f5;
+  --consent-line: #666;
+}
+.analytics-banner {
+  position: fixed;
+  inset: auto auto max(0.75rem, env(safe-area-inset-bottom)) 0.75rem;
+  z-index: 45;
+  width: min(36rem, calc(100vw - 1.5rem));
+}
+.analytics-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(40rem, calc(100vw - 1.5rem));
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.analytics-dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+.analytics-dialog-heading, .analytics-links, .analytics-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.analytics-dialog-heading { justify-content: space-between; }
+.analytics-banner h2, .analytics-dialog h2 { font-size: 1.15rem; font-weight: 600; }
+.analytics-banner p, .analytics-dialog p { margin-block: 0.55rem; font-size: 0.875rem; line-height: 1.45; }
+.analytics-actions { margin-block: 0.75rem; }
+.analytics-actions button, .analytics-dialog-heading button {
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--consent-line);
+  border-radius: 0.35rem;
+  font-size: 0.875rem;
+}
+.analytics-actions button:hover, .analytics-dialog-heading button:hover { border-color: var(--consent-ink); }
+.analytics-banner a, .analytics-dialog a, .analytics-preference-link { text-decoration: underline; text-underline-offset: 0.18em; }
+.analytics-preference-link { min-height: 44px; text-align: start; }
+:is(.analytics-banner, .analytics-dialog) :is(a, button, input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.analytics-dialog fieldset { margin-block: 0.75rem; }
+.analytics-dialog legend { font-weight: 600; }
+.analytics-choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.75rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--consent-line);
+}
+.analytics-choice input { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; accent-color: var(--consent-ink); }
+.analytics-choice label { display: inline-block; font-weight: 500; cursor: pointer; }
+.analytics-choice p { margin-block: 0.2rem 0; }

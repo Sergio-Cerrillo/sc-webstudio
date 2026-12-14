@@ -23,7 +23,7 @@ export default function ClubFinale() {
           poster={poster}
           muted
           playsInline
-          preload="auto"
+          preload="none"
         />
         <div className="final-cta">
           <p className="eyebrow">PÁDEL INDOOR LA PORCIÚNCULA · MALLORCA</p>

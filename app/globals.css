@@ -169,9 +169,13 @@ body {
     @apply glass-surface rounded-2xl;
   }
 }
-/* SC WebStudio: monochrome surfaces with restrained red accents.
-   Scoped to the public homepage so private experiences keep their identity. */
+/* Shared brand surfaces for the public site. */
 .studio-palette {
+  --studio-brand-black: #000;
+  --studio-brand-white: #faf9f7;
+  --studio-brand-red: #902a28;
+  --studio-neutral-dark: #141414;
+  --studio-neutral-light: #f0efed;
   --studio-red: 0 72% 42%;
   --ring: var(--studio-red);
 }
@@ -304,9 +308,26 @@ body {
   text-decoration: underline;
   text-decoration-color: hsl(var(--studio-red));
   line-height: 1.6;
+  transition: text-underline-offset 180ms ease;
 }
-.studio-public .text-link:hover {
-  color: hsl(var(--studio-red));
+.studio-public .text-link:is(:hover, :focus-visible) {
+  text-underline-offset: 0.52em;
+}
+.studio-public :is(.text-link, .studio-cta) > span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 220ms ease;
+}
+.studio-public :is(.text-link, .studio-cta):is(:hover, :focus-visible) > span[aria-hidden="true"] {
+  transform: translate(0.18em, -0.18em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-public .text-link,
+  .studio-public :is(.text-link, .studio-cta) > span[aria-hidden="true"] {
+    transition: none;
+  }
+  .studio-public :is(.text-link, .studio-cta):is(:hover, :focus-visible) > span[aria-hidden="true"] {
+    transform: none;
+  }
 }
 .studio-public .studio-cta {
   display: inline-flex;
@@ -438,7 +459,7 @@ body {
   color: hsl(var(--studio-red));
   font-variant-numeric: tabular-nums;
 }
-.service-row h3 {
+.service-row .service-title {
   font-size: clamp(1.25rem, 1.8vw, 1.75rem);
   line-height: 1.15;
   letter-spacing: -0.035em;
@@ -533,39 +554,6 @@ body {
 }
 .local-section {
   background: rgb(128 128 128 / 0.05);
-}
-.faq-list details {
-  border-top: 1px solid var(--studio-line);
-  padding-block: 1.5rem;
-}
-.faq-list details:last-child {
-  border-bottom: 1px solid var(--studio-line);
-}
-.faq-list summary {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  cursor: pointer;
-  list-style: none;
-  font-size: 1.15rem;
-  line-height: 1.5;
-  min-height: 44px;
-  align-items: center;
-}
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
-.faq-list summary span {
-  color: hsl(var(--studio-red));
-  font-size: 1.5rem;
-}
-.faq-list details[open] summary span {
-  transform: rotate(45deg);
-}
-.faq-list details p {
-  margin-top: 1rem;
-  color: var(--studio-muted);
-  line-height: 1.7;
 }
 .contact-section .glass-card {
   background: transparent;
@@ -749,7 +737,7 @@ body {
     gap: 1rem;
     padding-block: 2rem;
   }
-  .service-row h3 {
+  .service-row .service-title {
     grid-column: 2;
   }
   .service-row p {
@@ -859,6 +847,9 @@ body {
 }
 
 /* Editorial depth: decorative type behind readable, normally flowing content. */
+.editorial-backdrop::before {
+  content: attr(data-word);
+}
 .editorial-backdrop {
   position: absolute;
   inset: 0.15em auto auto -0.025em;
@@ -1625,3 +1616,216 @@ body {
     transform: none;
   }
 }
+
+/* Commercial narrative begins in normal flow after the brand intro. */
+.studio-public .commercial-intro {
+  padding-block: clamp(4.5rem, 11vw, 11rem);
+}
+.commercial-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: start;
+}
+.studio-public .commercial-intro h1.eyebrow {
+  max-width: 32ch;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.65;
+  margin-block: 0.75rem 0;
+}
+.commercial-headline {
+  font-size: clamp(2.6rem, 7vw, 7rem);
+  font-weight: 500;
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+}
+.commercial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  align-items: center;
+}
+.commercial-surface {
+  background: var(--studio-surface);
+}
+.contact-offer-title,
+.commercial-service-title {
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.commercial-service-title {
+  margin-top: 3.5rem;
+}
+.commercial-service-title + .service-list {
+  margin-top: 1.5rem;
+}
+@media (max-width: 767px) {
+  .commercial-intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .commercial-actions .studio-cta {
+    gap: 0.75rem;
+  }
+}
+
+.commercial-detail {
+  margin-block: 1.25rem;
+  border-block: 1px solid var(--studio-line);
+  padding-block: 0.75rem;
+}
+.commercial-detail summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.commercial-detail > :not(summary) {
+  margin-top: 1rem;
+  color: var(--studio-muted);
+}
+.commercial-detail dt {
+  color: var(--studio-ink);
+  font-weight: 500;
+}
+.commercial-detail dd + dt {
+  margin-top: 1rem;
+}
+.industry-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.5rem clamp(2rem, 8vw, 8rem);
+  border-top: 1px solid var(--studio-line);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.industry-row h3 {
+  font-size: clamp(1.6rem, 3.2vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.industry-row .eyebrow {
+  margin-bottom: 1rem;
+}
+.industry-row .section-lead {
+  margin-top: 0;
+}
+.industry-links {
+  margin-block: 1.25rem 1.5rem;
+  color: var(--studio-muted);
+}
+.project-type-cover {
+  display: grid;
+  align-content: end;
+  height: 100%;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  color: #f5f5f5;
+  font-size: clamp(1.85rem, 5vw, 5rem);
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+.project-trigger .project-type-cover {
+  padding-bottom: 4.5rem;
+}
+.project-caption .project-summary {
+  margin-bottom: 0.65rem;
+  color: var(--studio-muted);
+}
+.case-story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-bottom: clamp(4.5rem, 7vw, 7.5rem);
+}
+.case-story section {
+  border-top: 1px solid var(--studio-line);
+  padding-block-start: 1.5rem;
+}
+.case-story section > p:not(.eyebrow),
+.case-features {
+  max-width: 62ch;
+  color: var(--studio-muted);
+}
+.case-experience {
+  grid-column: 1 / -1;
+}
+.case-visual {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--studio-surface);
+}
+.case-features {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+.diagnosis-fields {
+  display: grid;
+  gap: 1.25rem;
+}
+.diagnosis-fields label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+.diagnosis-fields label span {
+  color: var(--studio-muted);
+}
+.diagnosis-fields select {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--studio-line);
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  color: var(--studio-ink);
+  background: var(--studio-paper);
+}
+.diagnosis-fields select:focus-visible {
+  outline: 2px solid hsl(var(--studio-red));
+  outline-offset: 4px;
+}
+@media (max-width: 767px) {
+  .industry-row,
+  .case-story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+.studio-public:is(.local-landing,.service-landing) {
+  --studio-surface: var(--studio-neutral-light);
+  --studio-paper: var(--studio-brand-white);
+  background: var(--studio-brand-white);
+}
+.dark .studio-public:is(.local-landing,.service-landing) {
+  --studio-surface: var(--studio-neutral-dark);
+  --studio-paper: var(--studio-brand-black);
+  background: var(--studio-brand-black);
+}
+.studio-public:is(.local-landing,.service-landing) :is(.local-landing-hero,.service-intro) {
+  background: var(--studio-paper);
+}
+.studio-public :is(.landing-cases-band,.landing-case) {
+  --studio-ink: #171717;
+  --studio-muted: #555;
+  --studio-paper: var(--studio-brand-white);
+  --studio-surface: var(--studio-neutral-light);
+  --studio-line: rgb(0 0 0 / 0.18);
+  --studio-red: 0 72% 42%;
+  --detail-red: var(--studio-brand-red);
+  background: var(--studio-paper);
+  color: var(--studio-ink);
+}
+.dark .studio-public :is(.landing-cases-band,.landing-case) .editorial-backdrop {
+  color: rgb(0 0 0 / 0.07);
+}
+.studio-public .landing-contact-band {
+  --studio-ink: var(--studio-brand-white);
+  --studio-muted: #fff1ed;
+  --studio-red: 0 100% 96%;
+  --liquid-fill: var(--studio-brand-white);
+  --liquid-hover: #ffebe7;
+  --liquid-ink: #241512;
+  background: var(--studio-brand-red);
+  color: var(--studio-ink);
+}
+.studio-public .landing-contact-band .studio-cta > span { color: var(--studio-brand-red); }

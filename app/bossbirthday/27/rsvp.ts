@@ -31,13 +31,10 @@ export async function submitBirthdayRsvp(rsvp: BirthdayRsvp) {
 }
 
 export async function listBirthdayRsvps(adminKey?: string): Promise<BirthdayRsvpListResponse> {
-  const url = new URL("/api/bossbirthday/27/rsvps", window.location.origin)
-
-  if (adminKey) {
-    url.searchParams.set("key", adminKey)
-  }
-
-  const response = await fetch(url)
+  const response = await fetch("/api/bossbirthday/27/rsvps", {
+    headers: adminKey ? { Authorization: `Bearer ${adminKey}` } : undefined,
+    cache: "no-store",
+  })
 
   if (!response.ok) {
     return {

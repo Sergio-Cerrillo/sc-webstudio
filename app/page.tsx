@@ -1,3 +1,11 @@
+import "./studio-home.css";
+import { intakeConfig } from "@/lib/business-suite/server";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { IndustriesSection, MarketingSection } from "@/components/commercial-sections";
+import SolutionsSection from "@/components/solutions-section";
+import { studioType } from "@/components/studio-type";
+import HomeEntranceMotion from "@/components/home-entrance-motion";
 import Hero from "@/components/Hero";
 import ServicesSection from "@/components/services-section";
 import ProjectsSection from "@/components/projects-section";
@@ -7,12 +15,18 @@ import Footer from "@/components/footer";
 import Header from "@/components/header";
 import {
   Introduction,
-  LocalSection,
   FaqSection,
 } from "@/components/studio-sections";
 import { site } from "@/lib/studio";
 
+export const metadata: Metadata = pageMetadata(
+  "Diseño Web y Software a Medida en Mallorca | SC WebStudio",
+  "Estudio de diseño web y digitalización empresarial en Mallorca. Creamos webs premium, aplicaciones y software a medida para impulsar tu negocio.",
+  "/",
+);
+
 export default function Home() {
+  const intake = intakeConfig();
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -40,7 +54,7 @@ export default function Home() {
         "@type": "WebPage",
         "@id": `${site.url}/#webpage`,
         url: `${site.url}/`,
-        name: "Diseño web en Mallorca",
+        name: "Diseño web y software a medida en Mallorca",
         isPartOf: { "@id": `${site.url}/#website` },
         about: { "@id": `${site.url}/#organization` },
         inLanguage: "es",
@@ -48,20 +62,23 @@ export default function Home() {
     ],
   };
   return (
-    <div className="studio-palette site-bg studio-public">
+    <div className={`studio-palette site-bg studio-public studio-creative ${studioType.variable}`}>
       <a className="skip-link" href="#estudio">
         Saltar al contenido
       </a>
       <Header />
-      <main>
+      <main id="studio-home-content">
+        <HomeEntranceMotion />
         <Hero />
         <Introduction />
-        <ServicesSection />
         <ProjectsSection />
+        <ServicesSection />
+        <SolutionsSection />
+        <IndustriesSection />
+        <MarketingSection />
         <WhyUsSection />
-        <LocalSection />
         <FaqSection />
-        <ContactSection />
+        <ContactSection privacyUrl={intake?.privacyUrl} />
       </main>
       <Footer />
       <script

@@ -9,44 +9,6 @@ export const site = {
 
 export const services = [
   {
-    slug: "paginas-web-para-empresas",
-    title: "Páginas web",
-    label: "Una web a la altura de tu negocio.",
-    seoTitle: "Páginas web para empresas y autónomos en Mallorca",
-    description:
-      "Creamos una web que explica qué haces, muestra lo que te hace diferente y facilita que tus clientes contacten contigo.",
-    audience:
-      "Para profesionales, comercios y empresas que necesitan su primera web o quieren renovar una que ya no les representa.",
-    problem:
-      "Tu negocio ha cambiado, pero tu web se ha quedado atrás. O todavía dependes de las redes sociales para explicar lo que ofreces. Una web propia te da un lugar donde reunir tus servicios, tus trabajos y tus formas de contacto.",
-    includes: [
-      "Estructura y diseño adaptados a tu marca y al contenido que necesitas mostrar.",
-      "Una experiencia cómoda en móvil, tableta y ordenador.",
-      "Páginas de servicios y vías de contacto claras.",
-      "Base técnica para que los buscadores puedan entender tu contenido.",
-    ],
-    preparation:
-      "Cuéntanos qué hace tu negocio, a quién te diriges y qué te gustaría que hiciera una persona al entrar en tu web. Si ya tienes logotipo, fotos o textos, también nos ayudarán a definir el proyecto.",
-    project: "Una web profesional para darse a conocer",
-    image: "/plur-min.png",
-    projectText:
-      "Renovación de una web informativa para presentar los servicios de la empresa con su identidad visual.",
-    faq: [
-      [
-        "¿Cuánto cuesta una página web?",
-        "Depende de las páginas, el contenido y las funciones que necesites. Primero definimos el alcance contigo para poder preparar una propuesta concreta.",
-      ],
-      [
-        "¿Podéis renovar mi web actual?",
-        "Sí. Revisamos qué conviene conservar, qué necesita mejorar y cómo realizar el cambio teniendo en cuenta las URLs y el contenido existentes.",
-      ],
-      [
-        "¿Podré incluir más servicios después?",
-        "Podemos plantear una estructura que permita añadir contenido. La forma de gestionarlo y las ampliaciones se definen según el proyecto.",
-      ],
-    ],
-  },
-  {
     slug: "tiendas-online-mallorca",
     title: "Tiendas online",
     label: "Tus productos, también por internet.",
@@ -85,50 +47,12 @@ export const services = [
     ],
   },
   {
-    slug: "desarrollo-apps-mallorca",
-    title: "Aplicaciones móviles",
-    label: "Esa idea merece tomar forma.",
-    seoTitle: "Desarrollo de aplicaciones móviles en Mallorca",
-    description:
-      "Convertimos tu idea en una aplicación fácil de usar, pensada para las personas que la necesitan.",
-    audience:
-      "Para emprendedores con una idea de producto y empresas que necesitan una aplicación para sus clientes o su equipo.",
-    problem:
-      "Una idea puede tener muchas posibilidades. Antes de programar, conviene decidir qué problema resuelve, quién la va a usar y cuáles son las funciones realmente necesarias para empezar.",
-    includes: [
-      "Definición de las funciones principales y de los recorridos de uso.",
-      "Diseño de pantallas y experiencia adaptada a móvil.",
-      "Desarrollo para las plataformas acordadas según las necesidades del proyecto.",
-      "Conexión con cuentas de usuario, datos o servicios cuando sea necesario.",
-    ],
-    preparation:
-      "Explícanos la idea con tus propias palabras. No necesitas traer un documento técnico: nos interesa saber a quién ayuda y qué debería poder hacer esa persona con la aplicación.",
-    project: "Una aplicación para aprender idiomas",
-    image: "/talk-min.jpg",
-    projectText:
-      "Un proyecto que conecta a personas con necesidades complementarias para practicar y aprender idiomas.",
-    faq: [
-      [
-        "¿Necesito una app o una web?",
-        "Depende de cómo se utilizará el producto, qué funciones requiere y a quién se dirige. Lo valoramos antes de decidir el formato.",
-      ],
-      [
-        "¿Se puede empezar con pocas funciones?",
-        "Sí. Definir una primera versión con las funciones esenciales ayuda a concretar el alcance y a recoger aprendizaje antes de ampliarla.",
-      ],
-      [
-        "¿Trabajáis para iOS y Android?",
-        "El desarrollo para iOS y Android forma parte de la oferta existente. La solución concreta y las condiciones de publicación se definen para cada proyecto.",
-      ],
-    ],
-  },
-  {
     slug: "digitalizacion-empresas-mallorca",
     title: "Digitaliza tu negocio",
     label: "Menos tareas. Más tiempo para tu negocio.",
-    seoTitle: "Digitalización de empresas en Mallorca",
+    seoTitle: "Digitalización de empresas en Mallorca | Revisión de procesos",
     description:
-      "Digitalizamos negocios en Mallorca con herramientas para gestionar reservas, pedidos y clientes y automatizar tareas repetitivas.",
+      "Revisamos los procesos y herramientas de tu empresa en Mallorca para ordenar reservas, pedidos y clientes y decidir qué conviene digitalizar.",
     audience:
       "Para negocios que trabajan con hojas de cálculo, llamadas o herramientas desconectadas y quieren organizar mejor su actividad.",
     problem:
@@ -136,7 +60,7 @@ export const services = [
     includes: [
       "Revisión de los procesos y herramientas que utilizas.",
       "Organización de reservas, pedidos o clientes según tus necesidades.",
-      "Paneles para consultar la información relevante de tu negocio.",
+      "Identificación de los datos que conviene reunir y de los cambios que se pueden probar primero.",
       "Automatización de tareas repetitivas cuando tenga sentido.",
     ],
     preparation:
@@ -157,44 +81,6 @@ export const services = [
       [
         "¿Por dónde empezamos?",
         "Por una necesidad concreta. Entender el proceso actual permite priorizar los cambios que tienen sentido para tu negocio.",
-      ],
-    ],
-  },
-  {
-    slug: "software-a-medida",
-    title: "Soluciones a medida",
-    label: "Cuando lo de siempre se queda corto.",
-    seoTitle: "Software a medida para empresas | SC WebStudio",
-    description:
-      "Creamos herramientas adaptadas a tu forma de trabajar cuando una solución estándar no cubre lo que necesitas.",
-    audience:
-      "Para empresas con procesos propios, distintos perfiles de usuario o información que necesita estar conectada.",
-    problem:
-      "Adaptar tu negocio a varias herramientas puede acabar creando más trabajo. Un desarrollo a medida permite definir qué información compartir, quién puede acceder y cómo debe funcionar cada proceso.",
-    includes: [
-      "Definición del funcionamiento y de los perfiles de usuario.",
-      "Herramientas de gestión adaptadas al proceso de la empresa.",
-      "Paneles de seguimiento y consulta de datos.",
-      "Integraciones y permisos según los requisitos acordados.",
-    ],
-    preparation:
-      "Cuéntanos cómo trabajáis ahora, dónde aparecen los problemas y qué necesitáis controlar. Si existen herramientas o documentos de trabajo, los revisaremos contigo sin publicar información interna.",
-    project: "La gestión de una empresa en un solo lugar",
-    image: "/lify.png",
-    projectText:
-      "Una plataforma con gestión de maquinaria, inventario, recaudaciones y clientes, con distintos roles y permisos de acceso.",
-    faq: [
-      [
-        "¿Cuándo tiene sentido desarrollar a medida?",
-        "Cuando los procesos o las conexiones que necesitas no encajan bien en una herramienta existente. Primero conviene comparar ambas opciones.",
-      ],
-      [
-        "¿Puede haber distintos permisos?",
-        "Sí. Se pueden definir accesos según las responsabilidades de cada persona y la información que necesita consultar o gestionar.",
-      ],
-      [
-        "¿Se puede ampliar más adelante?",
-        "Las ampliaciones se estudian según la estructura del producto y las nuevas necesidades. Conviene tenerlas en cuenta desde la definición inicial.",
       ],
     ],
   },
@@ -240,23 +126,35 @@ export const services = [
 
 export const homeFaq = [
   [
-    "¿Podéis ayudarme si no sé de tecnología?",
-    "Sí. Cuéntanos qué necesitas conseguir con tu negocio. Te ayudamos a concretar la idea y te explicamos las opciones con palabras claras.",
+    "¿Cuánto cuesta desarrollar una página web?",
+    "El presupuesto depende de las páginas, el contenido y las funciones que necesites. Definimos el alcance contigo antes de preparar una propuesta.",
   ],
   [
-    "¿Trabajáis con pequeños negocios de Mallorca?",
-    "Trabajamos con empresas, autónomos y emprendedores. Desde Palma de Mallorca, ayudamos a crear páginas web y herramientas adaptadas a las necesidades de cada negocio.",
+    "¿Cuánto tiempo tarda un proyecto?",
+    "Acordamos el calendario una vez definido el alcance. También tenemos en cuenta la preparación de contenidos y las revisiones necesarias.",
   ],
   [
-    "¿Cuánto cuesta el proyecto y cuánto tarda?",
-    "Depende de las funciones, el contenido y el alcance. Primero necesitamos conocer tu idea para preparar una propuesta y acordar la planificación. No todos los proyectos necesitan lo mismo.",
+    "¿Podré gestionar mi web de forma autónoma?",
+    "Podemos incorporar un editor para que actualices los contenidos acordados. Definimos qué podrás gestionar al plantear el proyecto.",
   ],
   [
-    "¿Podéis mejorar una web que ya tengo?",
-    "Sí. Podemos revisar tu web actual, su contenido y sus funciones para decidir contigo qué conservar y qué mejorar.",
+    "¿Podéis renovar mi página web actual?",
+    "Sí. Revisamos tu contenido, tus funciones y tus direcciones web para decidir contigo qué conservar y qué mejorar.",
   ],
   [
-    "¿Cómo puedo contaros mi idea?",
-    `Puedes escribir a info@scwebstudio.tech, llamar al ${site.phone} o preparar un correo desde el formulario de esta página.`,
+    "¿Podéis integrar mi sistema de reservas actual?",
+    "Revisamos las opciones de integración y los permisos del sistema que utilizas antes de confirmar el alcance.",
+  ],
+  [
+    "¿Ofrecéis mantenimiento después del lanzamiento?",
+    "Sí. Podemos acordar un plan según las actualizaciones y el soporte que necesite tu proyecto.",
+  ],
+  [
+    "¿Trabajáis con empresas de otros sectores?",
+    "Sí. Desde Palma de Mallorca trabajamos con empresas, autónomos y emprendedores. Primero estudiamos las necesidades de cada actividad.",
+  ],
+  [
+    "¿Desarrolláis software completamente personalizado?",
+    "Sí. Podemos diseñar una herramienta para vuestros procesos, perfiles de usuario y datos, con las integraciones que se acuerden para el proyecto.",
   ],
 ] as const;

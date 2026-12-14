@@ -19,7 +19,7 @@ export default function ClubDiscovery() {
           poster={poster}
           muted
           playsInline
-          preload="auto"
+          preload="none"
         />
         <div className="club-discovery-copy">
           <p className="eyebrow">LAS INSTALACIONES · MALLORCA</p>

@@ -8,6 +8,7 @@ import {
   SESSION_COOKIE,
   validSession,
 } from "@/lib/proposals/auth"
+import { businessPath } from "@/lib/business-suite/model"
 import { StudioFrame, StudioLogo } from "@/components/proposals/studio-frame"
 
 export default async function PrivateAccess({
@@ -16,7 +17,7 @@ export default async function PrivateAccess({
   searchParams: Promise<{ next?: string; error?: string }>
 }) {
   const query = await searchParams
-  const next = safeReturnPath(query.next)
+  const next = safeReturnPath(query.next || businessPath)
   if (await validSession((await cookies()).get(SESSION_COOKIE)?.value))
     redirect(next)
   const configured = authConfigured()
@@ -32,7 +33,7 @@ export default async function PrivateAccess({
       ? errors[query.error] || "No se ha podido acceder. Inténtalo de nuevo."
       : undefined
   return (
-    <StudioFrame>
+    <StudioFrame area="access">
       <section className="sc-access-layout">
         <div className="sc-access-intro">
           <span className="sc-proposals-eyebrow">
@@ -40,23 +41,22 @@ export default async function PrivateAccess({
             Espacio privado
           </span>
           <h1>
-            Las próximas ideas
+            SC Business
             <br />
-            <span>empiezan aquí.</span>
+            <span>Suite.</span>
           </h1>
           <p>
-            Un espacio para descubrir propuestas y explorar lo que podemos crear
-            juntos.
+            Gestión comercial y propuestas privadas de SC WebStudio.
           </p>
           <Link href="/" className="sc-proposals-back">
             <ArrowLeft size={15} />
             Volver a SC WebStudio
           </Link>
         </div>
-        <div className="glass-card sc-access-card">
+        <div className="sc-access-card">
           <StudioLogo />
           <div className="sc-access-card-heading">
-            <h2>Accede a las propuestas</h2>
+            <h2>Acceso con palabra clave</h2>
             <p>Introduce tu palabra clave para continuar.</p>
           </div>
           <form action="/propuestas/session" method="post">
@@ -80,7 +80,7 @@ export default async function PrivateAccess({
               </p>
             )}
             <button className="sc-access-submit" disabled={!configured}>
-              Ver propuestas <ArrowRight size={18} aria-hidden="true" />
+              Entrar <ArrowRight size={18} aria-hidden="true" />
             </button>
           </form>
           <span className="sc-access-note">

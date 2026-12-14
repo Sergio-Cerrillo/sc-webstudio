@@ -20,7 +20,7 @@ function LocalImage({ src, alt, className = '' }: { src: string; alt: string; cl
 }
 
 function RenfeMark({ light = false }: { light?: boolean }) {
-  return <a href="#inicio" className={`brand ${light ? 'brand-light' : ''}`} aria-label="Renfe — volver al inicio">
+  return <a href="#inicio" className={`brand ${light ? 'brand-light' : ''}`}>
     <span className="brand-symbol" aria-hidden="true">r</span><span className="brand-name">renfe</span>
   </a>
 }
